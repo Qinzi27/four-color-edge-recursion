@@ -1,0 +1,263 @@
+{
+  "source_sha256": "5a9ac4ee5b38aab3092ea8eaff68623d447ce7cd75c9bdb5ecc538fb66ca0d78",
+  "plan_sha256": "d25a8f83c2ce026bdb07ae4babb2d06daf0ae5342ca29bdd3f8f0202e72d9318",
+  "jobs": [
+    {
+      "name": "K4",
+      "remove": 0,
+      "T": 2,
+      "covers": 6,
+      "vectors": 162,
+      "ordered_rows": 108,
+      "row_sum_histogram": {
+        "0": 54,
+        "2": 54
+      },
+      "maximum_shortfall_sum": 2,
+      "first_violation": null
+    },
+    {
+      "name": "K4",
+      "remove": 1,
+      "T": 2,
+      "covers": 6,
+      "vectors": 162,
+      "ordered_rows": 108,
+      "row_sum_histogram": {
+        "0": 54,
+        "2": 54
+      },
+      "maximum_shortfall_sum": 2,
+      "first_violation": null
+    },
+    {
+      "name": "K4",
+      "remove": 2,
+      "T": 2,
+      "covers": 6,
+      "vectors": 162,
+      "ordered_rows": 108,
+      "row_sum_histogram": {
+        "0": 54,
+        "2": 54
+      },
+      "maximum_shortfall_sum": 2,
+      "first_violation": null
+    },
+    {
+      "name": "K4",
+      "remove": 3,
+      "T": 2,
+      "covers": 6,
+      "vectors": 162,
+      "ordered_rows": 108,
+      "row_sum_histogram": {
+        "0": 54,
+        "2": 54
+      },
+      "maximum_shortfall_sum": 2,
+      "first_violation": null
+    },
+    {
+      "name": "M",
+      "remove": 0,
+      "T": 4,
+      "covers": 216,
+      "vectors": 5832,
+      "ordered_rows": 3888,
+      "row_sum_histogram": {
+        "0": 3444,
+        "1": 96,
+        "2": 192,
+        "4": 156
+      },
+      "maximum_shortfall_sum": 4,
+      "first_violation": null
+    },
+    {
+      "name": "M",
+      "remove": 1,
+      "T": 4,
+      "covers": 36,
+      "vectors": 2916,
+      "ordered_rows": 1296,
+      "row_sum_histogram": {
+        "0": 900,
+        "1": 48,
+        "2": 144,
+        "4": 204
+      },
+      "maximum_shortfall_sum": 4,
+      "first_violation": null
+    },
+    {
+      "name": "M",
+      "remove": 2,
+      "T": 4,
+      "covers": 216,
+      "vectors": 5832,
+      "ordered_rows": 3888,
+      "row_sum_histogram": {
+        "0": 3336,
+        "1": 324,
+        "2": 174,
+        "4": 54
+      },
+      "maximum_shortfall_sum": 4,
+      "first_violation": null
+    },
+    {
+      "name": "M",
+      "remove": 3,
+      "T": 4,
+      "covers": 216,
+      "vectors": 5832,
+      "ordered_rows": 3888,
+      "row_sum_histogram": {
+        "0": 3336,
+        "1": 324,
+        "2": 174,
+        "4": 54
+      },
+      "maximum_shortfall_sum": 4,
+      "first_violation": null
+    },
+    {
+      "name": "M",
+      "remove": 4,
+      "T": 4,
+      "covers": 216,
+      "vectors": 5832,
+      "ordered_rows": 3888,
+      "row_sum_histogram": {
+        "0": 3444,
+        "1": 96,
+        "2": 192,
+        "4": 156
+      },
+      "maximum_shortfall_sum": 4,
+      "first_violation": null
+    },
+    {
+      "name": "M",
+      "remove": 5,
+      "T": 4,
+      "covers": 216,
+      "vectors": 5832,
+      "ordered_rows": 3888,
+      "row_sum_histogram": {
+        "0": 3336,
+        "1": 324,
+        "2": 174,
+        "4": 54
+      },
+      "maximum_shortfall_sum": 4,
+      "first_violation": null
+    },
+    {
+      "name": "M",
+      "remove": 6,
+      "T": 4,
+      "covers": 216,
+      "vectors": 5832,
+      "ordered_rows": 3888,
+      "row_sum_histogram": {
+        "0": 3336,
+        "1": 324,
+        "2": 174,
+        "4": 54
+      },
+      "maximum_shortfall_sum": 4,
+      "first_violation": null
+    },
+    {
+      "name": "K5",
+      "remove": 0,
+      "T": 6,
+      "covers": 13824,
+      "vectors": 3538944,
+      "ordered_rows": 663552,
+      "row_sum_histogram": {
+        "0": 648672,
+        "1": 6048,
+        "2": 6912,
+        "4": 1152,
+        "6": 768
+      },
+      "maximum_shortfall_sum": 6,
+      "first_violation": null
+    },
+    {
+      "name": "K5",
+      "remove": 1,
+      "T": 6,
+      "covers": 13824,
+      "vectors": 3538944,
+      "ordered_rows": 663552,
+      "row_sum_histogram": {
+        "0": 648672,
+        "1": 6048,
+        "2": 6912,
+        "4": 1152,
+        "6": 768
+      },
+      "maximum_shortfall_sum": 6,
+      "first_violation": null
+    },
+    {
+      "name": "K5",
+      "remove": 2,
+      "T": 6,
+      "covers": 13824,
+      "vectors": 3538944,
+      "ordered_rows": 663552,
+      "row_sum_histogram": {
+        "0": 648672,
+        "1": 6048,
+        "2": 6912,
+        "4": 1152,
+        "6": 768
+      },
+      "maximum_shortfall_sum": 6,
+      "first_violation": null
+    },
+    {
+      "name": "K5",
+      "remove": 3,
+      "T": 6,
+      "covers": 13824,
+      "vectors": 3538944,
+      "ordered_rows": 663552,
+      "row_sum_histogram": {
+        "0": 648672,
+        "1": 6048,
+        "2": 6912,
+        "4": 1152,
+        "6": 768
+      },
+      "maximum_shortfall_sum": 6,
+      "first_violation": null
+    },
+    {
+      "name": "K5",
+      "remove": 4,
+      "T": 6,
+      "covers": 13824,
+      "vectors": 3538944,
+      "ordered_rows": 663552,
+      "row_sum_histogram": {
+        "0": 648672,
+        "1": 6048,
+        "2": 6912,
+        "4": 1152,
+        "6": 768
+      },
+      "maximum_shortfall_sum": 6,
+      "first_violation": null
+    }
+  ],
+  "status": "passed",
+  "covers": 70476,
+  "vectors": 17733276,
+  "ordered_rows": 3342816
+}

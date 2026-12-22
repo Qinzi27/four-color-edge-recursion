@@ -1,0 +1,292 @@
+{
+  "colors": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "forbidden_v_given_u": {
+    "cyclic": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "deleted": null,
+    "identity": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "graph": {
+    "edges": [
+      [
+        "u",
+        "v"
+      ],
+      [
+        "u",
+        "x2"
+      ],
+      [
+        "u",
+        "z"
+      ],
+      [
+        "v",
+        "w"
+      ],
+      [
+        "v",
+        "x4"
+      ],
+      [
+        "w",
+        "y1"
+      ],
+      [
+        "w",
+        "z"
+      ],
+      [
+        "w",
+        "z1"
+      ],
+      [
+        "x1",
+        "y1"
+      ],
+      [
+        "x1",
+        "y2"
+      ],
+      [
+        "x1",
+        "z1"
+      ],
+      [
+        "x1",
+        "z2"
+      ],
+      [
+        "x2",
+        "y2"
+      ],
+      [
+        "x2",
+        "z2"
+      ],
+      [
+        "x3",
+        "y3"
+      ],
+      [
+        "x3",
+        "y4"
+      ],
+      [
+        "x3",
+        "z3"
+      ],
+      [
+        "x3",
+        "z4"
+      ],
+      [
+        "x4",
+        "y4"
+      ],
+      [
+        "x4",
+        "z4"
+      ],
+      [
+        "y1",
+        "z1"
+      ],
+      [
+        "y2",
+        "z2"
+      ],
+      [
+        "y3",
+        "z"
+      ],
+      [
+        "y3",
+        "z3"
+      ],
+      [
+        "y4",
+        "z4"
+      ],
+      [
+        "z",
+        "z3"
+      ]
+    ],
+    "steps": [
+      {
+        "add": [
+          [
+            "x1",
+            "y1"
+          ],
+          [
+            "x1",
+            "z1"
+          ],
+          [
+            "y1",
+            "z1"
+          ],
+          [
+            "u",
+            "x1"
+          ],
+          [
+            "w",
+            "y1"
+          ],
+          [
+            "w",
+            "z1"
+          ]
+        ],
+        "remove": [
+          "u",
+          "w"
+        ]
+      },
+      {
+        "add": [
+          [
+            "x2",
+            "y2"
+          ],
+          [
+            "x2",
+            "z2"
+          ],
+          [
+            "y2",
+            "z2"
+          ],
+          [
+            "u",
+            "x2"
+          ],
+          [
+            "x1",
+            "y2"
+          ],
+          [
+            "x1",
+            "z2"
+          ]
+        ],
+        "remove": [
+          "u",
+          "x1"
+        ]
+      },
+      {
+        "add": [
+          [
+            "x3",
+            "y3"
+          ],
+          [
+            "x3",
+            "z3"
+          ],
+          [
+            "y3",
+            "z3"
+          ],
+          [
+            "v",
+            "x3"
+          ],
+          [
+            "z",
+            "y3"
+          ],
+          [
+            "z",
+            "z3"
+          ]
+        ],
+        "remove": [
+          "v",
+          "z"
+        ]
+      },
+      {
+        "add": [
+          [
+            "x4",
+            "y4"
+          ],
+          [
+            "x4",
+            "z4"
+          ],
+          [
+            "y4",
+            "z4"
+          ],
+          [
+            "v",
+            "x4"
+          ],
+          [
+            "x3",
+            "y4"
+          ],
+          [
+            "x3",
+            "z4"
+          ]
+        ],
+        "remove": [
+          "v",
+          "x3"
+        ]
+      }
+    ],
+    "vertices": [
+      "u",
+      "v",
+      "w",
+      "z",
+      "x1",
+      "y1",
+      "z1",
+      "x2",
+      "y2",
+      "z2",
+      "x3",
+      "y3",
+      "z3",
+      "x4",
+      "y4",
+      "z4"
+    ]
+  },
+  "incomplete": "Deadline checked every 8192 nodes and after each run. On timeout return unknown, never a completed comparison.",
+  "matching_on_all_other_edges": "ordinary equality forbidden",
+  "method": "Plain DFS by vertex insertion order u,v,w,z,x1,y1,z1,... . All ordered endpoint pairs retained without symmetry quotients.",
+  "mode_order": [
+    "deleted",
+    "identity",
+    "cyclic"
+  ],
+  "scope": "Full labelled colorings for the three specified instances only.",
+  "seed": null,
+  "soft_seconds": 90,
+  "source_sha256": "c533d6c1447d667fcaceee7e04c99c7df925d5aed3b0662a996481afdd0c8c01",
+  "workers": 1
+}
