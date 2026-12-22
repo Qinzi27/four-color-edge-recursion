@@ -32,6 +32,15 @@ def replay():
                 observed = json.loads((directory/name).read_bytes())
             if observed != json.loads((EXPECTED/name).read_bytes()):
                 raise ValueError(f"Different results in {name}")
+            if name == 'crosscheck.json':
+                # census.py hashes the independent report byte for byte.
+                # Convert only this new temporary output to the archived LF
+                # encoding. Preserve the frozen inputs and all original checks.
+                report = directory / name
+                canonical = report.read_bytes().replace(b'\r\n', b'\n')
+                if canonical != (EXPECTED / name).read_bytes():
+                    raise ValueError("Unexpected crosscheck report bytes")
+                report.write_bytes(canonical)
             print("Reproduced", name, flush=True)
 
 
