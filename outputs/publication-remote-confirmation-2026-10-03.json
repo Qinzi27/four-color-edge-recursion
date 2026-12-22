@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-10-03T16:04:51.065658+00:00",
+  "commit": "ab7d08f5a66a15767307d40c42866f1d85133b45",
+  "previous_commit": "7cf94b458caa641e83b305d26bba58fc442757b2",
+  "remote": "https://github.com/Qinzi27/four-color-edge-recursion.git",
+  "remote_ref": "refs/heads/main",
+  "ls_remote_matched_after_push": true,
+  "source": "git ls-remote and gh run list with exact commit",
+  "scope": "Four-stage archive and publication documentation pushed before the owned-copy experiment. The subsequent owned-copy implementation and results are not included in this commit.",
+  "runs": [
+    {
+      "databaseId": 37134548563,
+      "name": "Validate mathematical examples",
+      "headSha": "ab7d08f5a66a15767307d40c42866f1d85133b45",
+      "status": "completed",
+      "conclusion": "success",
+      "updatedAt": "2026-10-03T15:55:35Z",
+      "url": "https://github.com/Qinzi27/four-color-edge-recursion/actions/runs/37134548563"
+    },
+    {
+      "databaseId": 37134548574,
+      "name": "Publish public map lab",
+      "headSha": "ab7d08f5a66a15767307d40c42866f1d85133b45",
+      "status": "completed",
+      "conclusion": "success",
+      "updatedAt": "2026-10-03T15:58:32Z",
+      "url": "https://github.com/Qinzi27/four-color-edge-recursion/actions/runs/37134548574"
+    }
+  ],
+  "earlier_snapshot_preserved": "outputs/publication-remote-confirmation-2026-10-01.json"
+}

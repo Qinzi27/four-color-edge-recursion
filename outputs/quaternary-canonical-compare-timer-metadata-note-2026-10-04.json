@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "post_freeze_timer_metadata_clarification",
+  "created_at_utc": "2026-10-04T08:20:48.244314+00:00",
+  "manifest_sha256": "eeb634593bc93583cf07e0739c3d3ab18353243a0c1452d72ee2353d88854c9a",
+  "report_sha256": "e7194733c2a17f0561605a1bc348c800a307c55462589620695df28824c2bf99",
+  "source": "scripts/validate_quaternary_canonical_compare.py",
+  "source_sha256": "92828eb3293b5552f3f793563cc77252c8d28230cee6cee5394c56844fd73355",
+  "inherited_environment_label": "time.perf_counter",
+  "actual_timer": "time.perf_counter_ns",
+  "actual_duration_unit": "integer nanoseconds",
+  "ast_time_imports": [
+    "perf_counter_ns"
+  ],
+  "ast_timer_calls": [
+    {
+      "name": "perf_counter_ns",
+      "line": 209
+    },
+    {
+      "name": "perf_counter_ns",
+      "line": 211
+    },
+    {
+      "name": "perf_counter_ns",
+      "line": 333
+    },
+    {
+      "name": "perf_counter_ns",
+      "line": 360
+    }
+  ],
+  "affected_fields": [
+    "manifest.environment.wall_timer",
+    "report.execution.environment.wall_timer"
+  ],
+  "unchanged_fields": "All measured *_ns values, source/input hashes, outcomes, ratios and original frozen files remain unchanged.",
+  "interpretation": "The environment dictionary inherited the old owned harness label. This local runner measures every group and its main interval with perf_counter_ns, as declared in the frozen protocol. Read integer *_ns fields as nanoseconds; the inherited label is not the actual call name.",
+  "next_version_action": "Correct the environment wall_timer label in a separately versioned integration; do not alter the frozen experiment.",
+  "historical_clock_remeasurements": 0,
+  "scope": "Static source/import/call inspection plus manifest/report binding; not independent historical clock authentication."
+}

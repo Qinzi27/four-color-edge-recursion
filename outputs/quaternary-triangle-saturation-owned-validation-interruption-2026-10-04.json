@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-10-04T03:40:18.093067+00:00",
+  "phase": "pre-experiment comprehensive validation",
+  "status": "incomplete",
+  "completed_report_present": false,
+  "process_present_on_reconnection": false,
+  "exit_status_available": false,
+  "cause": "not established",
+  "preserved_local_log_sha256": "84032a17766f849479aeff5b289e7f137d2c8e2edea7b1794d2210f7b3b19159",
+  "local_log_is_not_public_evidence_body": true,
+  "source_count": 302,
+  "source_drift": [],
+  "manifest_sha256": "74f4a763b394bc8671b97187e8e95086f4004978c50a34cecc8a056a2ab0d25e",
+  "formal_paired_run_started_before_interruption": false,
+  "replacement_validation_report": "outputs/validation-quaternary-triangle-saturation-owned-2026-10-04-r2.json",
+  "scope": "No success or mathematical failure is inferred from the interrupted validation. Earlier completed 1866-test unittest remains recorded separately."
+}

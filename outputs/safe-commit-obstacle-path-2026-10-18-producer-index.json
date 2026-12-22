@@ -1,0 +1,19 @@
+{
+  "all_producers_finished_before_exact": true,
+  "protocol_sha256": "313d24d05287774806d4af87cb3c286ad32e64675214a28dcf59bdd60c1542f8",
+  "raw_sha256": "e829631a7b649816535c49eedb79f5f3a96f80d7cdd770f9d6468c862368ca21",
+  "records": [
+    {
+      "mode": "on",
+      "path": "outputs/safe-commit-obstacle-path-2026-10-18-on.json.gz",
+      "seconds": 214.36000000000058,
+      "sha256": "1c0c275e0a82760b696bc0c43f2eeda8a1b5a0142ddd8cfe58cb4f392928132a"
+    },
+    {
+      "mode": "off",
+      "path": "outputs/safe-commit-obstacle-path-2026-10-18-off.json.gz",
+      "seconds": 55.125,
+      "sha256": "7015c7562a5f23f7b7bef21ee58be8ff9cc2c15ad97b9e10737bdc89ec466561"
+    }
+  ]
+}

@@ -3,6 +3,14 @@
 [English](README.md) · [完整数学基础](docs/FOUNDATIONS.md) · [研究计划](docs/RESEARCH_PLAN.md)
 · [文献对照](docs/RELATED_WORK.md) · [API 与示例](docs/API.md)
 
+## 最后一片叶为什么会丢解？ · 2026-12-22
+
+给 Havel 的 16 点图中每个点接一片私有叶。只给叶预着色时，**恰好 4 种赋值不可延拓**，即 16 片叶全部同色。若前 15 片叶都取 1，最后一片叶只能取 2、3、4。既有两条抽象输入顺序轨迹都在第 16 次提交了 1。
+
+[研究稿与完整证明](docs/PRIVATE_LEAF_EXTENSION-2026-12-22.md)还说明，若矩形地图的完整区域邻接图恰为这张 32 点图，且外面未被初始锚定，现有几何调度无法累计同一组全叶同色承诺。一般保解性仍待研究，本项目不主张给出四色定理的新证明。
+
+运行 `python scripts/verify_private_leaf_extension.py`，即可用标准库复现全部 4,294,967,296 种带标号赋值的[分类计数](outputs/private-leaf-extension-2026-12-22.json)。旧路径、修订记录和复核方法见[证据索引](docs/OCTOBER_EVIDENCE-2026-12-22.md)。
+
 ## 研究进展 — 2026-10-03
 
 **当前保留的1,846个无联合支持色对，在已核查状态中都能被条件传播识别。

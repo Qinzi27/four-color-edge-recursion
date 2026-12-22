@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "path": "outputs/nogood-step-unittest-2026-10-09.txt",
+      "sha256": "7ea7afbd7e24870c9fe78707d5c3e181db7eb5d692b638faf238c76c23fe23a1",
+      "tests": 2069,
+      "unittest_seconds": 215.875,
+      "command_seconds": 226.19907910000074,
+      "passed": true,
+      "execution_context": "approved execution outside sandbox; original atomic-hardlink tests retained"
+    },
+    {
+      "path": "outputs/nogood-step-validation-2026-10-09.txt",
+      "sha256": "5e9f5cf8d6d92f81333e403af40dfab52b990290ed4cac6d44fcd0a39a4f7ad8",
+      "tests": 2069,
+      "unittest_seconds": 214.885,
+      "command_seconds": 224.8043577999997,
+      "passed": true,
+      "execution_context": "approved execution outside sandbox; original atomic-hardlink tests retained"
+    }
+  ],
+  "run_command_seconds": 312.28281140000036,
+  "saved_check_command_seconds": 133.8705125000015,
+  "scope": "Command durations include startup/binding and log streaming; run internal timing is separately stored in the formal report. No fair performance comparison was run. Process-local TEMP/TMP only; no system settings or frozen sources changed."
+}

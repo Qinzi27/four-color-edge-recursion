@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "review_script_sha256": "eb4554e501a16b3361f45737fdf4b3d3787a6b44a7e0004ae5a8ebd0aceed994",
+  "protocol_sha256": "313d24d05287774806d4af87cb3c286ad32e64675214a28dcf59bdd60c1542f8",
+  "source_hashes_checked": 362,
+  "guarded_entry_points": [
+    "scripts.quaternary_nogood_ablation.solve_ablation",
+    "scripts.quaternary_nogood_step.take_low_color_step",
+    "scripts.quaternary_nogood_chain.continue_low_color_chain",
+    "scripts.quaternary_triangle_saturation_low_color.solve_triangle_saturation",
+    "scripts.quaternary_triangle_saturation_owned_contacts.propagate_owned_contacts",
+    "scripts.quaternary_history_nogoods.prepare_history_base",
+    "scripts.quaternary_history_nogoods.probe_history_pair",
+    "scripts.quaternary_history_nogoods.propagate_history_nogoods",
+    "scripts.exact_extendibility_oracle.solve_exact",
+    "fourcolor.relation_names.relation_closure"
+  ],
+  "records": [
+    {
+      "mode": "on",
+      "seconds": 62.20924060000016,
+      "sha256": "1c0c275e0a82760b696bc0c43f2eeda8a1b5a0142ddd8cfe58cb4f392928132a",
+      "replay": {
+        "passed": true,
+        "mode": "on",
+        "scope_sha256": "fbbf7cfee0b795ccdb201cf95b07bf823fe5a3569ec5a55cbe29f00e3a59d89c",
+        "initial_status": "underdetermined",
+        "final_status": "underdetermined",
+        "pair_probes": 32,
+        "learned": 0,
+        "inconclusive": 32,
+        "truncated": true,
+        "first_step_kind": "commit",
+        "new_events": 16,
+        "new_commits": 16,
+        "new_rejections": 0,
+        "stop_reason": "step-limit-exhausted",
+        "producer_calls": 0,
+        "oracle_calls": 0,
+        "scope": "Complete raw-start evidence replay including the first actual event; certificate integrity does not establish extendibility or coloring success."
+      }
+    },
+    {
+      "mode": "off",
+      "seconds": 14.091768700000102,
+      "sha256": "7015c7562a5f23f7b7bef21ee58be8ff9cc2c15ad97b9e10737bdc89ec466561",
+      "replay": {
+        "passed": true,
+        "mode": "off",
+        "scope_sha256": "fbbf7cfee0b795ccdb201cf95b07bf823fe5a3569ec5a55cbe29f00e3a59d89c",
+        "initial_status": "underdetermined",
+        "final_status": "underdetermined",
+        "pair_probes": 0,
+        "learned": 0,
+        "inconclusive": 0,
+        "truncated": true,
+        "first_step_kind": "commit",
+        "new_events": 16,
+        "new_commits": 16,
+        "new_rejections": 0,
+        "stop_reason": "step-limit-exhausted",
+        "producer_calls": 0,
+        "oracle_calls": 0,
+        "scope": "Complete raw-start evidence replay including the first actual event; certificate integrity does not establish extendibility or coloring success."
+      }
+    }
+  ],
+  "producer_calls": 0,
+  "exact_search_calls": 0,
+  "scope": "Complete existing independent structural replay; shared schema and rule-certificate libraries are retained."
+}

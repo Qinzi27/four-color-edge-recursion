@@ -6,6 +6,25 @@ and verifiable Klein-four-group flow repair.**
 [中文说明](README.zh-CN.md) · [Mathematical foundations](docs/FOUNDATIONS.en.md) · [数学基础](docs/FOUNDATIONS.md)
 · [Research questions](docs/RESEARCH_PLAN.md) · [Related work](docs/RELATED_WORK.md)
 
+## When does the last leaf lose every extension? · 2026-12-22
+
+On the 32-vertex graph formed by attaching one private leaf to each vertex of
+Havel's 16-vertex graph, exactly **four of 4,294,967,296** labelled leaf
+assignments fail to extend. They are the four constant words. With fifteen
+leaves fixed to 1, the final leaf can take 2, 3 or 4. Both recorded input-order
+runs chose 1 at commitment 16.
+
+The [research draft and proofs](docs/PRIVATE_LEAF_EXTENSION-2026-12-22.md)
+separate the static result from the geometric scheduler. With exactly this
+whole face-adjacency graph and an initially unpinned exterior, the audited
+geometric rule cannot accumulate those same monochromatic leaf pins. General
+safe extension is open. This project makes no new Four-Color Theorem claim.
+
+Run `python scripts/verify_private_leaf_extension.py` to reproduce the
+[weighted count](outputs/private-leaf-extension-2026-12-22.json) using the
+standard library. See the [evidence guide](docs/OCTOBER_EVIDENCE-2026-12-22.md)
+for the earlier trajectory, corrections and archival checks.
+
 ## Research update — 2026-10-03
 
 **All 1,846 currently retained, jointly unsupported color pairs are refuted by

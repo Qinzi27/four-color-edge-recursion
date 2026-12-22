@@ -1,0 +1,15 @@
+{
+  "stage": "prepare",
+  "started_at_utc": "2026-10-09T10:37:46.452475+00:00",
+  "completed_at_utc": "2026-10-09T10:37:56.846941+00:00",
+  "command_arguments": [
+    "scripts/validate_quaternary_nogood_fresh.py",
+    "prepare",
+    "--manifest",
+    "outputs/quaternary-nogood-fresh-manifest-2026-10-09.json.gz"
+  ],
+  "command_wall_seconds": 10.39393999999811,
+  "exit_code": 0,
+  "log": "outputs/nogood-fresh-prepare-2026-10-09.txt",
+  "process_local_temporary_directory": false
+}

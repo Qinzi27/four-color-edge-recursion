@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "review_script_sha256": "3195bbe3f0f0d030bc1b2edf0a598a76e5d3e772846df3a8665ea4e61156968b",
+  "protocol_sha256": "37cdedf29b8946b4a099f85be0bfffdbf26a456c6a18c6c1e5a0f06778105410",
+  "result_sha256": "e867b83782679fb9c6fd82e3e1917deae55bb9b7d1e69d243bd60abee9fb2486",
+  "selftest_sha256": "8ed9e45407b13d3b18e2b21692a03ff77fb40c5997f47c6e7ad456228c4c391e",
+  "frozen_sources_verified": 357,
+  "input_hashes_verified": 90,
+  "cases": 86,
+  "distinct_drawing_keys": 85,
+  "counts": {
+    "commit": 504,
+    "boundary_symmetry": 201,
+    "candidate_kempe": 232,
+    "list_peeling": 504,
+    "certified_by_any": 504,
+    "uncovered": 0,
+    "forced": 0
+  },
+  "stages": {
+    "first": 86,
+    "chain": 418
+  },
+  "cohorts": {
+    "grid-regression": {
+      "scenarios": 84,
+      "boundary_symmetry": 192,
+      "candidate_kempe": 219,
+      "list_peeling": 491,
+      "certified_by_any": 491,
+      "uncovered": 0,
+      "forced": 0,
+      "commit": 491
+    },
+    "known-learning-control": {
+      "scenarios": 2,
+      "boundary_symmetry": 9,
+      "candidate_kempe": 13,
+      "list_peeling": 13,
+      "certified_by_any": 13,
+      "uncovered": 0,
+      "forced": 0,
+      "commit": 13
+    }
+  },
+  "line_kinds": {
+    "separator": 1607
+  },
+  "raw_anchors_included_for_every_event": true,
+  "all_saved_complete_witnesses_checked_against_raw_edges_and_all_pins": true,
+  "first_step_counted_once": true,
+  "immediate_predecessors_checked": true,
+  "producer_calls": 0,
+  "exact_solver_calls": 0,
+  "coverage_module_imports": 0,
+  "selftest_rerun": false,
+  "selftest_review": "source inspection and script/result byte binding; no fixture rerun",
+  "scope": "Only 86 off-mode saved scenarios: correlated regression/development paths, not independent new inputs or a universal theorem."
+}

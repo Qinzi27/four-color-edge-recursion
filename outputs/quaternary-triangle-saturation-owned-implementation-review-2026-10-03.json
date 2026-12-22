@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "method": "Python AST equality after explicit symbol/module renaming, implementation identifiers, docstring removal, and the single baseline deepcopy(base) site removal",
+  "project_modules_imported": 0,
+  "producer_runs": 0,
+  "oracle_searches": 0,
+  "files": [
+    {
+      "files": [
+        "scripts/quaternary_triangle_saturation_prefilter_contacts.py",
+        "scripts/quaternary_triangle_saturation_owned_contacts.py"
+      ],
+      "source_sha256": {
+        "scripts/quaternary_triangle_saturation_prefilter_contacts.py": "91a4d0e25fff80a966de46d5c7def2705b9146d996e4141beebeb64cd8064881",
+        "scripts/quaternary_triangle_saturation_owned_contacts.py": "0e4b214be4ed9f0ee4d583c4382bb4ea899f547fa1e93244d639333b7e0bdc50"
+      },
+      "allowed_removed_base_copy_sites": 1,
+      "remaining_executable_ast_equal": true
+    },
+    {
+      "files": [
+        "scripts/quaternary_triangle_saturation_prefilter_low_color.py",
+        "scripts/quaternary_triangle_saturation_owned_low_color.py"
+      ],
+      "source_sha256": {
+        "scripts/quaternary_triangle_saturation_prefilter_low_color.py": "939d03c8a59a64c187a03c08f38783a04f9d0306ecb17b5278cf08cd45dcff47",
+        "scripts/quaternary_triangle_saturation_owned_low_color.py": "6d67a6f69cbcec330a53d9c3bdf220737e14f40118edeb9e9edacf221fa3772f"
+      },
+      "allowed_removed_base_copy_sites": 0,
+      "remaining_executable_ast_equal": true
+    }
+  ],
+  "limitations": "Static structural review complements isolation tests and full-output experiments; it does not prove runtime speed or general coloring completeness.",
+  "audit_program_sha256": "745b3b89dca2ffd751fa69ee81eb13695654f7b1bc7e7b86665d9870f322a448",
+  "audit_program_source": "\"\"\"Independently compare the intended narrow optimization with frozen ASTs.\n\nThis development audit imports no project algorithms and executes no coloring.\nRun after the owned files settle; it prints a portable report to standard out.\n\"\"\"\n\nimport ast\nimport hashlib\nimport json\nfrom pathlib import Path\n\n\nROOT = Path(__file__).resolve().parents[1]\nRENAMES = {\n    \"propagate_prefilter_contacts\": \"propagate_owned_contacts\",\n    \"solve_prefilter_contacts\": \"solve_owned_contacts\",\n    \"solve_prefilter_triangle_saturation\": \"solve_owned_triangle_saturation\",\n}\n\n\nclass Normalize(ast.NodeTransformer):\n    \"\"\"Allow documented names, docstrings, and exactly one old copy removal.\"\"\"\n\n    def __init__(self, baseline):\n        self.baseline = baseline\n        self.removed_base_copies = 0\n\n    def visit_Expr(self, node):\n        \"\"\"Docstrings do not affect the scientific computation under review.\"\"\"\n        if isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):\n            return None\n        return self.generic_visit(node)\n\n    def visit_FunctionDef(self, node):\n        node.name = RENAMES.get(node.name, node.name)\n        return self.generic_visit(node)\n\n    def visit_Name(self, node):\n        node.id = RENAMES.get(node.id, node.id)\n        return node\n\n    def visit_ImportFrom(self, node):\n        if node.module == \"scripts.quaternary_triangle_saturation_prefilter_contacts\":\n            node.module = \"scripts.quaternary_triangle_saturation_owned_contacts\"\n        for alias in node.names:\n            alias.name = RENAMES.get(alias.name, alias.name)\n        return node\n\n    def visit_Assign(self, node):\n        if len(node.targets) == 1 and isinstance(node.targets[0], ast.Name) and node.targets[0].id == \"IMPLEMENTATION_VERSION\":\n            node.value = ast.Constant(value=\"DECLARED_IMPLEMENTATION_IDENTIFIER\")\n        return self.generic_visit(node)\n\n    def visit_Call(self, node):\n        if self.baseline and isinstance(node.func, ast.Name) and node.func.id == \"deepcopy\" and len(node.args) == 1 and not node.keywords and isinstance(node.args[0], ast.Name) and node.args[0].id == \"base\":\n            self.removed_base_copies += 1\n            return node.args[0]\n        return self.generic_visit(node)\n\n\ndef review():\n    \"\"\"Require all executable structure beyond the single intended edit equal.\"\"\"\n    rows = []\n    for part in (\"contacts\", \"low_color\"):\n        paths = [f\"scripts/quaternary_triangle_saturation_{version}_{part}.py\" for version in (\"prefilter\", \"owned\")]\n        payloads = [(ROOT / path).read_bytes() for path in paths]\n        trees = [ast.parse(payload.decode(\"utf-8\")) for payload in payloads]\n        normalizers = [Normalize(True), Normalize(False)]\n        normalized = [ast.dump(normalizer.visit(tree), include_attributes=False) for normalizer, tree in zip(normalizers, trees)]\n        copies = normalizers[0].removed_base_copies\n        assert copies == (1 if part == \"contacts\" else 0), \"unexpected number of baseline copy sites\"\n        assert normalized[0] == normalized[1], \"additional executable AST change\"\n        rows.append({\"files\": paths, \"source_sha256\": {path: hashlib.sha256(data).hexdigest() for path, data in zip(paths, payloads)}, \"allowed_removed_base_copy_sites\": copies, \"remaining_executable_ast_equal\": True})\n    return {\"passed\": True, \"method\": \"Python AST equality after explicit symbol/module renaming, implementation identifiers, docstring removal, and the single baseline deepcopy(base) site removal\", \"project_modules_imported\": 0, \"producer_runs\": 0, \"oracle_searches\": 0, \"files\": rows, \"limitations\": \"Static structural review complements isolation tests and full-output experiments; it does not prove runtime speed or general coloring completeness.\"}\n\n\nif __name__ == \"__main__\":\n    print(json.dumps(review(), ensure_ascii=False, indent=2))\n"
+}

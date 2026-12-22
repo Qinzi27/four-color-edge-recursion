@@ -1,0 +1,10 @@
+{
+  "status": "withdrawn-invalid",
+  "reason": "Initial raw input anchors were omitted from the saved additional-commitment ledger in A/B/C analysis.",
+  "affected_rows": 504,
+  "witnesses_violating_initial_anchors": 153,
+  "old_result_sha256": "3267b05cdb9d2e774194a0ee4945ea813cf01a448152a26ca9d9477d2f68fcc9",
+  "old_script_sha256": "1cd27e605feae12c3b70ecba28a7587f6dfaa06f937e0e60941fe7b05e5ee1eb",
+  "replacement_script": "outputs/safe-commit-certificate-coverage-v2-2026-10-18.py",
+  "policy": "Old frozen artifacts retained unchanged; no old coverage count is accepted."
+}

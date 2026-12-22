@@ -1,0 +1,15 @@
+{
+  "stage": "prepare",
+  "command_arguments": [
+    "scripts/validate_quaternary_nogood_ablation.py",
+    "prepare",
+    "--manifest",
+    "outputs/quaternary-nogood-ablation-manifest-2026-10-18.json.gz"
+  ],
+  "started_at_utc": "2026-10-18T06:04:32.693012+00:00",
+  "completed_at_utc": "2026-10-18T06:04:43.178179+00:00",
+  "command_wall_seconds": 10.485393999999815,
+  "exit_code": 0,
+  "log": "outputs/nogood-ablation-prepare-2026-10-18.txt",
+  "process_local_temporary_directory": false
+}

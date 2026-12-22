@@ -1,0 +1,20 @@
+{
+  "status": "complete-summary-binding-not-a-new-mathematical-check",
+  "original_sources_unchanged": 357,
+  "files": {
+    "docs/SAFE_COMMIT_THEORY_DRAFT-2026-10-18.md": "dfc3e211faa38d3e3e3a59f34ec6591b4713e4e166a47b8ddf04b2102f5dad4f",
+    "docs/SAFE_COMMIT_OBSTRUCTION_RESULTS-2026-10-18.md": "2898eb2b0f1eba5393817d7a8d2aab136eda9655fe6ae89c4c8953adb7656372",
+    "NEXT_STEP.md": "a16cde2ea328d603e7e93a7ceac766f8f737b1dbdbd400e878347dc865ed84a5",
+    "outputs/NEXT_STEP-before-safe-commit-2026-10-18.md": "f4aebf046bb6536b1e8ebca8975d9ccae965bd80ecb43f0697fe502dfe2bf1a9",
+    "outputs/safe-commit-obstacle-independent-review-2026-10-18.json": "4df50ecde436152e1b1c626ecc5794972f46f64a0817625508113faa53b4565b",
+    "outputs/safe-commit-obstacle-path-2026-10-18-independent-review.json": "5ec175db0e9926a853d76c0ba3446a3ab46005d4e3f8a8e3f916b7f29cd1d254",
+    "outputs/safe-commit-obstacle-path-2026-10-18-structural-review.json": "af5d30eb9cc375989e268320523681462aeb0f64e8d9c776523186251f4dd501",
+    "outputs/safe-commit-certificate-coverage-v3-independent-review-2026-10-18.json": "8620b86c09c7c87c65d4450bdfb4eb04f39eee5c2a89a76717ddcc0413819087",
+    "outputs/safe-commit-certificate-coverage-v3-2026-10-18.selftest.json": "8ed9e45407b13d3b18e2b21692a03ff77fb40c5997f47c6e7ad456228c4c391e",
+    "outputs/safe-commit-certificate-coverage-2026-10-18.withdrawn.json": "77a593d83a8b4a09dfd6adcc63e404c45cdb4eb4f0e9e588b328e101490b4b02",
+    "outputs/safe-commit-certificate-coverage-v2-2026-10-18.execution-failed.json": "77cde1bce0bb3e9ea7c02bc69272506b308ebdaaa97bdf8d726f16b0811374f5"
+  },
+  "current_scope": "One planar adversarial graph, actual abstract input-order on/off 16-event prefixes; no mother-peer geometric counterexample.",
+  "reused_software_baseline": "Same unchanged 357 sources passed 2207 unittest and validate tests earlier on 2026-10-18; not rerun for this documentation/output-only work.",
+  "preservation": "Original outputs, withdrawn v1, failed v2 and complete previous NEXT_STEP bytes retained."
+}

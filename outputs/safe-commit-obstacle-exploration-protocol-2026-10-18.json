@@ -1,0 +1,1374 @@
+{
+  "access": "Full author PDF downloaded; Figure 1 visually inspected.",
+  "barrier": "Both complete structural records saved and read back before exact search.",
+  "construction": {
+    "after": {
+      "anchors": {
+        "p_a1": 1,
+        "p_a2": 1,
+        "p_b1": 1,
+        "p_b2": 1,
+        "p_c1": 1,
+        "p_c2": 1,
+        "p_d1": 1,
+        "p_d2": 1,
+        "p_u1": 1,
+        "p_u2": 1,
+        "p_v1": 1,
+        "p_v2": 1,
+        "p_y1": 1,
+        "p_y2": 1,
+        "p_z1": 1,
+        "p_z2": 1
+      },
+      "lines": [
+        {
+          "id": "L0",
+          "kind": "separator",
+          "left": "a1",
+          "right": "b1"
+        },
+        {
+          "id": "L1",
+          "kind": "separator",
+          "left": "a1",
+          "right": "y1"
+        },
+        {
+          "id": "L2",
+          "kind": "separator",
+          "left": "b1",
+          "right": "y1"
+        },
+        {
+          "id": "L3",
+          "kind": "separator",
+          "left": "c1",
+          "right": "d1"
+        },
+        {
+          "id": "L4",
+          "kind": "separator",
+          "left": "c1",
+          "right": "z1"
+        },
+        {
+          "id": "L5",
+          "kind": "separator",
+          "left": "d1",
+          "right": "z1"
+        },
+        {
+          "id": "L6",
+          "kind": "separator",
+          "left": "y1",
+          "right": "z1"
+        },
+        {
+          "id": "L7",
+          "kind": "separator",
+          "left": "u1",
+          "right": "a1"
+        },
+        {
+          "id": "L8",
+          "kind": "separator",
+          "left": "u1",
+          "right": "c1"
+        },
+        {
+          "id": "L9",
+          "kind": "separator",
+          "left": "v1",
+          "right": "b1"
+        },
+        {
+          "id": "L10",
+          "kind": "separator",
+          "left": "v1",
+          "right": "d1"
+        },
+        {
+          "id": "L11",
+          "kind": "separator",
+          "left": "a2",
+          "right": "b2"
+        },
+        {
+          "id": "L12",
+          "kind": "separator",
+          "left": "a2",
+          "right": "y2"
+        },
+        {
+          "id": "L13",
+          "kind": "separator",
+          "left": "b2",
+          "right": "y2"
+        },
+        {
+          "id": "L14",
+          "kind": "separator",
+          "left": "c2",
+          "right": "d2"
+        },
+        {
+          "id": "L15",
+          "kind": "separator",
+          "left": "c2",
+          "right": "z2"
+        },
+        {
+          "id": "L16",
+          "kind": "separator",
+          "left": "d2",
+          "right": "z2"
+        },
+        {
+          "id": "L17",
+          "kind": "separator",
+          "left": "y2",
+          "right": "z2"
+        },
+        {
+          "id": "L18",
+          "kind": "separator",
+          "left": "u2",
+          "right": "a2"
+        },
+        {
+          "id": "L19",
+          "kind": "separator",
+          "left": "u2",
+          "right": "c2"
+        },
+        {
+          "id": "L20",
+          "kind": "separator",
+          "left": "v2",
+          "right": "b2"
+        },
+        {
+          "id": "L21",
+          "kind": "separator",
+          "left": "v2",
+          "right": "d2"
+        },
+        {
+          "id": "L22",
+          "kind": "separator",
+          "left": "u1",
+          "right": "u2"
+        },
+        {
+          "id": "L23",
+          "kind": "separator",
+          "left": "v1",
+          "right": "v2"
+        },
+        {
+          "id": "L24",
+          "kind": "separator",
+          "left": "u1",
+          "right": "v2"
+        },
+        {
+          "id": "L25",
+          "kind": "separator",
+          "left": "v1",
+          "right": "u2"
+        },
+        {
+          "id": "L26",
+          "kind": "separator",
+          "left": "u1",
+          "right": "p_u1"
+        },
+        {
+          "id": "L27",
+          "kind": "separator",
+          "left": "v1",
+          "right": "p_v1"
+        },
+        {
+          "id": "L28",
+          "kind": "separator",
+          "left": "a1",
+          "right": "p_a1"
+        },
+        {
+          "id": "L29",
+          "kind": "separator",
+          "left": "b1",
+          "right": "p_b1"
+        },
+        {
+          "id": "L30",
+          "kind": "separator",
+          "left": "y1",
+          "right": "p_y1"
+        },
+        {
+          "id": "L31",
+          "kind": "separator",
+          "left": "c1",
+          "right": "p_c1"
+        },
+        {
+          "id": "L32",
+          "kind": "separator",
+          "left": "d1",
+          "right": "p_d1"
+        },
+        {
+          "id": "L33",
+          "kind": "separator",
+          "left": "z1",
+          "right": "p_z1"
+        },
+        {
+          "id": "L34",
+          "kind": "separator",
+          "left": "u2",
+          "right": "p_u2"
+        },
+        {
+          "id": "L35",
+          "kind": "separator",
+          "left": "v2",
+          "right": "p_v2"
+        },
+        {
+          "id": "L36",
+          "kind": "separator",
+          "left": "a2",
+          "right": "p_a2"
+        },
+        {
+          "id": "L37",
+          "kind": "separator",
+          "left": "b2",
+          "right": "p_b2"
+        },
+        {
+          "id": "L38",
+          "kind": "separator",
+          "left": "y2",
+          "right": "p_y2"
+        },
+        {
+          "id": "L39",
+          "kind": "separator",
+          "left": "c2",
+          "right": "p_c2"
+        },
+        {
+          "id": "L40",
+          "kind": "separator",
+          "left": "d2",
+          "right": "p_d2"
+        },
+        {
+          "id": "L41",
+          "kind": "separator",
+          "left": "z2",
+          "right": "p_z2"
+        }
+      ],
+      "sides": [
+        "p_u1",
+        "u1",
+        "v1",
+        "a1",
+        "b1",
+        "y1",
+        "c1",
+        "d1",
+        "z1",
+        "u2",
+        "v2",
+        "a2",
+        "b2",
+        "y2",
+        "c2",
+        "d2",
+        "z2",
+        "p_v1",
+        "p_a1",
+        "p_b1",
+        "p_y1",
+        "p_c1",
+        "p_d1",
+        "p_z1",
+        "p_u2",
+        "p_v2",
+        "p_a2",
+        "p_b2",
+        "p_y2",
+        "p_c2",
+        "p_d2",
+        "p_z2"
+      ]
+    },
+    "before": {
+      "anchors": {
+        "p_a1": 1,
+        "p_a2": 1,
+        "p_b1": 1,
+        "p_b2": 1,
+        "p_c1": 1,
+        "p_c2": 1,
+        "p_d1": 1,
+        "p_d2": 1,
+        "p_u2": 1,
+        "p_v1": 1,
+        "p_v2": 1,
+        "p_y1": 1,
+        "p_y2": 1,
+        "p_z1": 1,
+        "p_z2": 1
+      },
+      "lines": [
+        {
+          "id": "L0",
+          "kind": "separator",
+          "left": "a1",
+          "right": "b1"
+        },
+        {
+          "id": "L1",
+          "kind": "separator",
+          "left": "a1",
+          "right": "y1"
+        },
+        {
+          "id": "L2",
+          "kind": "separator",
+          "left": "b1",
+          "right": "y1"
+        },
+        {
+          "id": "L3",
+          "kind": "separator",
+          "left": "c1",
+          "right": "d1"
+        },
+        {
+          "id": "L4",
+          "kind": "separator",
+          "left": "c1",
+          "right": "z1"
+        },
+        {
+          "id": "L5",
+          "kind": "separator",
+          "left": "d1",
+          "right": "z1"
+        },
+        {
+          "id": "L6",
+          "kind": "separator",
+          "left": "y1",
+          "right": "z1"
+        },
+        {
+          "id": "L7",
+          "kind": "separator",
+          "left": "u1",
+          "right": "a1"
+        },
+        {
+          "id": "L8",
+          "kind": "separator",
+          "left": "u1",
+          "right": "c1"
+        },
+        {
+          "id": "L9",
+          "kind": "separator",
+          "left": "v1",
+          "right": "b1"
+        },
+        {
+          "id": "L10",
+          "kind": "separator",
+          "left": "v1",
+          "right": "d1"
+        },
+        {
+          "id": "L11",
+          "kind": "separator",
+          "left": "a2",
+          "right": "b2"
+        },
+        {
+          "id": "L12",
+          "kind": "separator",
+          "left": "a2",
+          "right": "y2"
+        },
+        {
+          "id": "L13",
+          "kind": "separator",
+          "left": "b2",
+          "right": "y2"
+        },
+        {
+          "id": "L14",
+          "kind": "separator",
+          "left": "c2",
+          "right": "d2"
+        },
+        {
+          "id": "L15",
+          "kind": "separator",
+          "left": "c2",
+          "right": "z2"
+        },
+        {
+          "id": "L16",
+          "kind": "separator",
+          "left": "d2",
+          "right": "z2"
+        },
+        {
+          "id": "L17",
+          "kind": "separator",
+          "left": "y2",
+          "right": "z2"
+        },
+        {
+          "id": "L18",
+          "kind": "separator",
+          "left": "u2",
+          "right": "a2"
+        },
+        {
+          "id": "L19",
+          "kind": "separator",
+          "left": "u2",
+          "right": "c2"
+        },
+        {
+          "id": "L20",
+          "kind": "separator",
+          "left": "v2",
+          "right": "b2"
+        },
+        {
+          "id": "L21",
+          "kind": "separator",
+          "left": "v2",
+          "right": "d2"
+        },
+        {
+          "id": "L22",
+          "kind": "separator",
+          "left": "u1",
+          "right": "u2"
+        },
+        {
+          "id": "L23",
+          "kind": "separator",
+          "left": "v1",
+          "right": "v2"
+        },
+        {
+          "id": "L24",
+          "kind": "separator",
+          "left": "u1",
+          "right": "v2"
+        },
+        {
+          "id": "L25",
+          "kind": "separator",
+          "left": "v1",
+          "right": "u2"
+        },
+        {
+          "id": "L26",
+          "kind": "separator",
+          "left": "u1",
+          "right": "p_u1"
+        },
+        {
+          "id": "L27",
+          "kind": "separator",
+          "left": "v1",
+          "right": "p_v1"
+        },
+        {
+          "id": "L28",
+          "kind": "separator",
+          "left": "a1",
+          "right": "p_a1"
+        },
+        {
+          "id": "L29",
+          "kind": "separator",
+          "left": "b1",
+          "right": "p_b1"
+        },
+        {
+          "id": "L30",
+          "kind": "separator",
+          "left": "y1",
+          "right": "p_y1"
+        },
+        {
+          "id": "L31",
+          "kind": "separator",
+          "left": "c1",
+          "right": "p_c1"
+        },
+        {
+          "id": "L32",
+          "kind": "separator",
+          "left": "d1",
+          "right": "p_d1"
+        },
+        {
+          "id": "L33",
+          "kind": "separator",
+          "left": "z1",
+          "right": "p_z1"
+        },
+        {
+          "id": "L34",
+          "kind": "separator",
+          "left": "u2",
+          "right": "p_u2"
+        },
+        {
+          "id": "L35",
+          "kind": "separator",
+          "left": "v2",
+          "right": "p_v2"
+        },
+        {
+          "id": "L36",
+          "kind": "separator",
+          "left": "a2",
+          "right": "p_a2"
+        },
+        {
+          "id": "L37",
+          "kind": "separator",
+          "left": "b2",
+          "right": "p_b2"
+        },
+        {
+          "id": "L38",
+          "kind": "separator",
+          "left": "y2",
+          "right": "p_y2"
+        },
+        {
+          "id": "L39",
+          "kind": "separator",
+          "left": "c2",
+          "right": "p_c2"
+        },
+        {
+          "id": "L40",
+          "kind": "separator",
+          "left": "d2",
+          "right": "p_d2"
+        },
+        {
+          "id": "L41",
+          "kind": "separator",
+          "left": "z2",
+          "right": "p_z2"
+        }
+      ],
+      "sides": [
+        "p_u1",
+        "u1",
+        "v1",
+        "a1",
+        "b1",
+        "y1",
+        "c1",
+        "d1",
+        "z1",
+        "u2",
+        "v2",
+        "a2",
+        "b2",
+        "y2",
+        "c2",
+        "d2",
+        "z2",
+        "p_v1",
+        "p_a1",
+        "p_b1",
+        "p_y1",
+        "p_c1",
+        "p_d1",
+        "p_z1",
+        "p_u2",
+        "p_v2",
+        "p_a2",
+        "p_b2",
+        "p_y2",
+        "p_c2",
+        "p_d2",
+        "p_z2"
+      ]
+    },
+    "core_edges": [
+      [
+        "a1",
+        "b1"
+      ],
+      [
+        "a1",
+        "y1"
+      ],
+      [
+        "b1",
+        "y1"
+      ],
+      [
+        "c1",
+        "d1"
+      ],
+      [
+        "c1",
+        "z1"
+      ],
+      [
+        "d1",
+        "z1"
+      ],
+      [
+        "y1",
+        "z1"
+      ],
+      [
+        "u1",
+        "a1"
+      ],
+      [
+        "u1",
+        "c1"
+      ],
+      [
+        "v1",
+        "b1"
+      ],
+      [
+        "v1",
+        "d1"
+      ],
+      [
+        "a2",
+        "b2"
+      ],
+      [
+        "a2",
+        "y2"
+      ],
+      [
+        "b2",
+        "y2"
+      ],
+      [
+        "c2",
+        "d2"
+      ],
+      [
+        "c2",
+        "z2"
+      ],
+      [
+        "d2",
+        "z2"
+      ],
+      [
+        "y2",
+        "z2"
+      ],
+      [
+        "u2",
+        "a2"
+      ],
+      [
+        "u2",
+        "c2"
+      ],
+      [
+        "v2",
+        "b2"
+      ],
+      [
+        "v2",
+        "d2"
+      ],
+      [
+        "u1",
+        "u2"
+      ],
+      [
+        "v1",
+        "v2"
+      ],
+      [
+        "u1",
+        "v2"
+      ],
+      [
+        "v1",
+        "u2"
+      ]
+    ],
+    "core_vertices": [
+      "u1",
+      "v1",
+      "a1",
+      "b1",
+      "y1",
+      "c1",
+      "d1",
+      "z1",
+      "u2",
+      "v2",
+      "a2",
+      "b2",
+      "y2",
+      "c2",
+      "d2",
+      "z2"
+    ],
+    "drawing": {
+      "edge_polylines": {
+        "a1--b1": [
+          [
+            -400,
+            200
+          ],
+          [
+            -400,
+            -200
+          ]
+        ],
+        "a1--p_a1": [
+          [
+            -400,
+            200
+          ],
+          [
+            -399,
+            202
+          ]
+        ],
+        "a1--y1": [
+          [
+            -400,
+            200
+          ],
+          [
+            -100,
+            0
+          ]
+        ],
+        "a2--b2": [
+          [
+            800,
+            200
+          ],
+          [
+            800,
+            -200
+          ]
+        ],
+        "a2--p_a2": [
+          [
+            800,
+            200
+          ],
+          [
+            801,
+            202
+          ]
+        ],
+        "a2--y2": [
+          [
+            800,
+            200
+          ],
+          [
+            1100,
+            0
+          ]
+        ],
+        "b1--p_b1": [
+          [
+            -400,
+            -200
+          ],
+          [
+            -399,
+            -198
+          ]
+        ],
+        "b1--y1": [
+          [
+            -400,
+            -200
+          ],
+          [
+            -100,
+            0
+          ]
+        ],
+        "b2--p_b2": [
+          [
+            800,
+            -200
+          ],
+          [
+            801,
+            -198
+          ]
+        ],
+        "b2--y2": [
+          [
+            800,
+            -200
+          ],
+          [
+            1100,
+            0
+          ]
+        ],
+        "c1--d1": [
+          [
+            400,
+            200
+          ],
+          [
+            400,
+            -200
+          ]
+        ],
+        "c1--p_c1": [
+          [
+            400,
+            200
+          ],
+          [
+            401,
+            202
+          ]
+        ],
+        "c1--z1": [
+          [
+            400,
+            200
+          ],
+          [
+            100,
+            0
+          ]
+        ],
+        "c2--d2": [
+          [
+            1600,
+            200
+          ],
+          [
+            1600,
+            -200
+          ]
+        ],
+        "c2--p_c2": [
+          [
+            1600,
+            200
+          ],
+          [
+            1601,
+            202
+          ]
+        ],
+        "c2--z2": [
+          [
+            1600,
+            200
+          ],
+          [
+            1300,
+            0
+          ]
+        ],
+        "d1--p_d1": [
+          [
+            400,
+            -200
+          ],
+          [
+            401,
+            -198
+          ]
+        ],
+        "d1--z1": [
+          [
+            400,
+            -200
+          ],
+          [
+            100,
+            0
+          ]
+        ],
+        "d2--p_d2": [
+          [
+            1600,
+            -200
+          ],
+          [
+            1601,
+            -198
+          ]
+        ],
+        "d2--z2": [
+          [
+            1600,
+            -200
+          ],
+          [
+            1300,
+            0
+          ]
+        ],
+        "u1--a1": [
+          [
+            0,
+            600
+          ],
+          [
+            -400,
+            200
+          ]
+        ],
+        "u1--c1": [
+          [
+            0,
+            600
+          ],
+          [
+            400,
+            200
+          ]
+        ],
+        "u1--p_u1": [
+          [
+            0,
+            600
+          ],
+          [
+            1,
+            602
+          ]
+        ],
+        "u1--u2": [
+          [
+            0,
+            600
+          ],
+          [
+            1200,
+            600
+          ]
+        ],
+        "u1--v2": [
+          [
+            0,
+            600
+          ],
+          [
+            600,
+            400
+          ],
+          [
+            600,
+            -400
+          ],
+          [
+            1200,
+            -600
+          ]
+        ],
+        "u2--a2": [
+          [
+            1200,
+            600
+          ],
+          [
+            800,
+            200
+          ]
+        ],
+        "u2--c2": [
+          [
+            1200,
+            600
+          ],
+          [
+            1600,
+            200
+          ]
+        ],
+        "u2--p_u2": [
+          [
+            1200,
+            600
+          ],
+          [
+            1201,
+            602
+          ]
+        ],
+        "v1--b1": [
+          [
+            0,
+            -600
+          ],
+          [
+            -400,
+            -200
+          ]
+        ],
+        "v1--d1": [
+          [
+            0,
+            -600
+          ],
+          [
+            400,
+            -200
+          ]
+        ],
+        "v1--p_v1": [
+          [
+            0,
+            -600
+          ],
+          [
+            1,
+            -598
+          ]
+        ],
+        "v1--u2": [
+          [
+            0,
+            -600
+          ],
+          [
+            0,
+            -800
+          ],
+          [
+            1800,
+            -800
+          ],
+          [
+            1800,
+            800
+          ],
+          [
+            1200,
+            800
+          ],
+          [
+            1200,
+            600
+          ]
+        ],
+        "v1--v2": [
+          [
+            0,
+            -600
+          ],
+          [
+            1200,
+            -600
+          ]
+        ],
+        "v2--b2": [
+          [
+            1200,
+            -600
+          ],
+          [
+            800,
+            -200
+          ]
+        ],
+        "v2--d2": [
+          [
+            1200,
+            -600
+          ],
+          [
+            1600,
+            -200
+          ]
+        ],
+        "v2--p_v2": [
+          [
+            1200,
+            -600
+          ],
+          [
+            1201,
+            -598
+          ]
+        ],
+        "y1--p_y1": [
+          [
+            -100,
+            0
+          ],
+          [
+            -99,
+            2
+          ]
+        ],
+        "y1--z1": [
+          [
+            -100,
+            0
+          ],
+          [
+            100,
+            0
+          ]
+        ],
+        "y2--p_y2": [
+          [
+            1100,
+            0
+          ],
+          [
+            1101,
+            2
+          ]
+        ],
+        "y2--z2": [
+          [
+            1100,
+            0
+          ],
+          [
+            1300,
+            0
+          ]
+        ],
+        "z1--p_z1": [
+          [
+            100,
+            0
+          ],
+          [
+            101,
+            2
+          ]
+        ],
+        "z2--p_z2": [
+          [
+            1300,
+            0
+          ],
+          [
+            1301,
+            2
+          ]
+        ]
+      },
+      "points": {
+        "a1": [
+          -400,
+          200
+        ],
+        "a2": [
+          800,
+          200
+        ],
+        "b1": [
+          -400,
+          -200
+        ],
+        "b2": [
+          800,
+          -200
+        ],
+        "c1": [
+          400,
+          200
+        ],
+        "c2": [
+          1600,
+          200
+        ],
+        "d1": [
+          400,
+          -200
+        ],
+        "d2": [
+          1600,
+          -200
+        ],
+        "p_a1": [
+          -399,
+          202
+        ],
+        "p_a2": [
+          801,
+          202
+        ],
+        "p_b1": [
+          -399,
+          -198
+        ],
+        "p_b2": [
+          801,
+          -198
+        ],
+        "p_c1": [
+          401,
+          202
+        ],
+        "p_c2": [
+          1601,
+          202
+        ],
+        "p_d1": [
+          401,
+          -198
+        ],
+        "p_d2": [
+          1601,
+          -198
+        ],
+        "p_u1": [
+          1,
+          602
+        ],
+        "p_u2": [
+          1201,
+          602
+        ],
+        "p_v1": [
+          1,
+          -598
+        ],
+        "p_v2": [
+          1201,
+          -598
+        ],
+        "p_y1": [
+          -99,
+          2
+        ],
+        "p_y2": [
+          1101,
+          2
+        ],
+        "p_z1": [
+          101,
+          2
+        ],
+        "p_z2": [
+          1301,
+          2
+        ],
+        "u1": [
+          0,
+          600
+        ],
+        "u2": [
+          1200,
+          600
+        ],
+        "v1": [
+          0,
+          -600
+        ],
+        "v2": [
+          1200,
+          -600
+        ],
+        "y1": [
+          -100,
+          0
+        ],
+        "y2": [
+          1100,
+          0
+        ],
+        "z1": [
+          100,
+          0
+        ],
+        "z2": [
+          1300,
+          0
+        ]
+      }
+    },
+    "literal": [
+      "p_u1",
+      1
+    ]
+  },
+  "created_utc": "2026-10-18T15:32:43.144689+00:00",
+  "exact_policy": "Independent raw-edge MRV DFS; no structural restrictions; full UNSAT tree.",
+  "exact_queries": [
+    "before",
+    "after"
+  ],
+  "input_count": 1,
+  "input_sha256": "d30ebdc372207dd0e77b9db328b7a27d8bd87613c758af6ef77f1d14b1bea3ae",
+  "limits": {
+    "exact_nodes_each": 1000000,
+    "exact_seconds_each_soft": 180,
+    "whole_seconds_soft": 900
+  },
+  "purpose": "One development counterexample candidate, not exhaustive search.",
+  "scope": {
+    "full_ablation_or_scheduler_run": false,
+    "geometric_export_and_mother_history": "not constructed",
+    "graph_planarity": "to check by explicit noncrossing polyline drawing",
+    "oracle_feedback_to_producer": false,
+    "reachable_from_standard_one_or_two_anchors": "not established"
+  },
+  "seed": null,
+  "selected_candidate": [
+    "p_u1",
+    1
+  ],
+  "selection": "Fixed theoretical candidate, not geometric scheduler output.",
+  "source_reference": "Borodin et al., June 7 2013, Figure 1 page 2, Havel H0 and H1.",
+  "source_url": "https://kam.mff.cuni.cz/~bernard/pub/4c4t.pdf",
+  "sources": {
+    "fourcolor/relation_names.py": "cc6566e959ab87c47d670dc8113d856f64e77132e5542c6d6ec8e98cec28d8cf",
+    "outputs/safe-commit-havel-source-2026-10-18.pdf": "3480389c4555befa0cb6b98ebc92eb2f08b21abdc26ce06b9ffa328725596207",
+    "outputs/safe-commit-obstacle-explore-2026-10-18.py": "f0a6e40681a07179a90dd8982442c4831dbfc3e40241b1f3607514563f3cc19d",
+    "scripts/quaternary_conditional_diamond.py": "e22504d37fc50b84cc8521e33cd043048b661f45b53a29312a1e5189b4acf947",
+    "scripts/quaternary_conditional_diamond_contacts.py": "43697c2091438fab6e77adc55ca7654c7a224f0c434ecb38182426e7591fb54a",
+    "scripts/quaternary_contact_model.py": "12bd29155a224d72484981033f2fa18ca3c6ac1c9193bd919602c78d929b9dd1",
+    "scripts/quaternary_logical_neq_contacts.py": "791db278ed7f7e2419d3d3a6c7f09c89521019bc596eb16f316e8e6104d106a2",
+    "scripts/quaternary_odd_wheel.py": "72e678a10ce6de76503bfd93145ec2cc67a17898037fec237efdf1e51c45502b",
+    "scripts/quaternary_odd_wheel_contacts.py": "da27189421eab146bb9d6502b80e2f95f04bf141202a913c1cc41be235199a33",
+    "scripts/quaternary_triangle_saturation.py": "8f030a1daa686667640d8ac419a78002d5789dbfd12369a24474a209a13089de",
+    "scripts/quaternary_triangle_saturation_contacts.py": "1f1af1ed0c2e5a07ed21104fee60ffa564796379e0d10b7918a5968dbddc3346",
+    "scripts/quaternary_triangle_saturation_owned_contacts.py": "0e4b214be4ed9f0ee4d583c4382bb4ea899f547fa1e93244d639333b7e0bdc50",
+    "scripts/quaternary_triangle_saturation_prefilter.py": "3b966ac1b437e3386033ea94ee0b958a4147748c5d3f712029c1ea48fbbe8409"
+  },
+  "structural_call_count": 2,
+  "structural_producer": "propagate_owned_contacts on before and after literals",
+  "version": "safe-commit-havel-precommitment-obstacle-v1"
+}

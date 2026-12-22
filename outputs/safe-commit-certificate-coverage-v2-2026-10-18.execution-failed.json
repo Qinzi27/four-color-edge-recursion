@@ -1,0 +1,7 @@
+{
+  "status": "selftest-execution-failed-no-coverage-result",
+  "script_sha256": "05a868bc298ee085f336390f5f0ea15581a78045f75bbeea9dfcdf8d2452ca56",
+  "failure": "selftest local variable prefix shadowed output Path, causing AttributeError before result write",
+  "coverage_run_executed": false,
+  "replacement": "outputs/safe-commit-certificate-coverage-v3-2026-10-18.py"
+}

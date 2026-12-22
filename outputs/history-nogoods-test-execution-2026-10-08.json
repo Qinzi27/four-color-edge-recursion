@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "path": "outputs/history-nogoods-unittest-2026-10-08.txt",
+      "sha256": "4d11697ae2f04ba3a8d8f3653e1106a340f14426a56a1a9ab9161f83acf783ed",
+      "tests": 2030,
+      "unittest_seconds": 184.455,
+      "error_records": 53,
+      "all_errors_are_windows_hardlink_permission": true,
+      "passed": false,
+      "execution_context": "workspace sandbox"
+    },
+    {
+      "path": "outputs/history-nogoods-unittest-2026-10-08-r2.txt",
+      "sha256": "18dd6b53af87cbd0094ae653441befee29f6af9613f5d962c02a9b592f960d66",
+      "tests": 2030,
+      "unittest_seconds": 185.107,
+      "error_records": 0,
+      "all_errors_are_windows_hardlink_permission": null,
+      "passed": true,
+      "execution_context": "approved execution outside sandbox; same frozen source"
+    },
+    {
+      "path": "outputs/history-nogoods-validation-2026-10-08.txt",
+      "sha256": "68beea080c78eaf648416b2457eea7a8a302df26ca097b9dfec5adb43fc3a00a",
+      "tests": 2030,
+      "unittest_seconds": 202.9,
+      "error_records": 0,
+      "all_errors_are_windows_hardlink_permission": null,
+      "passed": true,
+      "execution_context": "approved execution outside sandbox; same frozen source"
+    }
+  ],
+  "scope": "53 initial error records include subtests; every error was the old atomic hardlink operation. No frozen source changed for the rerun. TEMP/TMP were process-local workspace test directories; no system settings changed."
+}

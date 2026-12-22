@@ -1,0 +1,19 @@
+{
+  "stage": "check",
+  "started_at_utc": "2026-10-09T11:08:41.284731+00:00",
+  "completed_at_utc": "2026-10-09T11:12:41.018159+00:00",
+  "command_arguments": [
+    "scripts/validate_quaternary_nogood_fresh.py",
+    "check",
+    "--manifest",
+    "outputs/quaternary-nogood-fresh-manifest-2026-10-09.json.gz",
+    "--report",
+    "outputs/quaternary-nogood-fresh-2026-10-09.json.gz",
+    "--output",
+    "outputs/quaternary-nogood-fresh-check-2026-10-09.json"
+  ],
+  "command_wall_seconds": 239.73263009999937,
+  "exit_code": 0,
+  "log": "outputs/nogood-fresh-check-2026-10-09.txt",
+  "process_local_temporary_directory": false
+}

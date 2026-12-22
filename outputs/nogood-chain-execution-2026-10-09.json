@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "path": "outputs/nogood-chain-unittest-2026-10-09.txt",
+      "sha256": "debf901ffdab4580cb3c4a6bfb9388f3b1492957706eba9f2645b2105e71888d",
+      "tests": 2113,
+      "unittest_seconds": 241.32,
+      "command_seconds": 252.03009350000139,
+      "passed": true,
+      "execution_context": "approved execution outside sandbox; existing atomic-hardlink tests retained"
+    },
+    {
+      "path": "outputs/nogood-chain-validation-2026-10-09.txt",
+      "sha256": "0fdbc53811350bc6ea0851de78513b11db688a88a88de7960d33c91cac2d48bb",
+      "tests": 2113,
+      "unittest_seconds": 246.492,
+      "command_seconds": 257.1787554000002,
+      "passed": true,
+      "execution_context": "approved execution outside sandbox; existing atomic-hardlink tests retained"
+    }
+  ],
+  "run_command_seconds": 237.65587009999945,
+  "saved_check_command_seconds": 86.81938830000217,
+  "scope": "Command timers include startup, input binding and log streaming; formal internal timers are separate. No controlled speed comparison. TEMP/TMP set only for each test process; no system settings or frozen source changes."
+}

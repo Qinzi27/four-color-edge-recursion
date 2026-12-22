@@ -1,0 +1,19 @@
+{
+  "stage": "check",
+  "command_arguments": [
+    "scripts/validate_quaternary_nogood_ablation.py",
+    "check",
+    "--manifest",
+    "outputs/quaternary-nogood-ablation-manifest-2026-10-18.json.gz",
+    "--report",
+    "outputs/quaternary-nogood-ablation-2026-10-18.json.gz",
+    "--output",
+    "outputs/quaternary-nogood-ablation-check-2026-10-18.json"
+  ],
+  "started_at_utc": "2026-10-18T06:30:22.742770+00:00",
+  "completed_at_utc": "2026-10-18T06:38:59.423846+00:00",
+  "command_wall_seconds": 516.6809155000001,
+  "exit_code": 0,
+  "log": "outputs/nogood-ablation-check-2026-10-18.txt",
+  "process_local_temporary_directory": false
+}

@@ -27,3 +27,6 @@ scripts/quaternary_odd_cycle_eq_inputs.py -text
 tests/test_quaternary_odd_cycle_eq_inputs.py -text
 tests/test_quaternary_candidate_scan.py -text
 tests/test_check_quaternary_candidate_scan.py -text
+
+# The October ablation manifest binds the original CRLF bytes of this runner.
+scripts/validate_quaternary_nogood_ablation.py -text

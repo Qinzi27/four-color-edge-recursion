@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "script_sha256": "1cd27e605feae12c3b70ecba28a7587f6dfaa06f937e0e60941fe7b05e5ee1eb",
+  "simple_labeled_graphs_n_le_4": 75,
+  "additional_fixture": "four-cycle wheel; all three-rim pin assignments",
+  "supported_and_unsupported_candidate_checks": 2040,
+  "unsupported_candidates_checked": 24,
+  "positive_certificates": {
+    "boundary_symmetry": 1752,
+    "candidate_kempe": 1752,
+    "list_peeling": 2016
+  },
+  "all_positive_certificates_independently_supported": true
+}

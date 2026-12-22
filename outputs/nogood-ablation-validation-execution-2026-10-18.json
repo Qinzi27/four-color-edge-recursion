@@ -1,0 +1,14 @@
+{
+  "stage": "validation",
+  "command_arguments": [
+    "scripts/validate.py",
+    "--output",
+    "outputs/validation-nogood-ablation-2026-10-18.json"
+  ],
+  "started_at_utc": "2026-10-18T06:43:57.134320+00:00",
+  "completed_at_utc": "2026-10-18T06:56:45.424403+00:00",
+  "command_wall_seconds": 768.2897604999998,
+  "exit_code": 0,
+  "log": "outputs/nogood-ablation-validation-2026-10-18.txt",
+  "process_local_temporary_directory": true
+}

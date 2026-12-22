@@ -1,0 +1,45 @@
+{
+  "kind": "October archive transport and clean restoration check",
+  "passed": true,
+  "python": "3.12.14",
+  "zlib": "1.3.2",
+  "script": {
+    "path": "scripts/pack_october_evidence.py",
+    "sha256": "5a56436185cacb09d9b5f9cf9a1a308ab6772475edea0ce7928664c43786b07c"
+  },
+  "index": {
+    "path": "outputs/october-evidence-2026-12-22.json",
+    "bytes": 1097131,
+    "sha256": "0ff0b25836a084c69a6ecc5e42657172e4719c5121c1fc02776a25f775c7e3a6"
+  },
+  "volumes": 7,
+  "xz_bytes": 25270348,
+  "total_with_index_bytes": 26367479,
+  "shard_directories": 11,
+  "shards": 3532,
+  "gzip_bytes": 371564409,
+  "json_bytes": 7678798000,
+  "verbatim_gzip_fallbacks": 0,
+  "inventory_sha256": "0afef191a1b15743928d9d4d3e962d57ea90c49155c0213e2c40e8875a245a0d",
+  "inventory_encoding": "SHA-256 of ASCII lines <repository-relative path> <gzip SHA-256>, sorted by path, LF separator, no final LF.",
+  "checks": {
+    "verify_compare_byte_equal": 3532,
+    "fresh_restore_checked": 3532,
+    "independent_restored_directory_to_original_byte_comparisons": 3532,
+    "invalid_paths_rejected": 4,
+    "changed_manifest_hash_rejected": true,
+    "changed_volume_digest_rejected": true,
+    "restore_overwrite_rejected": true,
+    "pack_overwrite_rejected": true
+  },
+  "replay": [
+    "python scripts/pack_october_evidence.py verify",
+    "python scripts/pack_october_evidence.py restore",
+    "python scripts/pack_october_evidence.py verify --compare"
+  ],
+  "scope": [
+    "The second command requires all eleven original directories to be absent. The last command requires them to be present.",
+    "Only byte transport was checked. No coloring search or mathematical inference is repeated.",
+    "Other DEFLATE implementations are untested. A nonidentical gzip digest stops restoration before shard directories are created."
+  ]
+}

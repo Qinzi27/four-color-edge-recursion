@@ -1,0 +1,882 @@
+{
+  "passed": true,
+  "review_script_sha256": "eb4554e501a16b3361f45737fdf4b3d3787a6b44a7e0004ae5a8ebd0aceed994",
+  "protocol_sha256": "313d24d05287774806d4af87cb3c286ad32e64675214a28dcf59bdd60c1542f8",
+  "result_sha256": "ff1492e9446d8393279fb94c7f8e3c47a5a7ab03b0bda719fb65c70a1eb96b18",
+  "producer_index_sha256": "fbcff146fd2d801dc0faadc25820512269d9a460970c2a48221d7b72b08f0dd1",
+  "source_hashes_checked": 362,
+  "raw_vertices": 32,
+  "raw_simple_edges": 42,
+  "unique_exact_queries_checked": 17,
+  "exact_status_counts": {
+    "SAT": 16,
+    "UNSAT": 1
+  },
+  "exact_details": {
+    "1b270f3e1c3d6c0000a12db8e87484b6a86521547fd083e8cfbb59d15ca5cdd3": {
+      "status": "SAT",
+      "witness_checked": true,
+      "pins": 12
+    },
+    "1ce7a62502f5efb988d06e1b4c28e1d549bc31ac61a24c66e189fcb26e5614da": {
+      "status": "SAT",
+      "witness_checked": true,
+      "pins": 15
+    },
+    "24921486366c48143069044576d22ce2a3ed0a0f8a68fe3b1da90ab18ea69a02": {
+      "status": "SAT",
+      "witness_checked": true,
+      "pins": 1
+    },
+    "261004fedb307c2658e97d9e0520ed7aa493417201559ede2084a40212af141b": {
+      "status": "SAT",
+      "witness_checked": true,
+      "pins": 4
+    },
+    "5cc04def5aca12df5fe1d32f96776a8aa98e9be627cb74c6f317c4ab8266c7ae": {
+      "status": "SAT",
+      "witness_checked": true,
+      "pins": 11
+    },
+    "720ab83b40b45886ee58a13d493f3559d67201412dfcdf55aecfa185d8651eca": {
+      "status": "SAT",
+      "witness_checked": true,
+      "pins": 2
+    },
+    "7e5c28716a86416ebb50edba05d96d74f56342b4c66ceeab9ebf97a11f46b2bf": {
+      "status": "SAT",
+      "witness_checked": true,
+      "pins": 5
+    },
+    "7fc70826fe8b689662c629c89d8f286bee54338f941c3aef03585cec54de1bfe": {
+      "status": "SAT",
+      "witness_checked": true,
+      "pins": 3
+    },
+    "959e2b0149999337724c2903053278954fd5766901f7a9d78cccf746d4da9067": {
+      "status": "SAT",
+      "witness_checked": true,
+      "pins": 6
+    },
+    "a3b044dfe6c562580cb88673b38e166d0a30be9575ea2c2cea1938549d4aac52": {
+      "status": "SAT",
+      "witness_checked": true,
+      "pins": 7
+    },
+    "a571cbc5f580516f4c551fb85edb6ff51440a290090a93b606ad535d6ee2343f": {
+      "status": "SAT",
+      "witness_checked": true,
+      "pins": 13
+    },
+    "a9050d93e77bc107181e928f9a5486fc24f96f61882d4737c05a512d342fbcdc": {
+      "status": "SAT",
+      "witness_checked": true,
+      "pins": 10
+    },
+    "b3c67da20ff73aaf3e2f795c83298c7bea293105b6a7ca0db37a6121e30ed0c6": {
+      "status": "UNSAT",
+      "pins": 16,
+      "complete_tree_checked": true,
+      "nodes": 874,
+      "branch_nodes": 676,
+      "empty_domain_leaves": 198
+    },
+    "b9ba7be22b374965e4bc9d3228da301747a61e73f33586900fb0e139346371ab": {
+      "status": "SAT",
+      "witness_checked": true,
+      "pins": 9
+    },
+    "d591630cebe2322706f5fb03f60c321498af120ef0414bc712ec43b4d466c4e6": {
+      "status": "SAT",
+      "witness_checked": true,
+      "pins": 14
+    },
+    "e829631a7b649816535c49eedb79f5f3a96f80d7cdd770f9d6468c862368ca21": {
+      "status": "SAT",
+      "witness_checked": true,
+      "pins": 0
+    },
+    "fec73cc58b939865a06970e89e520f58046d130acae5beae1993ea3c948a5818": {
+      "status": "SAT",
+      "witness_checked": true,
+      "pins": 8
+    }
+  },
+  "modes": [
+    {
+      "mode": "on",
+      "events_checked": 16,
+      "initial_anchors": {},
+      "first_lost_extendibility": {
+        "ordinal": 16,
+        "literal": [
+          "p_u1",
+          1
+        ],
+        "kind": "commit",
+        "before_query": "1ce7a62502f5efb988d06e1b4c28e1d549bc31ac61a24c66e189fcb26e5614da",
+        "after_query": "b3c67da20ff73aaf3e2f795c83298c7bea293105b6a7ca0db37a6121e30ed0c6",
+        "candidate_domain": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "trial_status": "underdetermined",
+        "extension_claim": "inconclusive",
+        "lost_extendibility": true
+      },
+      "first_15_after_status": [
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT"
+      ],
+      "actual_events": [
+        {
+          "ordinal": 1,
+          "literal": [
+            "p_v1",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "e829631a7b649816535c49eedb79f5f3a96f80d7cdd770f9d6468c862368ca21",
+          "after_query": "24921486366c48143069044576d22ce2a3ed0a0f8a68fe3b1da90ab18ea69a02",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 2,
+          "literal": [
+            "p_a1",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "24921486366c48143069044576d22ce2a3ed0a0f8a68fe3b1da90ab18ea69a02",
+          "after_query": "720ab83b40b45886ee58a13d493f3559d67201412dfcdf55aecfa185d8651eca",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 3,
+          "literal": [
+            "p_b1",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "720ab83b40b45886ee58a13d493f3559d67201412dfcdf55aecfa185d8651eca",
+          "after_query": "7fc70826fe8b689662c629c89d8f286bee54338f941c3aef03585cec54de1bfe",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 4,
+          "literal": [
+            "p_y1",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "7fc70826fe8b689662c629c89d8f286bee54338f941c3aef03585cec54de1bfe",
+          "after_query": "261004fedb307c2658e97d9e0520ed7aa493417201559ede2084a40212af141b",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 5,
+          "literal": [
+            "p_c1",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "261004fedb307c2658e97d9e0520ed7aa493417201559ede2084a40212af141b",
+          "after_query": "7e5c28716a86416ebb50edba05d96d74f56342b4c66ceeab9ebf97a11f46b2bf",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 6,
+          "literal": [
+            "p_d1",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "7e5c28716a86416ebb50edba05d96d74f56342b4c66ceeab9ebf97a11f46b2bf",
+          "after_query": "959e2b0149999337724c2903053278954fd5766901f7a9d78cccf746d4da9067",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 7,
+          "literal": [
+            "p_z1",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "959e2b0149999337724c2903053278954fd5766901f7a9d78cccf746d4da9067",
+          "after_query": "a3b044dfe6c562580cb88673b38e166d0a30be9575ea2c2cea1938549d4aac52",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 8,
+          "literal": [
+            "p_u2",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "a3b044dfe6c562580cb88673b38e166d0a30be9575ea2c2cea1938549d4aac52",
+          "after_query": "fec73cc58b939865a06970e89e520f58046d130acae5beae1993ea3c948a5818",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 9,
+          "literal": [
+            "p_v2",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "fec73cc58b939865a06970e89e520f58046d130acae5beae1993ea3c948a5818",
+          "after_query": "b9ba7be22b374965e4bc9d3228da301747a61e73f33586900fb0e139346371ab",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 10,
+          "literal": [
+            "p_a2",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "b9ba7be22b374965e4bc9d3228da301747a61e73f33586900fb0e139346371ab",
+          "after_query": "a9050d93e77bc107181e928f9a5486fc24f96f61882d4737c05a512d342fbcdc",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 11,
+          "literal": [
+            "p_b2",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "a9050d93e77bc107181e928f9a5486fc24f96f61882d4737c05a512d342fbcdc",
+          "after_query": "5cc04def5aca12df5fe1d32f96776a8aa98e9be627cb74c6f317c4ab8266c7ae",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 12,
+          "literal": [
+            "p_y2",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "5cc04def5aca12df5fe1d32f96776a8aa98e9be627cb74c6f317c4ab8266c7ae",
+          "after_query": "1b270f3e1c3d6c0000a12db8e87484b6a86521547fd083e8cfbb59d15ca5cdd3",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 13,
+          "literal": [
+            "p_c2",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "1b270f3e1c3d6c0000a12db8e87484b6a86521547fd083e8cfbb59d15ca5cdd3",
+          "after_query": "a571cbc5f580516f4c551fb85edb6ff51440a290090a93b606ad535d6ee2343f",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 14,
+          "literal": [
+            "p_d2",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "a571cbc5f580516f4c551fb85edb6ff51440a290090a93b606ad535d6ee2343f",
+          "after_query": "d591630cebe2322706f5fb03f60c321498af120ef0414bc712ec43b4d466c4e6",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 15,
+          "literal": [
+            "p_z2",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "d591630cebe2322706f5fb03f60c321498af120ef0414bc712ec43b4d466c4e6",
+          "after_query": "1ce7a62502f5efb988d06e1b4c28e1d549bc31ac61a24c66e189fcb26e5614da",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 16,
+          "literal": [
+            "p_u1",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "1ce7a62502f5efb988d06e1b4c28e1d549bc31ac61a24c66e189fcb26e5614da",
+          "after_query": "b3c67da20ff73aaf3e2f795c83298c7bea293105b6a7ca0db37a6121e30ed0c6",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": true,
+          "before_status": "SAT",
+          "after_status": "UNSAT"
+        }
+      ],
+      "probes": 32,
+      "learned": 0,
+      "final_status": "underdetermined",
+      "stop_reason": "step-limit-exhausted"
+    },
+    {
+      "mode": "off",
+      "events_checked": 16,
+      "initial_anchors": {},
+      "first_lost_extendibility": {
+        "ordinal": 16,
+        "literal": [
+          "p_u1",
+          1
+        ],
+        "kind": "commit",
+        "before_query": "1ce7a62502f5efb988d06e1b4c28e1d549bc31ac61a24c66e189fcb26e5614da",
+        "after_query": "b3c67da20ff73aaf3e2f795c83298c7bea293105b6a7ca0db37a6121e30ed0c6",
+        "candidate_domain": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "trial_status": "underdetermined",
+        "extension_claim": "inconclusive",
+        "lost_extendibility": true
+      },
+      "first_15_after_status": [
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT",
+        "SAT"
+      ],
+      "actual_events": [
+        {
+          "ordinal": 1,
+          "literal": [
+            "p_v1",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "e829631a7b649816535c49eedb79f5f3a96f80d7cdd770f9d6468c862368ca21",
+          "after_query": "24921486366c48143069044576d22ce2a3ed0a0f8a68fe3b1da90ab18ea69a02",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 2,
+          "literal": [
+            "p_a1",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "24921486366c48143069044576d22ce2a3ed0a0f8a68fe3b1da90ab18ea69a02",
+          "after_query": "720ab83b40b45886ee58a13d493f3559d67201412dfcdf55aecfa185d8651eca",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 3,
+          "literal": [
+            "p_b1",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "720ab83b40b45886ee58a13d493f3559d67201412dfcdf55aecfa185d8651eca",
+          "after_query": "7fc70826fe8b689662c629c89d8f286bee54338f941c3aef03585cec54de1bfe",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 4,
+          "literal": [
+            "p_y1",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "7fc70826fe8b689662c629c89d8f286bee54338f941c3aef03585cec54de1bfe",
+          "after_query": "261004fedb307c2658e97d9e0520ed7aa493417201559ede2084a40212af141b",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 5,
+          "literal": [
+            "p_c1",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "261004fedb307c2658e97d9e0520ed7aa493417201559ede2084a40212af141b",
+          "after_query": "7e5c28716a86416ebb50edba05d96d74f56342b4c66ceeab9ebf97a11f46b2bf",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 6,
+          "literal": [
+            "p_d1",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "7e5c28716a86416ebb50edba05d96d74f56342b4c66ceeab9ebf97a11f46b2bf",
+          "after_query": "959e2b0149999337724c2903053278954fd5766901f7a9d78cccf746d4da9067",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 7,
+          "literal": [
+            "p_z1",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "959e2b0149999337724c2903053278954fd5766901f7a9d78cccf746d4da9067",
+          "after_query": "a3b044dfe6c562580cb88673b38e166d0a30be9575ea2c2cea1938549d4aac52",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 8,
+          "literal": [
+            "p_u2",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "a3b044dfe6c562580cb88673b38e166d0a30be9575ea2c2cea1938549d4aac52",
+          "after_query": "fec73cc58b939865a06970e89e520f58046d130acae5beae1993ea3c948a5818",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 9,
+          "literal": [
+            "p_v2",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "fec73cc58b939865a06970e89e520f58046d130acae5beae1993ea3c948a5818",
+          "after_query": "b9ba7be22b374965e4bc9d3228da301747a61e73f33586900fb0e139346371ab",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 10,
+          "literal": [
+            "p_a2",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "b9ba7be22b374965e4bc9d3228da301747a61e73f33586900fb0e139346371ab",
+          "after_query": "a9050d93e77bc107181e928f9a5486fc24f96f61882d4737c05a512d342fbcdc",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 11,
+          "literal": [
+            "p_b2",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "a9050d93e77bc107181e928f9a5486fc24f96f61882d4737c05a512d342fbcdc",
+          "after_query": "5cc04def5aca12df5fe1d32f96776a8aa98e9be627cb74c6f317c4ab8266c7ae",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 12,
+          "literal": [
+            "p_y2",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "5cc04def5aca12df5fe1d32f96776a8aa98e9be627cb74c6f317c4ab8266c7ae",
+          "after_query": "1b270f3e1c3d6c0000a12db8e87484b6a86521547fd083e8cfbb59d15ca5cdd3",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 13,
+          "literal": [
+            "p_c2",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "1b270f3e1c3d6c0000a12db8e87484b6a86521547fd083e8cfbb59d15ca5cdd3",
+          "after_query": "a571cbc5f580516f4c551fb85edb6ff51440a290090a93b606ad535d6ee2343f",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 14,
+          "literal": [
+            "p_d2",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "a571cbc5f580516f4c551fb85edb6ff51440a290090a93b606ad535d6ee2343f",
+          "after_query": "d591630cebe2322706f5fb03f60c321498af120ef0414bc712ec43b4d466c4e6",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 15,
+          "literal": [
+            "p_z2",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "d591630cebe2322706f5fb03f60c321498af120ef0414bc712ec43b4d466c4e6",
+          "after_query": "1ce7a62502f5efb988d06e1b4c28e1d549bc31ac61a24c66e189fcb26e5614da",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": false,
+          "before_status": "SAT",
+          "after_status": "SAT"
+        },
+        {
+          "ordinal": 16,
+          "literal": [
+            "p_u1",
+            1
+          ],
+          "kind": "commit",
+          "before_query": "1ce7a62502f5efb988d06e1b4c28e1d549bc31ac61a24c66e189fcb26e5614da",
+          "after_query": "b3c67da20ff73aaf3e2f795c83298c7bea293105b6a7ca0db37a6121e30ed0c6",
+          "candidate_domain": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_status": "underdetermined",
+          "extension_claim": "inconclusive",
+          "lost_extendibility": true,
+          "before_status": "SAT",
+          "after_status": "UNSAT"
+        }
+      ],
+      "probes": 0,
+      "learned": 0,
+      "final_status": "underdetermined",
+      "stop_reason": "step-limit-exhausted"
+    }
+  ],
+  "independent_scheduler": "first unresolved raw input identity; minimum actual diagonal candidate",
+  "initialization_anchors_empty": true,
+  "first_event_counted_once_per_arm": true,
+  "producer_calls": 0,
+  "exact_search_calls": 0,
+  "project_module_imports": 0,
+  "structural_replay": "Separate optional structural stage; this report verifies raw path, matrices, selections and exact evidence, not all nested propagation traces.",
+  "scope": "Current abstract input-order schedule on one adversarial development graph; 16-step prefix only, no geometric mother-peer history or terminal algorithm outcome.",
+  "temporal_barrier": "Execution source inspected: both producer files and index precede query loop. Saved hashes bind artifacts; chronology is not reconstructed from hashes alone."
+}
