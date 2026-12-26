@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="998" viewBox="0 0 1900 998">
+<title>两个 36 笔地图的真实面标识 / Two 36-stroke maps with verified face IDs</title>
+<desc>Both maps have 15 faces including a pinned exterior and 37 simplified face contacts. Tints indicate annular belts. They are not proposed colorings.</desc>
+<style>text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#163047}</style>
+<rect width="1900" height="998" fill="#fafbfc"/>
+<text x="32" y="54" text-anchor="start" font-size="38" font-weight="700" style="fill:#163047">同样的笔数与面数，两种环带结构</text>
+<text x="630" y="54" text-anchor="start" font-size="29" font-weight="400" style="fill:#517086">Two maps with different belt structures</text>
+<text x="32" y="100" text-anchor="start" font-size="25" font-weight="400" style="fill:#163047">每张图 36 笔，15 面，37 对真实共边。底色只标示环带，S 编号标示面。</text>
+<text x="1048" y="100" text-anchor="start" font-size="25" font-weight="400" style="fill:#163047">36 strokes, 15 faces, 37 contacts. Tints mark belts only.</text>
+<g transform="translate(32,226)">
+<text x="0" y="-57" text-anchor="start" font-size="29" font-weight="700" style="fill:#163047">六边形双环带   /   Hexagonal double belt</text>
+<text x="0" y="-18" text-anchor="start" font-size="21" font-weight="500" style="fill:#163047">S0 = 1    框外面 / Exterior</text>
+<g stroke="#203e53" stroke-width="2.8" stroke-linejoin="round">
+<rect width="900" height="600" fill="#f0f3f6"/>
+<polygon points="679,168 585,222 528,165 450,144 450,36" fill="#d2ede8"><title>U0 · S2</title></polygon>
+<polygon points="679,168 679,432 585,378 606,300 585,222" fill="#d2ede8"><title>U1 · S3</title></polygon>
+<polygon points="528,435 585,378 679,432 450,564 450,456" fill="#d2ede8"><title>U2 · S4</title></polygon>
+<polygon points="221,432 315,378 372,435 450,456 450,564" fill="#d2ede8"><title>U3 · S5</title></polygon>
+<polygon points="315,222 294,300 315,378 221,432 221,168" fill="#d2ede8"><title>U4 · S6</title></polygon>
+<polygon points="450,36 450,144 372,165 315,222 221,168" fill="#d2ede8"><title>U5 · S7</title></polygon>
+<polygon points="490,232 528,165 585,222 606,300 529,300" fill="#cde1f8"><title>V0 · S9</title></polygon>
+<polygon points="529,300 606,300 585,378 528,435 490,368" fill="#cde1f8"><title>V1 · S10</title></polygon>
+<polygon points="372,435 410,368 490,368 528,435 450,456" fill="#cde1f8"><title>V2 · S11</title></polygon>
+<polygon points="371,300 410,368 372,435 315,378 294,300" fill="#cde1f8"><title>V3 · S12</title></polygon>
+<polygon points="294,300 315,222 372,165 410,232 371,300" fill="#cde1f8"><title>V4 · S13</title></polygon>
+<polygon points="450,144 528,165 490,232 410,232 372,165" fill="#cde1f8"><title>V5 · S8</title></polygon>
+<polygon points="371,300 410,232 490,232 529,300 490,368 410,368" fill="#ffdfad"><title>h · S14</title></polygon>
+</g>
+<text x="24" y="39" text-anchor="start" font-size="24" font-weight="700" style="fill:#163047">S1 = 2</text>
+<text x="538" y="142" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S2</text>
+<text x="642" y="307" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S3</text>
+<text x="538" y="472" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S4</text>
+<text x="362" y="472" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S5</text>
+<text x="258" y="307" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S6</text>
+<text x="362" y="142" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S7</text>
+<text x="548" y="251" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S9</text>
+<text x="548" y="363" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S10</text>
+<text x="450" y="419" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S11</text>
+<text x="352" y="363" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S12</text>
+<text x="352" y="251" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S13</text>
+<text x="450" y="195" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S8</text>
+<text x="450" y="307" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S14</text>
+<rect x="0" y="625" width="24" height="24" fill="#d2ede8"/>
+<text x="37" y="645" text-anchor="start" font-size="23" font-weight="400" style="fill:#163047">U       S2    S3    S4    S5    S6    S7</text>
+<rect x="0" y="662" width="24" height="24" fill="#cde1f8"/>
+<text x="37" y="682" text-anchor="start" font-size="23" font-weight="400" style="fill:#163047">V       S9    S10    S11    S12    S13    S8</text>
+<text x="600" y="645" text-anchor="start" font-size="23" font-weight="500" style="fill:#163047">h = S14    中心 / Hub</text>
+<text x="600" y="682" text-anchor="start" font-size="22" font-weight="400" style="fill:#517086">hex-belt</text>
+</g>
+<g transform="translate(968,226)">
+<text x="0" y="-57" text-anchor="start" font-size="29" font-weight="700" style="fill:#163047">菱形三环带   /   Diamond triple belt</text>
+<text x="0" y="-18" text-anchor="start" font-size="21" font-weight="500" style="fill:#163047">S0 = 1    框外面 / Exterior</text>
+<g stroke="#203e53" stroke-width="2.8" stroke-linejoin="round">
+<rect width="900" height="600" fill="#f0f3f6"/>
+<polygon points="730,300 617,300 567,183 450,133 450,20" fill="#d2ede8"><title>U0 · S2</title></polygon>
+<polygon points="567,417 617,300 730,300 450,580 450,467" fill="#d2ede8"><title>U1 · S3</title></polygon>
+<polygon points="170,300 283,300 333,417 450,467 450,580" fill="#d2ede8"><title>U2 · S4</title></polygon>
+<polygon points="450,20 450,133 333,183 283,300 170,300" fill="#d2ede8"><title>U3 · S5</title></polygon>
+<polygon points="567,183 617,300 567,417 527,377 559,300 527,223" fill="#cde1f8"><title>V0 · S7</title></polygon>
+<polygon points="333,417 373,377 450,409 527,377 567,417 450,467" fill="#cde1f8"><title>V1 · S8</title></polygon>
+<polygon points="283,300 333,183 373,223 341,300 373,377 333,417" fill="#cde1f8"><title>V2 · S9</title></polygon>
+<polygon points="450,133 567,183 527,223 450,191 373,223 333,183" fill="#cde1f8"><title>V3 · S6</title></polygon>
+<polygon points="527,223 559,300 502,300 450,248 450,191" fill="#eddcf9"><title>W0 · S10</title></polygon>
+<polygon points="502,300 559,300 527,377 450,409 450,352" fill="#eddcf9"><title>W1 · S11</title></polygon>
+<polygon points="398,300 450,352 450,409 373,377 341,300" fill="#eddcf9"><title>W2 · S12</title></polygon>
+<polygon points="341,300 373,223 450,191 450,248 398,300" fill="#eddcf9"><title>W3 · S13</title></polygon>
+<polygon points="398,300 450,248 502,300 450,352" fill="#ffdfad"><title>h · S14</title></polygon>
+</g>
+<text x="24" y="39" text-anchor="start" font-size="24" font-weight="700" style="fill:#163047">S1 = 2</text>
+<text x="616" y="234" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S2</text>
+<text x="616" y="380" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S3</text>
+<text x="284" y="380" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S4</text>
+<text x="284" y="234" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S5</text>
+<text x="588" y="307" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S7</text>
+<text x="450" y="445" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S8</text>
+<text x="312" y="307" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S9</text>
+<text x="450" y="169" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S6</text>
+<text x="498" y="259" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S10</text>
+<text x="498" y="355" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S11</text>
+<text x="402" y="355" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S12</text>
+<text x="402" y="259" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S13</text>
+<text x="450" y="307" text-anchor="middle" font-size="22" font-weight="700" style="fill:#163047">S14</text>
+<rect x="0" y="625" width="24" height="24" fill="#d2ede8"/>
+<text x="37" y="645" text-anchor="start" font-size="23" font-weight="400" style="fill:#163047">U       S2    S3    S4    S5</text>
+<rect x="0" y="662" width="24" height="24" fill="#cde1f8"/>
+<text x="37" y="682" text-anchor="start" font-size="23" font-weight="400" style="fill:#163047">V       S7    S8    S9    S6</text>
+<rect x="0" y="699" width="24" height="24" fill="#eddcf9"/>
+<text x="37" y="719" text-anchor="start" font-size="23" font-weight="400" style="fill:#163047">W       S10    S11    S12    S13</text>
+<text x="600" y="645" text-anchor="start" font-size="23" font-weight="500" style="fill:#163047">h = S14    中心 / Hub</text>
+<text x="600" y="682" text-anchor="start" font-size="22" font-weight="400" style="fill:#517086">square-stack</text>
+</g>
+</svg>

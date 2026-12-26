@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+ width="1220" height="794" viewBox="0 0 1220 794" role="img" aria-labelledby="title desc">
+<title id="title">私有叶的矩形地图 · Rectangular map with private leaves</title>
+<desc id="desc">The exterior is p_u1. Only u1 touches the frame. Each of the other
+15 core regions contains one small triangular leaf. The right inset enlarges the
+second patch between O and T. Stroke styles identify geometry only.</desc>
+<style>
+text { font-family: Arial, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #102d42 }
+.note { font-size: 16px; fill: #435f70 }
+.name { font-family: Arial, sans-serif; font-weight: 600; text-anchor: middle }
+.junction { font: italic 16px Georgia, serif; fill: #526b78; text-anchor: middle }
+.wire { stroke: #193b52; stroke-width: 1.9; stroke-linecap: round }
+.leaf { stroke: #bb4c09; stroke-width: 2.1; stroke-linecap: round }
+</style>
+<rect width="1220" height="794" fill="#fff"/>
+<text x="28" y="43" font-size="26" font-weight="700">私有叶的矩形地图</text>
+<text x="258" y="43" font-size="21">Rectangular map with private leaves</text>
+<text x="1192" y="29" text-anchor="end" font-size="17" font-weight="600">71 条线段　32 个面　42 对共边邻接</text>
+<text x="1192" y="52" text-anchor="end" class="note">71 strokes · 32 regions · 42 adjacent pairs</text>
+<rect x="12" y="75" width="932" height="663" fill="#edf4f5"/>
+<text x="34" y="105" font-size="17" data-leaf="p_u1">框外面 / Exterior　p<tspan dy="4" font-size="13">u1</tspan></text>
+<g id="map" transform="translate(28 122)">
+<rect id="frame" width="900" height="600" fill="#fff" stroke="#16716d" stroke-width="2.6"/>
+<text x="94" y="54" class="note">包围面 / Enclosing region</text>
+<g id="link" class="wire">
+<line id="s0" x1="150" y1="150" x2="450" y2="550"/>
+<line id="s1" x1="750" y1="150" x2="450" y2="550"/>
+<line id="s2" x1="150" y1="150" x2="450" y2="300"/>
+<line id="s3" x1="750" y1="150" x2="450" y2="300"/>
+</g>
+<g id="first" class="wire">
+<line id="s4" x1="150" y1="150" x2="450" y2="60"/>
+<line id="s5" x1="150" y1="150" x2="300" y2="150"/>
+<line id="s6" x1="150" y1="150" x2="450" y2="230"/>
+<line id="s7" x1="750" y1="150" x2="450" y2="60"/>
+<line id="s8" x1="750" y1="150" x2="600" y2="150"/>
+<line id="s9" x1="750" y1="150" x2="450" y2="230"/>
+<line id="s10" x1="300" y1="150" x2="450" y2="60"/>
+<line id="s11" x1="300" y1="150" x2="450" y2="230"/>
+<line id="s12" x1="600" y1="150" x2="450" y2="60"/>
+<line id="s13" x1="600" y1="150" x2="450" y2="230"/>
+<line id="s14" x1="450" y1="60" x2="450" y2="230"/>
+</g>
+<g id="second" class="wire">
+<line id="s15" x1="450" y1="300" x2="390" y2="415"/>
+<line id="s16" x1="450" y1="300" x2="450" y2="360"/>
+<line id="s17" x1="450" y1="300" x2="510" y2="415"/>
+<line id="s18" x1="450" y1="550" x2="390" y2="415"/>
+<line id="s19" x1="450" y1="550" x2="450" y2="480"/>
+<line id="s20" x1="450" y1="550" x2="510" y2="415"/>
+<line id="s21" x1="450" y1="360" x2="390" y2="415"/>
+<line id="s22" x1="450" y1="360" x2="510" y2="415"/>
+<line id="s23" x1="450" y1="480" x2="390" y2="415"/>
+<line id="s24" x1="450" y1="480" x2="510" y2="415"/>
+<line id="s25" x1="390" y1="415" x2="510" y2="415"/>
+</g>
+<g id="leaf-v1" class="leaf" data-leaf="p_v1">
+<title>p_v1</title>
+<line id="s26" x1="445" y1="256" x2="455" y2="256"/>
+<line id="s27" x1="455" y1="256" x2="450" y2="265"/>
+<line id="s28" x1="450" y1="265" x2="445" y2="256"/>
+</g>
+<g id="leaf-u2" class="leaf" data-leaf="p_u2">
+<title>p_u2</title>
+<line id="s29" x1="325" y1="316" x2="335" y2="316"/>
+<line id="s30" x1="335" y1="316" x2="330" y2="325"/>
+<line id="s31" x1="330" y1="325" x2="325" y2="316"/>
+</g>
+<g id="leaf-v2" class="leaf" data-leaf="p_v2">
+<title>p_v2</title>
+<line id="s32" x1="565" y1="316" x2="575" y2="316"/>
+<line id="s33" x1="575" y1="316" x2="570" y2="325"/>
+<line id="s34" x1="570" y1="325" x2="565" y2="316"/>
+</g>
+<g id="leaf-a1" class="leaf" data-leaf="p_a1">
+<title>p_a1</title>
+<line id="s35" x1="295" y1="116" x2="305" y2="116"/>
+<line id="s36" x1="305" y1="116" x2="300" y2="125"/>
+<line id="s37" x1="300" y1="125" x2="295" y2="116"/>
+</g>
+<g id="leaf-b1" class="leaf" data-leaf="p_b1">
+<title>p_b1</title>
+<line id="s38" x1="295" y1="173" x2="305" y2="173"/>
+<line id="s39" x1="305" y1="173" x2="300" y2="182"/>
+<line id="s40" x1="300" y1="182" x2="295" y2="173"/>
+</g>
+<g id="leaf-y1" class="leaf" data-leaf="p_y1">
+<title>p_y1</title>
+<line id="s41" x1="395" y1="142" x2="405" y2="142"/>
+<line id="s42" x1="405" y1="142" x2="400" y2="151"/>
+<line id="s43" x1="400" y1="151" x2="395" y2="142"/>
+</g>
+<g id="leaf-c1" class="leaf" data-leaf="p_c1">
+<title>p_c1</title>
+<line id="s44" x1="595" y1="116" x2="605" y2="116"/>
+<line id="s45" x1="605" y1="116" x2="600" y2="125"/>
+<line id="s46" x1="600" y1="125" x2="595" y2="116"/>
+</g>
+<g id="leaf-d1" class="leaf" data-leaf="p_d1">
+<title>p_d1</title>
+<line id="s47" x1="595" y1="173" x2="605" y2="173"/>
+<line id="s48" x1="605" y1="173" x2="600" y2="182"/>
+<line id="s49" x1="600" y1="182" x2="595" y2="173"/>
+</g>
+<g id="leaf-z1" class="leaf" data-leaf="p_z1">
+<title>p_z1</title>
+<line id="s50" x1="495" y1="142" x2="505" y2="142"/>
+<line id="s51" x1="505" y1="142" x2="500" y2="151"/>
+<line id="s52" x1="500" y1="151" x2="495" y2="142"/>
+</g>
+<g id="second-leaves">
+<g id="leaf-a2" class="leaf" data-leaf="p_a2">
+<title>p_a2</title>
+<line id="s53" x1="425" y1="354" x2="435" y2="354"/>
+<line id="s54" x1="435" y1="354" x2="430" y2="363"/>
+<line id="s55" x1="430" y1="363" x2="425" y2="354"/>
+</g>
+<g id="leaf-b2" class="leaf" data-leaf="p_b2">
+<title>p_b2</title>
+<line id="s56" x1="465" y1="354" x2="475" y2="354"/>
+<line id="s57" x1="475" y1="354" x2="470" y2="363"/>
+<line id="s58" x1="470" y1="363" x2="465" y2="354"/>
+</g>
+<g id="leaf-y2" class="leaf" data-leaf="p_y2">
+<title>p_y2</title>
+<line id="s59" x1="445" y1="393" x2="455" y2="393"/>
+<line id="s60" x1="455" y1="393" x2="450" y2="402"/>
+<line id="s61" x1="450" y1="402" x2="445" y2="393"/>
+</g>
+<g id="leaf-c2" class="leaf" data-leaf="p_c2">
+<title>p_c2</title>
+<line id="s62" x1="425" y1="478" x2="435" y2="478"/>
+<line id="s63" x1="435" y1="478" x2="430" y2="487"/>
+<line id="s64" x1="430" y1="487" x2="425" y2="478"/>
+</g>
+<g id="leaf-d2" class="leaf" data-leaf="p_d2">
+<title>p_d2</title>
+<line id="s65" x1="465" y1="478" x2="475" y2="478"/>
+<line id="s66" x1="475" y1="478" x2="470" y2="487"/>
+<line id="s67" x1="470" y1="487" x2="465" y2="478"/>
+</g>
+<g id="leaf-z2" class="leaf" data-leaf="p_z2">
+<title>p_z2</title>
+<line id="s68" x1="445" y1="433" x2="455" y2="433"/>
+<line id="s69" x1="455" y1="433" x2="450" y2="442"/>
+<line id="s70" x1="450" y1="442" x2="445" y2="433"/>
+</g>
+</g>
+<text data-core="u1" class="name" x="70" y="53.700" font-size="19.000">u<tspan dy="3.990" font-size="12.920">1</tspan></text>
+<text data-core="v1" class="name" x="416" y="257.700" font-size="19.000">v<tspan dy="3.990" font-size="12.920">1</tspan></text>
+<text data-core="u2" class="name" x="362" y="323.700" font-size="19.000">u<tspan dy="3.990" font-size="12.920">2</tspan></text>
+<text data-core="v2" class="name" x="538" y="323.700" font-size="19.000">v<tspan dy="3.990" font-size="12.920">2</tspan></text>
+<text data-core="a1" class="name" x="262" y="138.700" font-size="19.000">a<tspan dy="3.990" font-size="12.920">1</tspan></text>
+<text data-core="b1" class="name" x="262" y="168.700" font-size="19.000">b<tspan dy="3.990" font-size="12.920">1</tspan></text>
+<text data-core="c1" class="name" x="638" y="138.700" font-size="19.000">c<tspan dy="3.990" font-size="12.920">1</tspan></text>
+<text data-core="d1" class="name" x="638" y="168.700" font-size="19.000">d<tspan dy="3.990" font-size="12.920">1</tspan></text>
+<text data-core="y1" class="name" x="426" y="151.700" font-size="19.000">y<tspan dy="3.990" font-size="12.920">1</tspan></text>
+<text data-core="z1" class="name" x="474" y="151.700" font-size="19.000">z<tspan dy="3.990" font-size="12.920">1</tspan></text>
+<text class="junction" x="450" y="290">O</text>
+<text class="junction" x="450" y="575">T</text>
+</g>
+<text x="1080" y="103" text-anchor="middle" font-size="19" font-weight="600">第二构件局部</text>
+<text x="1080" y="128" text-anchor="middle" class="note">Second patch · 1.8×</text>
+<text class="junction" x="1080" y="179">O</text>
+<g transform="translate(1080 193) scale(1.8) translate(-450 -300)">
+<use xlink:href="#second"/>
+<use xlink:href="#second-leaves"/>
+<text data-core="a2" class="name" x="423" y="374.167" font-size="10.556">a<tspan dy="2.217" font-size="7.178">2</tspan></text>
+<text data-core="b2" class="name" x="477" y="374.167" font-size="10.556">b<tspan dy="2.217" font-size="7.178">2</tspan></text>
+<text data-core="c2" class="name" x="423" y="469.167" font-size="10.556">c<tspan dy="2.217" font-size="7.178">2</tspan></text>
+<text data-core="d2" class="name" x="477" y="469.167" font-size="10.556">d<tspan dy="2.217" font-size="7.178">2</tspan></text>
+<text data-core="y2" class="name" x="427" y="402.167" font-size="10.556">y<tspan dy="2.217" font-size="7.178">2</tspan></text>
+<text data-core="z2" class="name" x="427" y="436.167" font-size="10.556">z<tspan dy="2.217" font-size="7.178">2</tspan></text>
+</g>
+<text class="junction" x="1080" y="668">T</text>
+<text x="1080" y="705" class="note" text-anchor="middle">O、T 为线段交点</text>
+<text x="1080" y="728" class="note" text-anchor="middle">O and T are junctions</text>
+<text x="28" y="773" font-size="17">面 x 内的橙色小三角形围成私有叶 p<tspan dy="4" font-size="13">x</tspan></text>
+<text x="350" y="773" class="note">Each small orange triangle in x encloses its private leaf p<tspan dy="4" font-size="12">x</tspan></text>
+<text x="1192" y="773" class="note" text-anchor="end">未配色 / No coloring shown</text>
+</svg>

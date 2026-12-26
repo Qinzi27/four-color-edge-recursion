@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="844"
+ viewBox="0 0 1280 844" role="img" aria-labelledby="title desc">
+<title id="title">八面体核心的剩余轮图 · Residual wheel of the octahedron</title>
+<desc id="desc">With r pinned to 2 and only p_r pinned among the leaves, h can
+match r or differ from it. Pinning p_h to 2 removes the first case. Then the
+rim alternates two colors, so the pair a=3, c=4 has no extension.</desc>
+<style>
+text { font-family: Arial, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+       text-anchor: middle; fill: #142f41 }
+.heading { font-size: 26px; font-weight: 700 }
+.note { font-size: 17px; fill: #496578 }
+.name { font: italic 24px Georgia, serif }
+.value { font-size: 26px; font-weight: 700; fill: white }
+.hub { font-size: 21px; font-weight: 700; fill: white }
+.summary { font-size: 22px; font-weight: 600 }
+.formula { font-size: 20px; fill: #294c62 }
+.left { text-anchor: start }
+</style>
+<rect width="1280" height="844" fill="#fff"/>
+<text x="36" y="47" class="left" font-size="32" font-weight="700">八面体核心的剩余轮图</text>
+<text x="387" y="46" class="left" font-size="22">Residual wheel of the octahedron</text>
+<text x="36" y="94" class="left" font-size="20">固定 r = 2、p<tspan dy="4" font-size="15">r</tspan><tspan dy="-4"> = 1 后移去 r。两例均未固定其他私有叶，图中省略所有叶。</tspan></text>
+<circle cx="1050" cy="42" r="18" fill="#08695d"/>
+<text x="1050" y="49" class="hub">1</text>
+<circle cx="1106" cy="42" r="18" fill="#265c9d"/>
+<text x="1106" y="49" class="hub">2</text>
+<circle cx="1162" cy="42" r="18" fill="#a74619"/>
+<text x="1162" y="49" class="hub">3</text>
+<circle cx="1218" cy="42" r="18" fill="#734495"/>
+<text x="1218" y="49" class="hub">4</text>
+<g transform="translate(329 383)">
+<rect x="-293" y="-258" width="586" height="530" rx="16" fill="#f3f7f9"/>
+<text y="-215" class="heading">轮心 h 与 r 同色</text>
+<text y="-187" class="note">Same apex color</text>
+<line x1="0" y1="-129" x2="129" y2="0" stroke="#6c8697" stroke-width="3"/>
+<line x1="129" y1="0" x2="0" y2="129" stroke="#6c8697" stroke-width="3"/>
+<line x1="0" y1="129" x2="-129" y2="0" stroke="#6c8697" stroke-width="3"/>
+<line x1="-129" y1="0" x2="0" y2="-129" stroke="#6c8697" stroke-width="3"/>
+<line x1="0" y1="-129" x2="0" y2="0" stroke="#6c8697" stroke-width="3"/>
+<line x1="129" y1="0" x2="0" y2="0" stroke="#6c8697" stroke-width="3"/>
+<line x1="0" y1="129" x2="0" y2="0" stroke="#6c8697" stroke-width="3"/>
+<line x1="-129" y1="0" x2="0" y2="0" stroke="#6c8697" stroke-width="3"/>
+<circle cx="0" cy="-129" r="27" fill="#a74619"/>
+<text x="0" y="-120" class="value">3</text>
+<text x="0" y="-164" class="name">a</text>
+<circle cx="129" cy="0" r="27" fill="#08695d"/>
+<text x="129" y="9" class="value">1</text>
+<text x="178" y="8" class="name">b</text>
+<circle cx="0" cy="129" r="27" fill="#734495"/>
+<text x="0" y="138" class="value">4</text>
+<text x="0" y="180" class="name">c</text>
+<circle cx="-129" cy="0" r="27" fill="#08695d"/>
+<text x="-129" y="9" class="value">1</text>
+<text x="-178" y="8" class="name">d</text>
+<circle r="41" fill="#265c9d"/>
+<text y="8" class="hub">h = 2</text>
+<text y="218" class="summary">轮缘可用三色，对角两点可以异色</text>
+<text y="249" class="formula">a = 3,   c = 4</text>
+</g>
+<g transform="translate(951 383)">
+<rect x="-293" y="-258" width="586" height="530" rx="16" fill="#f3f7f9"/>
+<text y="-215" class="heading">轮心 h 与 r 异色</text>
+<text y="-187" class="note">Different apex colors</text>
+<line x1="0" y1="-129" x2="129" y2="0" stroke="#6c8697" stroke-width="3"/>
+<line x1="129" y1="0" x2="0" y2="129" stroke="#6c8697" stroke-width="3"/>
+<line x1="0" y1="129" x2="-129" y2="0" stroke="#6c8697" stroke-width="3"/>
+<line x1="-129" y1="0" x2="0" y2="-129" stroke="#6c8697" stroke-width="3"/>
+<line x1="0" y1="-129" x2="0" y2="0" stroke="#6c8697" stroke-width="3"/>
+<line x1="129" y1="0" x2="0" y2="0" stroke="#6c8697" stroke-width="3"/>
+<line x1="0" y1="129" x2="0" y2="0" stroke="#6c8697" stroke-width="3"/>
+<line x1="-129" y1="0" x2="0" y2="0" stroke="#6c8697" stroke-width="3"/>
+<circle cx="0" cy="-129" r="27" fill="#a74619"/>
+<text x="0" y="-120" class="value">3</text>
+<text x="0" y="-164" class="name">a</text>
+<circle cx="129" cy="0" r="27" fill="#734495"/>
+<text x="129" y="9" class="value">4</text>
+<text x="178" y="8" class="name">b</text>
+<circle cx="0" cy="129" r="27" fill="#a74619"/>
+<text x="0" y="138" class="value">3</text>
+<text x="0" y="180" class="name">c</text>
+<circle cx="-129" cy="0" r="27" fill="#734495"/>
+<text x="-129" y="9" class="value">4</text>
+<text x="-178" y="8" class="name">d</text>
+<circle r="41" fill="#08695d"/>
+<text y="8" class="hub">h = 1</text>
+<text y="218" class="summary">轮缘只能交替用两色，对角两点必须同色</text>
+<text y="249" class="formula">a = c = 3,   b = d = 4</text>
+</g>
+<rect x="36" y="678" width="1208" height="138" rx="16" fill="#fef4e9"/>
+<text x="66" y="717" class="left" font-size="23" font-weight="700">再固定 p<tspan dy="5" font-size="16">h</tspan><tspan dy="-5"> = 2，便排除左图的情形</tspan></text>
+<text x="66" y="755" class="left" font-size="19">此时 h ≠ 2，普通路径一致性仍保留 a = 3 与 c = 4 的组合。</text>
+<text x="66" y="790" class="left note">With the extra leaf pin, ordinary path consistency still admits this unsupported pair.</text>
+<path d="M778 702v90" stroke="#dfc6af" stroke-width="2"/>
+<text x="1010" y="739" font-size="26" font-weight="700" style="fill:#953713">a = 3, c = 4　不可延拓</text>
+<text x="1010" y="778" class="note">No extension since a = c is forced</text>
+</svg>

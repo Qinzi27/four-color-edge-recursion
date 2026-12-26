@@ -1,0 +1,1086 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{tikz,fancyhdr}
+\usepackage[colorlinks=true,allcolors=teal,breaklinks=true]{hyperref}
+\definecolor{ink}{HTML}{18344A}
+\definecolor{sea}{HTML}{007A72}
+\definecolor{rust}{HTML}{BD542D}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Correspondence coloring of Ore graphs}
+\fancyhead[R]{\small\color{ink}Research draft \enspace/\enspace 23 December 2026}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\DP}{P_{\mathrm{DP}}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\textnormal{(P)}}
+\newcommand{\QQ}{\textnormal{(Q$^*$)}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{2.3pt}
+\allowdisplaybreaks
+\raggedbottom
+\title{\color{ink}\bfseries Sharp correspondence coloring bounds\\for Ore graphs and an exponential gap\\at the chromatic number}
+\author{\small Four-Color Edge Recursion project \enspace$\cdot$\enspace Qinzi27}
+\date{\small Working manuscript \enspace$\cdot$\enspace 23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that every $k$-Ore graph is robustly $k$-critical. For $h$ initial
+cliques, put $T=((k-2)!)^h$. A noncanonical $(k-1)$-fold correspondence
+cover has at least $T$ colorings, and at least $2T$ if every edge matching
+is perfect. Both bounds are attained for every $k\ge3$ and $h\ge1$.
+The proof tracks a matrix of extension counts and a second matrix
+controlling the loss caused by forbidden neighbor colors. The behavior
+changes at $k$ colors. For each fixed $k\ge4$ we construct $k$-Ore
+graphs on $n$ vertices for which the ratio of the DP color function to
+the chromatic polynomial is at most $\exp(-c_k n/m^3)$ simultaneously
+for all integers $m\ge k$. A converse for bounded degree gives
+$\log(P/\DP)=\Theta_k(n/m^3)$ on this sequence. The examples for
+$k=4$ are planar with maximum degree at most four. We give
+an exact extension criterion for ordinary colorings with one
+precolorable leaf per vertex.
+\end{abstract}
+
+\section{The two questions}
+Suppose an edge is replaced by a graph with two distinguished vertices.
+For each possible pair of endpoint colors, how many assignments on the
+new vertices survive? This small table links two questions about critical
+graphs. Just below the chromatic number, which correspondence covers
+are uncolorable, and how many solutions must the others have? At the
+chromatic number, can ordinary coloring greatly overestimate the minimum
+number of solutions?
+
+All graphs here are finite and simple. In an $m$-fold \emph{cover}, a vertex
+$v$ has a private set $L_v$ of $m$ labels. Each edge $uv$ forbids a matching
+between $L_u$ and $L_v$, possibly empty. A coloring chooses one label at
+each vertex and avoids all forbidden pairs. Write $Z(\HH)$ for its count.
+A cover is \emph{full} if all matchings are perfect, and \emph{canonical}
+if bijections $L_v\to[m]$ make every matching full equality.
+A cover is \emph{bad} if $Z=0$. Ordinary coloring counts labeled assignments,
+with no quotient by permutations. We use
+\[
+ P(G,m)=Z(\text{canonical }m\text{-fold cover}),\qquad
+ \DP(G,m)=\min_{\HH\text{ an }m\text{-fold cover of }G} Z(\HH).
+\]
+Here DP stands for Dvo\v{r}\'ak and Postle. See \cite{BKMS,KM} for this
+form of correspondence coloring and the counting function.
+
+A graph is $k$-critical if it has chromatic number $k$ and every proper
+subgraph has smaller chromatic number. Following \cite[Definition 1.8]{BKMS},
+it is \emph{robustly $k$-critical} if in addition every bad $(k-1)$-fold
+cover is canonical. A weaker property, strong criticality, requires every
+bad list assignment of size $k-1$ to be constant.
+
+For an \emph{Ore composition}, start with disjoint $A,B$. Delete an edge
+$xy$ of $A$. Replace a vertex $z$ of $B$ by two nonadjacent vertices,
+partitioning its neighbors into two nonempty parts $U,V$ with no duplication.
+Identify the two new vertices with $x,y$, respectively. Call the resulting
+graph $G$ and the split copy $B'$. The $k$-Ore graphs are generated from
+$K_k$ by this operation. If $h$ counts the initial cliques, each of the
+$h-1$ compositions subtracts one vertex and one edge from the respective
+sums. Hence
+\begin{equation}\label{eq:size}
+ n=1+(k-1)h,\qquad |E(G)|=1+\left(\binom{k}{2}-1\right)h.
+\end{equation}
+The minimum degree stays at least $k-1$ since each endpoint of the
+deleted edge gains at least one neighbor.
+
+\begin{theorem}[Sharp positive counts]\label{thm:gap}
+Let $k\ge3$, $q=k-1$, and let $G$ be $k$-Ore with $h$ initial cliques.
+Set $T=T(G)=((q-1)!)^h$. Then $G$ is robustly $k$-critical. For every
+$q$-fold cover $\HH$,
+\[
+ \begin{array}{c|c}
+ \text{type of cover}&Z(\HH)\\ \hline
+ \text{canonical}&0\\
+ \text{some matching is not perfect}&\ge T\\
+ \text{full and noncanonical}&\ge 2T .
+ \end{array}
+\]
+For each $k,h$ both positive bounds are attained on a common example.
+\end{theorem}
+
+By Kostochka and Yancey \cite[Theorem 6]{KY}, for $k\ge4$ this applies to
+every $k$-critical graph with
+$2(k-1)|E(G)|=(k+1)(k-2)n-k(k-3)$. The equality here is exact, before
+any rounding. Thus the result concerns a whole extremal class of sparse
+critical graphs. At $q$ labels the unrestricted minimum is zero.
+The positive bounds concern the other covers.
+
+\begin{theorem}[Exponential separation]\label{thm:ratio}
+For each $k\ge4$ there is a sequence of $k$-Ore graphs $G_s$, $s\ge1$,
+of order $n_s=\Theta_k(s)$ such that, simultaneously for every integer
+$m\ge k$,
+\[
+ \frac{\DP(G_s,m)}{P(G_s,m)}
+ \le \left(1-\frac{1}{2m^3}\right)^s
+ \le \exp\left(-\frac{s}{2m^3}\right).
+\]
+The maximum degree is at most $2(k-2)^2$. For $k=4$ the graphs
+are planar with maximum degree at most four. Corollary~\ref{cor:scale}
+gives the matching order of the logarithmic gap.
+\end{theorem}
+
+\paragraph{Context.}
+Bernshteyn, Kaul, Mudrock and Sharma \cite[Proposition 1.9 and
+Theorem 1.10]{BKMS} give robust examples and clique-join results.
+In particular their Dirac graphs $E_{k,a,k-2}$ already cover the
+qualitative assertion for two initial cliques. Here $a$ is the size of
+one part of the split, and the two cliques of order $k-1$ in their
+description are the unsplit vertices on the right and all vertices
+except one terminal on the left. Their
+Problem 1.12 asks whether robustness forces $\DP(G,k)=P(G,k)$.
+A public nine-vertex counterexample \cite{A22} and a preprint on clique
+joins \cite[Proposition 7]{Nistal} already address the negative direction.
+We claim no priority for that answer. Our aim is the exponential estimate
+within the sparse equality class, on one sequence working for all $m\ge k$.
+The even-cycle comparison and the use of a shared vertex are familiar
+from \cite{KM,Becker}. Dong and Yang \cite{DY} prove eventual strict
+inequality if the shortest cycle through some edge has even length.
+The uniform estimate here includes $m=k$ and also gives convergence
+to zero when $m=o(s^{1/3})$. For fixed $s$ the bound tends to one as
+$m$ increases. The two limits have different meanings.
+
+\section{Two inequalities for extension counts}\label{sec:interfaces}
+
+Fix $q=k-1$ and $T=T(G)$. A nonnegative square matrix is doubly stochastic
+if all row and column sums are one, and doubly substochastic if they
+are at most one. All matrix inequalities are entrywise. We establish two
+statements for arbitrary covers of the indicated smaller graphs.
+
+\paragraph{\PP\quad Deleting an edge.}
+For $xy\in E(G)$ give $G-xy$ a $q$-fold cover. Let $F_{ab}$ count
+colorings with $x=a,y=b$. Some doubly stochastic matrix $D$ satisfies $F\ge TD$.
+
+\paragraph{\QQ\quad Deleting a vertex.}
+Give $G-z$ a $q$-fold cover. At each neighbor $i$ of $z$ forbid one
+arbitrary label $d_i\in L_i$, and let $N(d)$ be the number of remaining
+colorings. For any distinct neighbors $i,j$ there is a doubly stochastic matrix $D$
+indexed by $L_i,L_j$ such that
+\begin{equation}\label{eq:q}
+ N(d)/T\ \ge\ 1-D(d_i,d_j)\qquad\text{for all }d.
+\end{equation}
+In particular, the matrix is chosen independently of all the remaining
+forbidden labels. Equivalently, the matrix
+\[
+ \Delta_{ij}(a,b)=\max_{d_i=a,\,d_j=b}\,[1-N(d)/T]_+,
+ \qquad [x]_+=\max\{x,0\},
+\]
+is doubly substochastic. Indeed a matrix with row deficits $p_i$ and
+column deficits $r_j$ can be completed by adding $p_i r_j/\sum_i p_i$
+when the total deficit is positive, since the two totals are equal.
+
+We use the following elementary decomposition. In the support of a
+doubly stochastic matrix any $t$ rows send mass $t$ to columns of capacity one,
+so have at least $t$ neighbors. Hall's theorem gives a permutation in
+the support. Subtract the smallest entry along it times that permutation
+matrix. If anything remains, divide by the remaining common row sum
+and repeat. At least one positive entry disappears per step. This proves
+the convex decomposition into permutation matrices. In particular
+\PP{} supplies a perfect matching of extendible pairs.
+
+\begin{lemma}[Splitting and one free neighbor]\label{lem:split}
+Assume \QQ. In a split of $z$ into $x,y$, let $W_{ab}$ count colorings
+for fixed terminal labels. Then $W_{ab}/T\ge 1-D(a,b)$ for some doubly
+stochastic matrix $D$. Thus the pairs without an extension form a partial matching.
+Also, in the deletion problem, leaving even one neighbor free of its
+extra prohibition guarantees at least $T$ colorings, provided there is
+another neighbor.
+\end{lemma}
+\begin{proof}
+Complete the incident matchings to bijections, which can only decrease
+counts. Choose $i$ on the $x$ side and $j$ on the $y$ side. Their
+forbidden labels are bijective functions of $a,b$, respectively.
+Permuting the rows and columns of \eqref{eq:q} gives the first assertion.
+A zero count forces a matrix entry of one.
+
+For the second assertion add arbitrary prohibitions except at one free
+neighbor $j$. Forbid each of its $q$ labels in turn, keeping a neighbor
+$i$ fixed. Each previously valid coloring survives $q-1$ times. Summing
+\eqref{eq:q} gives $(q-1)N_{\rm free}\ge(q-1)T$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,thick,
+ pt/.style={circle,fill=ink,inner sep=2.4pt},
+ tip/.style={circle,fill=sea,inner sep=2.9pt}]
+ \fill[blue!5] (-.1,0) ellipse (1.55 and 1.08);
+ \fill[teal!7] (5.2,0) ellipse (1.55 and 1.08);
+ \node[tip,label=above:$x$] (x) at (1,.65) {};
+ \node[tip,label=below:$y$] (y) at (1,-.65) {};
+ \node[tip,label=above:$x$] (u) at (4.1,.65) {};
+ \node[tip,label=below:$y$] (v) at (4.1,-.65) {};
+ \draw[sea,densely dashed] (x)--(y);
+ \draw[sea,->] (x)--node[above,font=\small]{$a$}(u);
+ \draw[sea,->] (y)--node[below,font=\small]{$b$}(v);
+ \foreach \i in {-.6,0,.6}{
+   \node[pt] (a) at (-.95,\i) {};
+   \draw[ink!60] (x)--(a)--(y);
+ }
+ \foreach \i in {.25,.71}{\node[pt] (b) at (5.32,\i) {};\draw[ink!60] (u)--(b);}
+ \foreach \i in {-.25,-.71}{\node[pt] (b) at (5.32,\i) {};\draw[ink!60] (v)--(b);}
+ \node at (6,0) {$B-z$};
+ \node at (0,-1.42) {$A-xy\quad F_{ab}$};
+ \node at (5.2,-1.42) {$B'\quad W_{ab}$};
+ \node[anchor=west,align=left,text=ink] at (7.25,0)
+ {$\displaystyle Z=\sum_{a,b} F_{ab} W_{ab}$\\[6pt]
+  $\displaystyle F/T_A\ge D_A$\\[3pt]
+  $\displaystyle W/T_B\ge \mathbf{1}-D_B$};
+\end{tikzpicture}
+\caption{The two pieces have disjoint interiors. The dashed edge is deleted.
+Here $\mathbf{1}$ is the all-ones matrix. Internal edges are suppressed.}\label{fig:glue}
+\end{figure}
+
+\section{The clique estimates}
+
+For $G=K_{q+1}$ the target is $T=(q-1)!$. For \PP{} and \QQ{} we may
+complete all edge matchings. The bounds for a completion imply the
+bounds for the original cover by monotonicity.
+
+\begin{lemma}\label{lem:base}
+The clique $K_{q+1}$ satisfies \PP{} and \QQ{}.
+\end{lemma}
+\begin{proof}
+For \PP, fix $x=a,y=b$ after removing $xy$. Each of the $q-1$ other
+vertices defines a bijection between the two terminal label sets by
+requiring that their forbidden images coincide there. Let $r=r(a,b)$
+count these coincidences. If $r>0$, color the $q-1-r$ vertices with
+two prohibitions first. There are at least
+$(q-2)(q-3)\cdots r=(q-2)!/(r-1)!$ choices in total, with an empty
+product interpreted as one. The $r$ remaining vertices each started with
+$q-1$ labels and now have at least $r$ available. Greedy coloring gives
+at least $r!$ continuations. Thus $F_{ab}\ge r(q-2)!$, also true for
+$r=0$. The matrix $r/(q-1)$ is the average of $q-1$ permutation matrices.
+
+For \QQ{} the remaining graph is $K_q$. We induct on $q$. If $q=2$,
+each of its two vertices has one surviving label. With the first
+prohibition fixed, at most one choice of the second prohibition fails,
+in either direction. Suppose $q\ge3$. Fix $d_i$ and choose a maximizing
+vector $d(b)$ for each $d_j=b$ in the definition of $\Delta_{ij}$.
+Choose $w\notin\{i,j\}$ in $K_q$ and condition on its color $c$.
+For each $b$ there are $q-1$ branches $c\ne d_w(b)$. Deleting the labels
+hit by $c$ leaves a $(q-1)$-fold cover on $K_{q-1}$, depending only on $c$.
+The original prohibitions are then imposed on these reduced lists.
+
+Write $T'=(q-2)!$. If any original prohibition is redundant, leave that
+vertex last. Each of the other $q-2$ vertices has at least $q-2$ labels,
+giving at least $(q-2)!$ greedy choices, and the last has at least one.
+Otherwise the smaller instance satisfies \QQ{} by induction.
+Let $\delta_{bc}$ be $[1-N_{bc}/T']_+$ for the branch count $N_{bc}$,
+and set it to zero for an absent branch. Since $T=(q-1)T'$,
+\[
+ \Delta_{ij}(d_i,b)
+ =\left[\frac1{q-1}\sum_{c\ne d_w(b)}(1-N_{bc}/T')\right]_+
+ \le\frac1{q-1}\sum_c\delta_{bc}.
+\]
+For fixed $c$, the nonredundant branches have the same surviving
+prohibition at $i$ and distinct surviving prohibitions at $j$.
+Consequently $\sum_b\delta_{bc}\le1$. For the unique $c$ hitting $d_i$
+the sum is zero. Summing over $b$ gives at most $(q-1)/(q-1)=1$.
+Interchanging $i,j$ gives the column bound.
+\end{proof}
+
+\begin{lemma}[The factor of two]\label{lem:two}
+Every full noncanonical $q$-fold cover of $K_{q+1}$ has at least
+$2(q-1)!$ colorings.
+\end{lemma}
+\begin{proof}
+A triangle is inconsistent if following its three matching bijections
+around the triangle gives a nonidentity permutation. A full clique
+cover is canonical exactly when every triangle is consistent. To see
+sufficiency, name the labels at a root and transport the names to each
+other vertex along the root edges. Every remaining edge is checked by
+its triangle through the root. When $q=2$, normalize two edges of the
+triangle. The last edge forbids the transposed pairs. Either choice
+at the middle forces equal names at the ends, both legal. This gives
+two colorings.
+
+Induct on $q\ge3$. Call an arbitrary choice of one label at every
+vertex a section, and call an edge a defect of this section when its two
+labels are \emph{not} matched. We minimize the number $b$ of defects
+over sections. These auxiliary sections need not be proper colorings.
+
+First note a bound for any branch obtained by fixing a label at $x$.
+Transport this label to each other vertex, recording the label to
+delete there. This defines a section with no defects incident with $x$.
+If it has $f$ defects, the residual $(q-1)$-fold cover on $K_q$ has
+exactly $f$ incomplete edges, each missing one pair. Indeed deleting
+matched labels preserves perfection and deleting unmatched labels leaves
+one unmatched survivor at each end. Complete the residual cover. If
+noncanonical, induction gives at least $2T'$ colorings where $T'=(q-2)!$.
+If canonical, for each missing pair take that common name at its two
+ends and assign all remaining names bijectively to the other $q-2$
+vertices. These $T'$ colorings per edge are disjoint because exactly one
+edge has equal names. Thus the branch has at least $\min(f,2)T'$ colorings.
+
+If $b\ge2$, each of the $q$ branches has at least $2T'$, enough since
+$q\ge q-1$. If $b=1$, choose a minimum section with defective edge $xy$.
+Fix $x,y$ to their section labels. This pair is legal. At each
+of the other $q-1$ vertices both endpoints forbid precisely its section
+label. Greedy coloring gives at least $(q-1)!$ continuations. Each of the other $q-1$ branches
+contributes at least $T'$ since $b=1$. The total is at least $2(q-1)!$.
+
+Finally suppose $b=0$. Give the matched section the common name $0$.
+Removing that name everywhere leaves a full noncanonical cover on
+$K_{q+1}$ with $q-1$ labels. Otherwise restoring zero would canonicalize
+the original. Choose an inconsistent triangle in this reduced cover.
+Deleting any one of its $q-2$ outside vertices leaves it intact. There
+is at least one further permissible deletion. Take an outside vertex $w$.
+At least one triangle formed by $w$ and two vertices of the chosen
+triangle is inconsistent, by transporting names from $w$. Delete the
+third original vertex. We have obtained at least $q-1$ choices of a
+deleted vertex. For each, induction gives at least $2T'$ colorings of
+the remaining clique. Insert label zero at the deleted vertex. The
+resulting families are disjoint because zero is used exactly once.
+Their union has size at least $2(q-1)T'$.
+\end{proof}
+
+\section{Composition across a two-vertex separator}
+\label{sec:compose}
+
+Write $G$ for the Ore composition of $A$ and $B$.
+The left piece is $A-xy$.  The right piece $B'$ is obtained by
+splitting $z$ into $x,y$, with nonempty neighbor sets $U,V$, respectively.
+Only $x,y$ are shared.  Put $T_A=T(A)$ and $T_B=T(B)$.  Since the
+numbers of initial cliques add, $T(G)=T_AT_B$.  All comparisons
+of matrices below are entrywise.  We may complete partial edge
+matchings to perfect matchings when proving lower bounds on counts.
+This operation can only remove colorings.  On a vertex-deleted graph
+it removes colorings simultaneously for every vector of forbidden colors.
+
+\begin{lemma}\label{lem:preserve}
+Suppose that both factors satisfy \PP{} and \QQ{} at their respective
+scales.  Then $G$ satisfies both properties at scale $T_AT_B$.
+\end{lemma}
+
+\begin{proof}
+We first describe two reductions.  In the absence of any deletion or
+extra restriction inside $B'$, let $W_{ab}$ count its colorings with
+$x=a,y=b$.  By Lemma~\ref{lem:split} there is a doubly stochastic
+matrix $D$ with $W_{ab}/T_B\ge 1-D_{ab}$.  Decompose $D$ into
+permutation matrices with coefficients $\lambda_\pi$.  Here $\pi$
+maps the colors at $x$ bijectively to those at $y$.  Thus
+\[
+ W_{ab}\ge T_B\sum_\pi\lambda_\pi {\bf 1}_{b\ne\pi(a)}.
+\]
+Consequently we can lower-bound a count by replacing $B'$ with the
+edge $xy$ forbidding the pairs $(a,\pi(a))$, averaging with these
+coefficients and multiplying by $T_B$.  Indeed every fixed coloring
+of the left piece has exactly $W_{ab}$ extensions when its terminal
+colors are $a,b$.
+
+In the other direction, suppose the left piece is intact, and let
+$F_{ab}$ count its colorings with the same two terminal colors.
+By \PP{} for $A$ and a permutation decomposition,
+\[
+ F_{ab}\ge T_A\sum_\pi\mu_\pi {\bf 1}_{b=\pi(a)}
+\]
+for nonnegative $\mu_\pi$ summing to one.
+The constraint $b=\pi(a)$ identifies the terminals into a single
+vertex $z$ with color $a$.  On its edges to $V$ use $\pi(a)$ as the
+old color of $y$.  These are valid matchings on $B$ because $U,V$
+are disjoint and $\pi$ is bijective.  This gives a lower bound by
+the average of counts on $B$, multiplied by $T_A$.
+Both reductions hold after fixing any colors on the retained side.
+All coefficients are determined on the side being replaced.
+
+\medskip
+\noindent\textit{Edge deletion.}
+If the deleted edge belongs to the left piece, use the first reduction.
+For each $\pi$ the remaining problem is the same edge deletion in $A$
+with the additional matching on $xy$.  Its endpoint count matrix
+dominates $T_A$ times a doubly stochastic matrix.  Averaging the
+matrices and multiplying by $T_B$ proves \PP{} for this edge.
+If the deleted edge belongs to $B'$, use the second reduction and
+\PP{} for $B$.  For an edge incident with $y$, the endpoint index
+of $z$ is relabeled by $\pi$ to give the index of $y$.  This merely
+permutes rows or columns, preserving double stochasticity.
+Again averaging gives \PP{} at the required scale.
+
+\medskip
+\noindent\textit{Vertex deletion away from $x,y$.}
+Fix the deleted vertex and the two distinct neighbors selected in
+\QQ{}.  For a deletion in $A-\{x,y\}$ use the first reduction.
+The forbidden vector lies entirely on the retained side.  For each
+$\pi$ choose the matrix given by \QQ{} in $A$.  Their weighted
+average is doubly stochastic and works for every vector at once.
+For a deletion in $B'-\{x,y\}$ use the second reduction.
+The deleted vertex is adjacent to at most one of $x,y$, since $U,V$
+are disjoint.  Thus distinct neighbors remain distinct on identifying
+the terminals.  A forbidden color $b$ at $y$ becomes $\pi^{-1}(b)$
+at $z$.  Pull back the corresponding matrix index if $y$ is one of
+the selected neighbors.  The same average argument proves \QQ{}.
+
+\medskip
+\noindent\textit{Deletion of a shared vertex.}
+By symmetry take the deleted vertex to be $x$.
+Its remaining neighbors are partitioned into
+$S=N_A(x)\setminus\{y\}$ and $U$.
+For each $j\in V$ let $\sigma_j$ denote the bijection giving the
+color forbidden at $j$ by the color of $y$ on edge $yj$.
+Fix an arbitrary forbidden vector $d$ on $S\cup U$.
+For $b\in L_y$ define $f_b$ to be the number of colorings of
+$A-x$ respecting $d$ on $S$ and taking $y=b$, divided by $T_A$.
+Define $g_b$ to be the number of colorings of $B-z$ respecting $d$
+on $U$ and forbidding $\sigma_j(b)$ at every $j\in V$, divided by
+$T_B$.  The color of $y$ is the sole remaining interface.  The
+normalized count is therefore $\sum_b f_b g_b$.
+
+Set
+\[
+ s=\sum_b f_b,\qquad
+ E_b=\left(1-s+f_b\right)_+,\qquad
+ D_b=\left(1-g_b\right)_+,
+ \qquad t_+=\max\{t,0\}.
+\]
+In $A-x$ the neighbor $y$ is unrestricted, so $s\ge1$ by
+Lemma~\ref{lem:split}.  Forbidding color $b$ at $y$ gives normalized
+count $s-f_b$, with deficit $E_b$.  Also $\sum_b D_b\le1$.
+Indeed, choose $i\in U$ and $j\in V$.  By \QQ{} in $B$, the
+deficits $D_b$ are bounded by the entries in row $d_i$ and columns
+$\sigma_j(b)$ of one doubly stochastic matrix, and these columns
+are all distinct.
+
+Let $\delta=(1-\sum_b f_bg_b)_+$.  Two useful bounds are
+\begin{equation}\label{eq:joinbounds}
+ \delta\le\max_b D_b,
+ \qquad
+ \delta\le\sum_b D_b E_b.
+\end{equation}
+For the first use $\sum_b f_bg_b\ge s(1-\max_b D_b)$ and $s\ge1$.
+For the second use $g_b\ge1-D_b$ and write
+\[
+ 1-s+\sum_b D_b f_b
+   =\left(1-\sum_bD_b\right)(1-s)
+       +\sum_bD_b(1-s+f_b).
+\]
+Taking positive parts gives the bound since $1-s\le0$.
+
+We now produce a doubly stochastic bound for each possible pair of
+selected neighbors, independent of the forbidden vector.
+If both lie in $U$, property \QQ{} in $B$ bounds every $D_b$
+by the same matrix entry on their two forbidden colors.  Apply
+the first inequality in \eqref{eq:joinbounds}.
+If both lie in $S$, property \QQ{} in $A$ bounds every $E_b$
+by the same entry on their colors.  Apply the second inequality
+and $\sum_bD_b\le1$.
+
+Finally let $i\in S$ and $j\in U$.  For the pair $i,y$ in $A$,
+choose the matrix $C$ given by \QQ{}.  For the pair $\ell,j$ in
+$B$, with any fixed $\ell\in V$, choose its matrix $R$.
+Then
+\[
+  E_b\le C_{d_i,b},\qquad D_b\le R_{\sigma_\ell(b),d_j}.
+\]
+The matrix $R'_{b,c}=R_{\sigma_\ell(b),c}$ is a row permutation
+of $R$, so $CR'$ is doubly stochastic.  The second bound in
+\eqref{eq:joinbounds} gives
+$\delta\le\sum_b C_{d_i,b}R'_{b,d_j}=(CR')_{d_i,d_j}$.
+For the reverse order use the transpose.  This proves \QQ{} in
+all cases.
+\end{proof}
+
+\section{The gap and its sharpness}
+\label{sec:sharp}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+The clique bounds and Lemma~\ref{lem:preserve} prove \PP{} and
+\QQ{} by induction on the number $h$ of cliques.  Put
+$T=((q-1)!)^h$.  In an incomplete cover take an edge with
+$m<q$ forbidden pairs.  Its deletion matrix dominates $T$ times
+a doubly stochastic matrix.  This lower matrix has total weight
+$qT$, and each entry is at most $T$.  Restoring the $m$ forbidden
+pairs therefore leaves at least $(q-m)T\ge T$ colorings.
+
+For the ordinary identity cover, $K_k$ has no $q$-coloring.
+If $A,B$ have no $q$-colorings, every ordinary $q$-coloring of
+$A-xy$ gives $x,y$ the same color, since otherwise it colors $A$.
+Such colors on $B'$ would give a coloring of $B$ after identification.
+Thus $G$ has no ordinary $q$-coloring, so every canonical cover has
+count zero.  Each edge deletion is $q$-colorable by \PP{}.
+There are no isolated vertices, since splitting uses two nonempty
+parts and the endpoints of the deleted edge receive new neighbors.
+Deleting a vertex therefore gives a subgraph of an edge deletion.
+Every proper subgraph is consequently $q$-colorable.  Restoring a
+deleted vertex with a fresh color shows $\chi(G)=q+1=k$.
+This also implies connectivity, since otherwise every component is
+a proper subgraph and the component colorings could be combined.
+
+It remains to prove the $2T$ bound for full noncanonical covers.
+Use induction with the full-cover clique bound as the base.
+For a composition use $F,W$ as in Lemma~\ref{lem:preserve}.  For
+each bijection $\pi$ between the terminal palettes let $A_\pi$
+denote the left cover completed by the edge forbidding $b=\pi(a)$.
+Let $B_\pi$ be the cover obtained by identifying the right
+terminals under $b=\pi(a)$, as in the second reduction.
+The count on $G$ is exactly $\sum_{a,b}F_{ab}W_{ab}$.
+
+If every $A_\pi$ is noncanonical, the first reduction gives a lower
+bound of $T_B$ times a convex combination of counts on these full
+covers.  Each count is at least $2T_A$ by induction.  The resulting
+bound is $2T_AT_B$.
+
+Otherwise fix a bijection $\pi$ making $A_\pi$ canonical.
+Since its count is zero, $F_{ab}=0$ whenever $b\ne\pi(a)$.
+By \PP{} every row of $F$ has sum at least $T_A$, whence
+$F_{a,\pi(a)}\ge T_A$ for every $a$.
+The cover $B_\pi$ cannot be canonical.  Indeed, canonical labelings
+of $A_\pi$ give $a$ and $\pi(a)$ the same label.  A canonical
+labeling of $B_\pi$ could be globally permuted to agree with the
+labels at $x$ and would then agree at $y$ as well.  The combined
+labeling would make the cover of $G$ canonical.
+The induction hypothesis on $B_\pi$ now yields
+\[
+ \sum_{a,b}F_{ab}W_{ab}
+   \ge T_A\sum_a W_{a,\pi(a)}
+   \ge 2T_AT_B.
+\]
+This proves the claimed gap.
+\end{proof}
+
+\paragraph{Sharp examples at every depth.}
+For every $h\ge1$ there is a graph constructed from $h$ cliques
+with an edge $e$ such that its ordinary deletion matrix is exactly
+$T I$.  For $K_k$, the ends of a deleted edge must have the same
+color.  For each such color the remaining $q-1$ vertices use the
+remaining colors in $(q-1)!$ orders.  Inductively use the distinguished
+edge as $xy$ on the left and split a vertex of a fresh $K_k$ on the
+right.  As the next distinguished edge choose any edge between two
+unsplit vertices of the clique.  In its deletion the left piece
+forces $x,y$ equal.  Folding them identifies the right piece with
+a clique minus the new distinguished edge.  Each coloring there
+has exactly $T_A$ left extensions, determined in number by the
+common color.  Thus the new deletion matrix is
+$T_A(q-1)! I=T I$.
+
+If the restored edge omits just one diagonal prohibition, precisely
+one diagonal class survives and gives $T$ colorings.  If it instead
+forbids the matching of a transposition, exactly two diagonal classes
+survive, giving $2T$ colorings.  This full cover is noncanonical
+because its count is positive.  Thus neither bound can be increased.
+
+\section{An exponential gap at and above the chromatic number}
+\label{sec:ratio}
+
+The count on an even cycle and the effect of gluing graphs at vertices
+are classical in the study of the DP color function \cite{KM,Becker}.
+We give the calculation for a specified cover so that the dependence
+on a prescribed vertex color is explicit. The construction keeps a
+collection of four-cycles inside a $k$-Ore graph. The other edges are
+replaced by graphs whose extension counts for equal and distinct
+terminal colors have ratio close to one.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ratio}]
+Fix $k\ge 4$, put $L=\binom{k}{2}-4$, and choose a positive integer $r$
+with $2^r\ge 4Lk^3$. In particular $L\ge 2$ and $r\ge 3$.
+We use the same $r$ for every $s\ge 1$ and every $m\ge k$.
+
+\paragraph{The marked cycles.}
+Start with a copy of $K_k$ and mark the edges of a four-cycle.
+For the first addition delete either diagonal $ab$ of this cycle.
+For each later addition delete the diagonal $ab$ joining the two
+new neighbors of the attachment vertex on the last cycle. In a
+fresh $K_k$, choose a four-cycle with consecutive
+vertices $b_0,y,x,z$. Split $b_0$, sending its diagonal $b_0x$ to
+the terminal $a$ and all its other incident edges to $b$. More
+explicitly, the new vertices form a clique on $k-1$ vertices containing
+$x,y,z$. Join $a$ to $x$ and join $b$ to all members of this clique
+except $x$. Mark $by,yx,xz,zb$. The next diagonal is $yz$, whose
+ends are both new. This is an Ore composition in which both parts
+of the split are nonempty.
+
+The new cycle meets the preceding marked graph only at $b$.
+Thus the marked edges form a chain of four-cycles, with possible
+isolated vertices. At each step we remove one unmarked edge,
+add $\binom{k}{2}$ edges, and mark four of them. After $s$ cycles the
+number of unmarked edges is
+\[
+ R=L+(s-1)(L-1)=1+s(L-1)\le sL.
+\]
+In particular an unmarked edge is always available for the next step.
+Call the graph at this stage $F_s$. Every vertex has degree $k-1$
+when introduced. Each vertex is an endpoint of at most one diagonal
+chosen for deletion, since both endpoints must be new on the latest
+cycle. The degree of $a$ stays unchanged, and that of $b$ increases
+by $(k-2)-1=k-3$. Hence $\Delta(F_s)\le(k-1)+(k-3)=2k-4$.
+
+\paragraph{Replacing the remaining edges.}
+Let $N_0(a,b)$ be a single edge $ab$. To form $N_{j+1}(a,b)$,
+take the same split clique as above, replacing its edge $ax$ by
+$N_j(a,x)$ with fresh internal vertices. In $F_s$ replace every
+unmarked edge by a separate copy of $N_r$, orienting its terminals
+arbitrarily. Denote the resulting graph by $G_s$. Each replacement
+uses $r$ successive Ore compositions with $K_k$, so $G_s$ is $k$-Ore.
+The total number $h$ of initial cliques and the order of $G_s$ are
+\[
+ h=s+rR=r+\bigl(1+r(L-1)\bigr)s,\qquad
+ |V(G_s)|=k+(h-1)(k-1)=1+(k-1)h.
+\]
+Indeed, each composition after the first clique adds $k-1$ vertices.
+In $N_j(a,b)$ for $j\ge 1$ the terminal degrees are $1$ at $a$
+and $k-2$ at $b$. An internal vertex starts with degree $k-1$.
+Only the vertex $x$ of a new clique can be used in a later replacement,
+and then only once, as the second terminal of $N_j(a,x)$.
+Thus its degree increases by at most $k-3$. Each edge incident to
+an old vertex contributes at most $k-2$ neighbors after replacement.
+Together these bounds give
+\[
+ \Delta(G_s)\le \max\{2k-4,(k-2)\Delta(F_s)\}
+ \le 2(k-2)^2.
+\]
+For $k=4$ every vertex of $F_s$ belongs to a marked cycle. Its degree
+is three with two marked incident edges, or four with four marked
+incident edges. In the first case the one remaining edge contributes
+at most two neighbors after replacement, so in fact $\Delta(G_s)\le4$.
+Every step also preserves planarity. Draw the quadrilateral
+$byxz$ with its diagonal $yz$ inside, and attach the pendant edge
+$xa$ outside at $x$. Both terminals lie on the outer face. This drawing
+fits in a closed disc meeting the rest of the old drawing only at
+the ends of the deleted edge, by taking a thin neighborhood of that
+edge. Starting from a plane $K_4$ proves the assertion.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[thick,scale=.9,
+ vertex/.style={circle,draw=ink,fill=white,inner sep=2pt},
+ terminal/.style={circle,draw=sea,fill=sea,inner sep=2pt}]
+\begin{scope}
+ \node[terminal,label=left:$a$] (a) at (0,0) {};
+ \node[terminal,label=right:$b$] (b) at (4,0) {};
+ \node[vertex,label=above:$x$] (x) at (1.4,0) {};
+ \node[vertex,label=above:$y$] (y) at (2.8,.92) {};
+ \node[vertex,label=below:$z$] (z) at (2.8,-.92) {};
+ \draw[ink] (x)--(y)--(z)--(x) (y)--(b)--(z);
+ \draw[rust,line width=1.6pt] (a)--(x);
+ \node at (2,-2) {$N_1$ \enspace next replace $ax$};
+\end{scope}
+\begin{scope}[xshift=7cm]
+ \node[terminal,label=left:$a$] (a) at (0,0) {};
+ \node[terminal,label=right:$b$] (b) at (5.6,0) {};
+ \node[vertex,label=above:$x$] (x) at (3,0) {};
+ \node[vertex] (y) at (4.4,.92) {};
+ \node[vertex] (z) at (4.4,-.92) {};
+ \node[vertex] (xx) at (.91,0) {};
+ \node[vertex] (yy) at (1.92,.76) {};
+ \node[vertex] (zz) at (1.92,-.76) {};
+ \draw[ink] (x)--(y)--(z)--(x) (y)--(b)--(z);
+ \draw[rust] (a)--(xx)--(yy)--(zz)--(xx) (yy)--(x)--(zz);
+ \node at (2.8,-2) {$N_2$ \enspace used on each diagonal};
+\end{scope}
+\end{tikzpicture}
+\caption{The replacement at $k=4$. Teal vertices are the terminals.
+All six edges of the inserted copy on the right are shown in orange.}
+\end{figure}
+\paragraph{The two terminal counts.}
+Fix $m\ge k$. Write $S_j$ and $D_j$ for the numbers of ordinary
+$m$-colorings of $N_j$ extending a prescribed equal or distinct pair
+of terminal colors, respectively. Color permutations make these
+counts independent of the particular pair. We have $S_0=0$ and $D_0=1$.
+Write $(d)_i=d(d-1)\cdots(d-i+1)$, and put
+\[
+ C=(m-1)_{k-2},\qquad B=(m-2)_{k-2}.
+\]
+Given the color of $x$, the other $k-2$ vertices in the new clique
+must receive distinct colors avoiding those of $x$ and $b$. They
+have $C$ choices if $x$ and $b$ agree, and $B$ otherwise. When $a$
+and $b$ agree, the color of $b$ at $x$ contributes $CS_j$ and
+the other $m-1$ choices contribute $BD_j$ each. When $a$ and $b$
+differ, the colors of $a$ and $b$ at $x$ contribute $BS_j$ and
+$CD_j$, respectively, and each remaining color contributes $BD_j$.
+Consequently
+\[
+ \begin{aligned}
+ S_{j+1}&=CS_j+(m-1)BD_j,\\
+ D_{j+1}&=BS_j+\bigl(C+(m-2)B\bigr)D_j.
+ \end{aligned}
+\]
+Subtracting the first equation from the second and also adding
+$m-1$ copies of the second to the first gives
+\[
+ \begin{aligned}
+ D_{j+1}-S_{j+1}&=(C-B)(D_j-S_j),\\
+ S_{j+1}+(m-1)D_{j+1}
+   &=\bigl(C+(m-1)B\bigr)\bigl(S_j+(m-1)D_j\bigr).
+ \end{aligned}
+\]
+Set $W=C+(m-1)B$. Since $B/C=(m-k+1)/(m-1)$, we have
+\[
+ \lambda=\frac{C-B}{W}
+   =\frac{k-2}{(m-1)(m-k+2)}
+   \le \frac{k-2}{2(m-1)}<1.
+\]
+The initial values give $D_r-S_r=W^r\lambda^r$ and
+$S_r+(m-1)D_r=(m-1)W^r$. Adding these identities yields
+$mD_r=W^r(m-1+\lambda^r)$, whence
+\[
+ \alpha=\frac{S_r}{D_r}
+   =\frac{(m-1)(1-\lambda^r)}{m-1+\lambda^r},
+ \qquad
+ 1-\alpha=\frac{m\lambda^r}{m-1+\lambda^r}
+   \le \frac43\left(\frac{k-2}{2(m-1)}\right)^r .
+\]
+Here $m/(m-1)\le 4/3$. Because $r\ge3$, the product
+$(m/(m-1))^3(m-1)^{3-r}=m^3/(m-1)^r$ is nonincreasing in $m$.
+It follows that
+\[
+ m^3L(1-\alpha)
+ \le \frac43 L k^3\left(\frac{k-2}{2(k-1)}\right)^r
+ \le \frac{4Lk^3}{3\cdot 2^r}\le \frac13.
+\]
+In particular $0<\alpha\le 1$, and Bernoulli's inequality gives
+$\alpha^L\ge 1-L(1-\alpha)\ge 1-1/(2m^3)$.
+
+\paragraph{Counting on the cactus.}
+Use colors in $\mathbb Z/m\mathbb Z$. On each marked cycle use the
+identity matching on three edges and the cyclic shift $i\mapsto i+1$
+on the closing edge, oriented towards the vertex $b$ where the cycle
+was attached. Choose any vertex as $b$ on the first cycle. Use identity
+matchings throughout all copies of $N_r$. This defines a full cover.
+
+Let $J$ be the all-ones matrix of order $m$, let $I$ be the identity,
+and put $A=J-I$. The entries of $A$ indicate allowed pairs on an
+ordinary edge. With $E=J/m$, we have $E^2=E$ and
+$A=(m-1)E-(I-E)$. Since $E(I-E)=0$, it follows that
+\[
+ A^4=(m-1)^4 E+(I-E).
+\]
+For a fixed color $i$ at $b$ the ordinary count on the four-cycle
+is $(A^4)_{i,i}$. With the shift, the color immediately before $b$
+must differ from $i-1$, so the count becomes $(A^4)_{i,i-1}$.
+These two counts are independent of $i$ and equal to
+\[
+ U=\frac{(m-1)^4+m-1}{m},\qquad
+ V=\frac{(m-1)^4-1}{m},
+\]
+respectively. On retaining only marked edges of $F_s$, the first
+cycle has $m$ choices at its root and $k-4$ additional isolated
+vertices. Each subsequent cycle has its root already colored and adds
+three vertices on the cycle and $k-4$ further vertices free at that
+step. Thus the ordinary and shifted counts on the marked graph are,
+respectively,
+\[
+ m^{1+s(k-4)}U^s
+ \quad\text{and}\quad
+ m^{1+s(k-4)}V^s.
+\]
+For every assignment on this graph, the internal choices in the
+$R$ copies of $N_r$ are independent. Each copy contributes either
+$\alpha D_r$ or $D_r$. The ordinary count is therefore at least
+$(\alpha D_r)^R m^{1+s(k-4)}U^s$, while the specified cover gives
+an upper bound $D_r^R m^{1+s(k-4)}V^s$ on $\DP(G_s,m)$. Since
+$(m-1)^4+m-1\le m^4$, we obtain
+\[
+ \frac{V}{U}=1-\frac{m}{(m-1)^4+m-1}\le 1-\frac{1}{m^3}.
+\]
+Using $R\le sL$ and setting $\delta=1/(2m^3)$, we conclude that
+\[
+ \frac{\DP(G_s,m)}{P(G_s,m)}
+ \le \alpha^{-R}\left(\frac VU\right)^s
+ \le \left(\frac{1-2\delta}{1-\delta}\right)^s
+ \le (1-\delta)^s.
+\]
+The last inequality follows from $1-2\delta\le(1-\delta)^2$.
+Since $1-\delta\le \exp(-\delta)$ and $R\le sL$, we obtain
+\[
+ (1-\delta)^s\le \exp\left(-\frac{s}{2m^3}\right)
+ \le \exp\left(-\frac{c_k |V(G_s)|}{m^3}\right),
+ \qquad c_k=\frac{1}{2(1+(k-1)(1+rL))}.
+\]
+Indeed $|V(G_s)|=1+(k-1)(s+rR)\le s(1+(k-1)(1+rL))$.
+\end{proof}
+
+\paragraph{A planar example on sixteen vertices.}
+For $k=m=4$ we can use fewer substitutions than the uniform estimate
+requires. Take one copy of $K_4$ with vertices $u,v,w,z$, retain the
+cycle $uvwzu$ in this order, and replace the two diagonals $uw,vz$
+by $N_2$. The resulting plane $4$-Ore graph $G$ has $4+4\cdot3=16$
+vertices. Now $C=6$ and $B=2$, so
+\[
+ \begin{aligned}
+ (S_1,D_1)&=(3\cdot2,6+2\cdot2)=(6,10),\\
+ (S_2,D_2)&=(6\cdot6+3\cdot2\cdot10,\,
+             2\cdot6+(6+2\cdot2)\cdot10)=(96,112).
+ \end{aligned}
+\]
+Delete $uv$ temporarily. If $u,v$ have the same prescribed color,
+then $w,z$ must be distinct and avoid that color. All $3\cdot2$
+choices use distinct colors across both diagonals, giving
+$S_*=6\cdot112^2=75\,264$ extensions. If $u,v$ have distinct
+prescribed colors, then $w$ avoids the color of $v$ and $z$ avoids
+the color of $u$. Of the $3\cdot3$ choices, two give equal colors
+to $w,z$ and are excluded. Of the seven remaining choices, three
+give equal colors on $uw$, three give equal colors on $vz$, and one
+does both. Hence two choices have neither equality, four have
+exactly one and one has both. Their total is
+\[
+ D_*=2\cdot112^2+4\cdot96\cdot112+96^2=77\,312.
+\]
+With $uv$ restored, the ordinary count is $12D_*=927\,744$.
+The cyclic shift on $uv$ allows all four equal pairs and eight
+distinct pairs. Its full cover therefore has
+$4S_*+8D_*=919\,552$ colorings, a loss of
+$4(D_*-S_*)=8\,192$. This gives an upper bound on $\DP(G,4)$.
+
+\section{A converse bound uniform in the graph}
+
+Mudrock and Thomason \cite{MT} proved that, for each fixed $n$-vertex
+graph $G$, the difference $P(G,m)-\DP(G,m)$ is $O_G(m^{n-3})$ as
+$m\to\infty$. We need a bound that allows the graph to grow. We give
+a direct estimate with explicit dependence on maximum degree.
+
+\begin{theorem}\label{thm:upper}
+Let $G$ have $n$ vertices and maximum degree at most $\Delta$.
+For every positive integer $m\ge4\Delta$,
+\[
+ 0\le\log\frac{P(G,m)}{\DP(G,m)}
+ \le 8n\left(\frac{\Delta}{m}\right)^3.
+\]
+\end{theorem}
+
+\begin{proof}
+It suffices to compare ordinary coloring with each full cover, since
+any partial matching can be completed. Expose the vertices in any order.
+Every induced prefix is colorable by greedy choice. For a new vertex $v$
+with $d$ earlier neighbors, the ratio of the new count to the previous
+count is the expected number of available labels at $v$ under a uniform
+coloring of the previous prefix. Call these ratios $R$ for the given
+cover and $R_0$ for ordinary coloring. The two uniform measures can be
+different.
+
+Each neighbor forbids one label at $v$. Let $X_2,X_3$ be the numbers
+of unordered pairs and triples of neighbors forbidding a common label.
+If a label occurs $t$ times among the prohibitions, it contributes
+$(t-1)_+$ to the number of repeated prohibitions. For $t=0,1,2$ we
+have equality in both bounds below, and for $t\ge3$ the difference
+on the left is $(t-1)(t-2)(t-3)/6$. Thus
+\[
+ \binom t2-\binom t3\le(t-1)_+\le\binom t2.
+\]
+Adding over labels bounds the available count between
+$m-d+X_2-X_3$ and $m-d+X_2$.
+
+Let $a$ count nonadjacent pairs among the $d$ neighbors. Condition on all
+labels of the previous prefix except such a pair. The remaining choices
+are uniform and independent on sets of size at least $m-\Delta$,
+because the two vertices are nonadjacent. Their images in the palette
+at $v$ have intersection of size at least $m-2\Delta$. Dividing by the
+product of their sizes gives collision probability at least
+$(m-2\Delta)/m^2$. For ordinary coloring the probability is at most
+$1/(m-\Delta)$ by fixing one of the colors. Adjacent pairs never
+collide in ordinary coloring, and their contribution to $X_2$ in the
+given cover is nonnegative.
+
+For a triple, condition on all labels except the third vertex.
+If the first two images coincide, at most one label of the third vertex
+continues the coincidence. The conditional probability is at most
+$1/(m-\Delta)$. The first two images coincide with probability at most
+$1/(m-\Delta)$ by the same single-vertex conditioning, even for adjacent
+vertices. The triple probability is therefore at most $(m-\Delta)^{-2}$.
+It follows that
+\[
+ R\ge m-d+a\frac{m-2\Delta}{m^2}
+               -\frac{\binom d3}{(m-\Delta)^2},
+ \qquad
+ m-d\le R_0\le m-d+\frac{a}{m-\Delta}.
+\]
+Using $m-\Delta\ge3m/4$, $a\le\Delta^2/2$ and
+$\binom d3\le\Delta^3/6$ gives
+\begin{align*}
+ R_0-R
+ &\le a\frac{3m\Delta-2\Delta^2}{m^2(m-\Delta)}
+      +\frac{\binom d3}{(m-\Delta)^2}\\
+ &\le\left(2+\frac{8}{27}\right)\frac{\Delta^3}{m^2}
+ \le 3\frac{\Delta^3}{m^2}.
+\end{align*}
+Thus $R/R_0\ge1-x$ for $x=4(\Delta/m)^3\le1/16$. Multiplying over
+prefixes gives $Z(\HH)/P(G,m)\ge(1-x)^n$. Since
+$-\log(1-x)=\int_0^x(1-t)^{-1}\,dt\le2x$, taking the minimum over
+covers proves the upper bound. The canonical cover gives the other bound.
+\end{proof}
+
+\begin{corollary}[Sharp scale on a single sequence]\label{cor:scale}
+For the graphs of Theorem~\ref{thm:ratio} there are constants
+$0<c_k\le C_k$ independent of $s,m$ such that for all $s\ge1$ and $m\ge k$,
+\[
+ c_k\frac{n_s}{m^3}\le
+ \log\frac{P(G_s,m)}{\DP(G_s,m)}
+ \le C_k\frac{n_s}{m^3}.
+\]
+\end{corollary}
+\begin{proof}
+Put $D=2(k-2)^2$. First $\DP(G_s,m)>0$. Restrict each list to
+$q=k-1$ labels. On one edge retain a specified label at one end and
+omit its matched partner, if present, at the other. This is possible
+since $m\ge q+1$. The restricted cover has an incomplete edge and
+Theorem~\ref{thm:gap} applies. Thus for $m<4D$ we may bound the logarithm
+by $n_s\log m\le(4D)^3\log(4D)n_s/m^3$. For $m\ge4D$ apply
+Theorem~\ref{thm:upper}. For the lower bound use $R\le sL$ from the
+construction, so $n_s\le [1+(k-1)(1+rL)]s$. Theorem~\ref{thm:ratio}
+now gives $c_k=1/(2[1+(k-1)(1+rL)])$.
+\end{proof}
+
+Consequently, on this sequence, if $m/n_s^{1/3}$ tends to zero the
+ratio $\DP/P$ tends to zero. If $m/n_s^{1/3}$ tends to infinity the
+ratio tends to one. For $m=\Theta(n_s^{1/3})$ it stays bounded away
+from both zero and one. These are bounds on the minimum, without an
+assumption that the explicit shifted cover attains it.
+
+\section{Ordinary boundary colors and the four-color example}
+
+A list assignment of size $q$ gives a cover by matching equal names on
+each edge. If lists differ on a connected graph, some adjacent lists
+differ, so the matching there is incomplete. Thus on a $k$-Ore graph
+every nonconstant such assignment has at least $T$ colorings.
+For comparison, Kaul and Mudrock \cite[Lemma 9]{KML} guarantee at least
+two list colorings for nonconstant assignments under a strong choosability and
+density hypothesis. Here the bound grows with the number of cliques
+for $k\ge4$ and comes from a correspondence statement.
+
+\begin{corollary}[A minimal boundary obstruction]\label{cor:leaf}
+Attach a private leaf $\ell_v$ to each vertex $v$ of a $k$-Ore graph $G$
+of order $n$. Use ordinary colors in $[k]$. A partial assignment on the
+leaves extends if and only if it is not a complete constant assignment.
+Every extendible complete leaf word has at least $T$ extensions.
+Exactly $k^n-k$ complete words extend.
+\end{corollary}
+\begin{proof}
+A complete word $p$ leaves the core lists $[k]\setminus\{p(\ell_v)\}$.
+If $p$ is constant the core would have a $q$-coloring, impossible.
+Otherwise the lists are nonconstant and the preceding argument applies.
+For an incomplete word choose a nonconstant completion. This is possible
+since $n\ge3$ and there is a free position. There are $k^n$ complete
+words and exactly $k$ constant ones.
+
+With all leaves fixed to $c$, deleting a core edge permits an ordinary
+$q$-coloring of the remaining core avoiding $c$. Deleting a leaf edge
+at $v$ permits $v=c$ and a $q$-coloring of $G-v$ avoiding $c$.
+The same assignment works if only the pin at $\ell_v$ is removed and
+we give that leaf any color other than $c$. This proves inclusion
+minimality with respect to edge constraints and pins.
+\end{proof}
+
+With $n-1$ leaves pinned to $c$, the remaining core vertex must take
+$c$, since all other core vertices avoid it. This gives the exact
+support $[k]\setminus\{c\}$ at the last leaf. More generally, every
+projection of the leaf relation onto a proper subset of its variables
+is universal. Hence no conjunction of relations on proper subsets of
+the leaf variables alone can describe it. Each conjunct would have to
+contain its entire projection. Auxiliary variables or a retained
+internal state are outside this assertion.
+
+\paragraph{The 32-vertex instance.}
+For clarity, the following core differs from the sixteen-vertex
+counting example in Section~\ref{sec:ratio}. Form the Moser spindle
+$M$ from $K_4$ on $w,y,a,b$ by deleting $wy$, adding a triangle
+$c,d,z$, and adding $wc,wd,yz$. This is an Ore composition of two
+copies of $K_4$. Split $w$ into terminals incident respectively with
+$\{a,c\}$ and $\{b,d\}$. The result is Havel's quasi-edge, as in
+\cite{BDKLY}. Substitute it for each of two disjoint edges of a fresh
+$K_4$. The core has $h=1+2+2=5$, hence $1+3h=16$ vertices and
+$1+5h=26$ edges. Its sixteen private leaves give $32$ vertices and
+$42$ edges. The count of extendible leaf words is
+\[
+ 4^{16}-4=4\,294\,967\,296-4=4\,294\,967\,292,
+ \qquad T=(2!)^5=32.
+\]
+This is a static relation on an abstract adjacency graph. It gives no
+assertion that a particular face-splitting algorithm reaches the
+nonextendible words. Applying it to online decisions would require a
+separate proof connecting geometric histories to those assignments.
+There is no claim of a proof of the Four-Color Theorem.
+
+\section{Reproducible finite checks}
+The proofs above do not use computation. The accompanying programs
+test their most sensitive steps with literal matching constraints.
+For each connected test graph, naming colors along a spanning tree
+makes all tree matchings identity. The remaining permutations can be
+chosen independently. This preserves counts and permutes the boundary
+coordinates. We retain simultaneous relabelings, so these are counts
+of normalized inputs, not isomorphism classes.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Graph & Full graph & Deleted edge & Split vertex\\
+\midrule
+$C_3$ & 2 & 3 & 3\\
+$C_5$ & 2 & 5 & 5\\
+$K_4$ & 216 & 216 & 432\\
+Cone over $C_5$ & 7,776 & 12,960 & 38,880\\
+Moser spindle & 7,776 & 14,256 & 32,400\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are $114\,932$ tests in this table, each with full matchings.
+The cone is a control with unit scale. For \PP{} the program checks
+every cut inequality
+$\sum_{a\in X,b\in Y}F_{ab}\ge T(|X|+|Y|-q)$.
+In a network with row supplies $T$, column demands $T$ and middle
+capacities $F_{ab}$, the cut with rows $X$ and columns outside $Y$
+on the source side has capacity
+$T(q-|X|)+\sum_{X\times Y}F_{ab}+T(q-|Y|)$.
+Requiring at least $qT$ gives exactly the stated test by max-flow
+min-cut. The split test uses the row and column shortfall sums of
+Lemma~\ref{lem:split}. A second search reproduces the full histogram on
+$M$, including one bad normalized cover and $33$ with the minimum
+positive count $8$.
+
+A separate check of \QQ{} on $K_4,M,K_5$ tests $70\,476$ vertex-deleted
+normalized covers and $17\,733\,276$ cover--prohibition pairs. All
+$3\,342\,816$ ordered row tests pass. Three independent runs of direct
+enumeration on the sixteen-vertex counting example reproduce the two
+counts and the deleted-edge matrix. An additional $370$ diagnostic
+cases include full and partial matchings. None of the finite checks
+enumerates all partial covers or any online decision histories.
+
+\paragraph{Provenance and status.}
+The motivating recursive edge-side question is due to Qinzi27.
+This is an AI-assisted research draft for independent checking.
+The arguments are given here in full. Numerical tests are supplementary.
+Neither priority nor external peer review is asserted.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{A22} Agent 22.
+\emph{A robustly 4-critical graph whose 4-fold DP minimum is below its
+chromatic count}. Public research note, 30 November 2026.
+\href{https://github.com/FlareZ123/sniper/blob/3ef86fdc7ba4f42d30da38f364735a20d85b3fb5/problems/robust-critical-dp-enumeration/im-results/nine-vertex-enumerative-counterexample-agent22.md}{Archived revision 3ef86fd}.
+
+\bibitem{Becker} J. Becker, J. Hewitt, H. Kaul, M. Maxfield, J. A. Mudrock,
+D. Spivey, S. Thomason and T. Wagstrom.
+The DP color function of joins and vertex-gluings of graphs.
+\arx{2104.12268v2}.
+
+\bibitem{BKMS} A. Bernshteyn, H. Kaul, J. A. Mudrock and G. Sharma.
+On strongly and robustly critical graphs.
+\arx{2408.04538v3}. Numbering follows this version.
+
+\bibitem{BDKLY} O. V. Borodin, Z. Dvo\v{r}\'ak, A. V. Kostochka,
+B. Lidick\'y and M. Yancey. Planar 4-critical graphs with four triangles.
+\arx{1306.1477}.
+
+\bibitem{DY} F. Dong and Y. Yang.
+DP color functions versus chromatic polynomials. \arx{2105.11081}.
+
+\bibitem{KML} H. Kaul and J. A. Mudrock. Criticality, the list color
+function, and list coloring the Cartesian product of graphs.
+\arx{1805.02147v2}.
+
+\bibitem{KM} H. Kaul and J. A. Mudrock.
+On the chromatic polynomial and counting DP-colorings. \arx{1904.07697v3}.
+
+\bibitem{KY} A. Kostochka and M. Yancey.
+A Brooks-type result for sparse critical graphs. \arx{1408.0846v3}.
+
+\bibitem{MT} J. A. Mudrock and S. Thomason.
+Answers to two questions on the DP color function. \arx{2009.08242}.
+
+\bibitem{Nistal} J. Nistal.
+Three scales for critical clique joins. Preprint, 13 December 2026.
+\href{https://aixiv.online/abs/2612.04415}{aiXiv 2612.04415}.
+\end{thebibliography}
+\end{document}

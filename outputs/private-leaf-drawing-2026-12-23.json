@@ -1,0 +1,789 @@
+{
+  "status": "passed",
+  "prefixes": [
+    {
+      "strokes": 0,
+      "vertices": 4,
+      "edges": 4,
+      "components": 1,
+      "faces": 2,
+      "geometry_sha256": "8ec45c50c234d908aa34b15a798003989c3f9dbb99d580629d2d6bd51a590b64"
+    },
+    {
+      "strokes": 1,
+      "vertices": 6,
+      "edges": 5,
+      "components": 2,
+      "faces": 2,
+      "geometry_sha256": "96048a6f9c9fc5441ce3692087a80382c35889c5e30258d12326cba619cf47f6"
+    },
+    {
+      "strokes": 2,
+      "vertices": 7,
+      "edges": 6,
+      "components": 2,
+      "faces": 2,
+      "geometry_sha256": "225d69b78759d994f935b8e668ea8755c7223881951205dfd90c2d4e28238e96"
+    },
+    {
+      "strokes": 3,
+      "vertices": 8,
+      "edges": 7,
+      "components": 2,
+      "faces": 2,
+      "geometry_sha256": "729508734c5087d971cb6e7361eeeb5574df7b577d2a25cdc3fd9f8bae922c18"
+    },
+    {
+      "strokes": 4,
+      "vertices": 8,
+      "edges": 8,
+      "components": 2,
+      "faces": 3,
+      "geometry_sha256": "8206fbc995cfdba528014b96582dff811676f198c41bbcf4ca175cab36284c42"
+    },
+    {
+      "strokes": 5,
+      "vertices": 9,
+      "edges": 9,
+      "components": 2,
+      "faces": 3,
+      "geometry_sha256": "f7c2e2d3ca8412aa74de8662cfb3765f5c1e81f0deae24cd2ac52f3da26aa2d6"
+    },
+    {
+      "strokes": 6,
+      "vertices": 10,
+      "edges": 10,
+      "components": 2,
+      "faces": 3,
+      "geometry_sha256": "c2daef237db8146092bc8920b8b4b0ad13bd59143097d9c30d0f1cbf0648f8e1"
+    },
+    {
+      "strokes": 7,
+      "vertices": 11,
+      "edges": 11,
+      "components": 2,
+      "faces": 3,
+      "geometry_sha256": "e906172414911995735904a699d80b4416bffe72011d6020bccb2d2d141272a7"
+    },
+    {
+      "strokes": 8,
+      "vertices": 11,
+      "edges": 12,
+      "components": 2,
+      "faces": 4,
+      "geometry_sha256": "b9210141507e14cb379dbc6dde1d08524fa7c1eb2b1d3e377083e4f8f8c0dd1b"
+    },
+    {
+      "strokes": 9,
+      "vertices": 12,
+      "edges": 13,
+      "components": 2,
+      "faces": 4,
+      "geometry_sha256": "bb9152a720bf17b9cc3d5825756a5bdea7e3f46ac602222471c423e914f023fe"
+    },
+    {
+      "strokes": 10,
+      "vertices": 12,
+      "edges": 14,
+      "components": 2,
+      "faces": 5,
+      "geometry_sha256": "6df3ca92078ca38899e245013b409d5168803843592f59e1727d732b1509aa83"
+    },
+    {
+      "strokes": 11,
+      "vertices": 12,
+      "edges": 15,
+      "components": 2,
+      "faces": 6,
+      "geometry_sha256": "6fc2e9a70f43cb26f5c7c60fcac938565db4b3510f35f57b8406cf7a90307e0d"
+    },
+    {
+      "strokes": 12,
+      "vertices": 12,
+      "edges": 16,
+      "components": 2,
+      "faces": 7,
+      "geometry_sha256": "a9a08f2c0fd4d9053e9da5d91b0187723b1bec1d7e65cf65c6273c47ff5f37ce"
+    },
+    {
+      "strokes": 13,
+      "vertices": 12,
+      "edges": 17,
+      "components": 2,
+      "faces": 8,
+      "geometry_sha256": "8fd164965db2a537e63791492c2e00ef917b2f06ad0a51adb6caf1532a46bba1"
+    },
+    {
+      "strokes": 14,
+      "vertices": 12,
+      "edges": 18,
+      "components": 2,
+      "faces": 9,
+      "geometry_sha256": "592c5ded983af4d8a25aa25d0dd2095a1570844e90ef961241fb833c90b8bb1f"
+    },
+    {
+      "strokes": 15,
+      "vertices": 12,
+      "edges": 19,
+      "components": 2,
+      "faces": 10,
+      "geometry_sha256": "c059c1dd8b807da0044833155c1657a14618faec58b48ee0e13a5f940dae9ec6"
+    },
+    {
+      "strokes": 16,
+      "vertices": 13,
+      "edges": 20,
+      "components": 2,
+      "faces": 10,
+      "geometry_sha256": "9136709f7b2eef2e31d693109fe74cc4506161207115a4f349aa901eb62915a9"
+    },
+    {
+      "strokes": 17,
+      "vertices": 14,
+      "edges": 21,
+      "components": 2,
+      "faces": 10,
+      "geometry_sha256": "40fb4adb2206cf377c0ebdad0fc32e348f2ee72369286a6b52cf1ce807e4ddb0"
+    },
+    {
+      "strokes": 18,
+      "vertices": 15,
+      "edges": 22,
+      "components": 2,
+      "faces": 10,
+      "geometry_sha256": "66ff0b8d9159c985617b70b93a9de45735f0b00fd4c477033d10b5b60ebeb5db"
+    },
+    {
+      "strokes": 19,
+      "vertices": 15,
+      "edges": 23,
+      "components": 2,
+      "faces": 11,
+      "geometry_sha256": "af580acbb7947bfefbe3bb4a8d2d638b34fd0fea8035697ddf90be62059d9c10"
+    },
+    {
+      "strokes": 20,
+      "vertices": 16,
+      "edges": 24,
+      "components": 2,
+      "faces": 11,
+      "geometry_sha256": "a9ce03cc31a965af77e760db82c4d018de28e917c9dd464d2a63f4f23902ff10"
+    },
+    {
+      "strokes": 21,
+      "vertices": 16,
+      "edges": 25,
+      "components": 2,
+      "faces": 12,
+      "geometry_sha256": "81d88075cbd4a8700c4b5d040e14b17778a1615e16f3c4fed59bc29b082b8e5b"
+    },
+    {
+      "strokes": 22,
+      "vertices": 16,
+      "edges": 26,
+      "components": 2,
+      "faces": 13,
+      "geometry_sha256": "57d97e586b37421b9854ee1f8e9cdc4b9dea09bd627a6404d67715f6534e29fa"
+    },
+    {
+      "strokes": 23,
+      "vertices": 16,
+      "edges": 27,
+      "components": 2,
+      "faces": 14,
+      "geometry_sha256": "fda887908d9d9bbd9814de4d5b7bc8c757d047d1ee789ca721ac78b286fdc905"
+    },
+    {
+      "strokes": 24,
+      "vertices": 16,
+      "edges": 28,
+      "components": 2,
+      "faces": 15,
+      "geometry_sha256": "c514421eaa9b05350a10afb764e8b9a002f762a42ff62c98be1548fd2208e26b"
+    },
+    {
+      "strokes": 25,
+      "vertices": 16,
+      "edges": 29,
+      "components": 2,
+      "faces": 16,
+      "geometry_sha256": "3f21b3e3a1a17d9960d5df54a2eeac3f6ef2dce346c33c83e1d261191e54dcbd"
+    },
+    {
+      "strokes": 26,
+      "vertices": 16,
+      "edges": 30,
+      "components": 2,
+      "faces": 17,
+      "geometry_sha256": "83136710c096c11090a9af5bef58d813f843c1022095f2abe5c9a4e96ac17073"
+    },
+    {
+      "strokes": 27,
+      "vertices": 18,
+      "edges": 31,
+      "components": 3,
+      "faces": 17,
+      "geometry_sha256": "d6c2f88f9a506189d307d37c123fb0356962f5479215a0bafbf0cee4b714fd4a"
+    },
+    {
+      "strokes": 28,
+      "vertices": 19,
+      "edges": 32,
+      "components": 3,
+      "faces": 17,
+      "geometry_sha256": "136b9561fa9eb08185e48d20ae46f7678c92cbd4a825ac34f622d6086e227a3d"
+    },
+    {
+      "strokes": 29,
+      "vertices": 19,
+      "edges": 33,
+      "components": 3,
+      "faces": 18,
+      "geometry_sha256": "4b341ba463b1c39b8c3e45a3b425677df3b92e96e3118366193b667d788c0ec2"
+    },
+    {
+      "strokes": 30,
+      "vertices": 21,
+      "edges": 34,
+      "components": 4,
+      "faces": 18,
+      "geometry_sha256": "84c6e309c9c09454a9a8e779ba2822e42af0f148a1ddf7d238b4e27b18f061f6"
+    },
+    {
+      "strokes": 31,
+      "vertices": 22,
+      "edges": 35,
+      "components": 4,
+      "faces": 18,
+      "geometry_sha256": "db509648c7337eaca38670a0fe39bc81ae358a24e38cb575e94667c462f05ef0"
+    },
+    {
+      "strokes": 32,
+      "vertices": 22,
+      "edges": 36,
+      "components": 4,
+      "faces": 19,
+      "geometry_sha256": "33783e104dca75f05d63e75aa99e999993abdd32f7a06e51b8bd759a2891b6b4"
+    },
+    {
+      "strokes": 33,
+      "vertices": 24,
+      "edges": 37,
+      "components": 5,
+      "faces": 19,
+      "geometry_sha256": "f28e3f1303312c95759e48cbf80320bf0bde85d5f6de8b3296ad7b10776dd906"
+    },
+    {
+      "strokes": 34,
+      "vertices": 25,
+      "edges": 38,
+      "components": 5,
+      "faces": 19,
+      "geometry_sha256": "8a04451a419ab360fabcc31f93f2da0c44faffb85d435e492ae5d065e089ce80"
+    },
+    {
+      "strokes": 35,
+      "vertices": 25,
+      "edges": 39,
+      "components": 5,
+      "faces": 20,
+      "geometry_sha256": "a251e67589eea297f4ecffa99a2136131f505a604363981547ba7a740e8cb25d"
+    },
+    {
+      "strokes": 36,
+      "vertices": 27,
+      "edges": 40,
+      "components": 6,
+      "faces": 20,
+      "geometry_sha256": "041229e4dac0c08ce5ded273f1ad7875dd759327d1a399ba8f96bcfb44fab0d4"
+    },
+    {
+      "strokes": 37,
+      "vertices": 28,
+      "edges": 41,
+      "components": 6,
+      "faces": 20,
+      "geometry_sha256": "f9cce2b6cd034a42de4019bad86dcd19bd4bd51c3d9ecbde84567119d64948dc"
+    },
+    {
+      "strokes": 38,
+      "vertices": 28,
+      "edges": 42,
+      "components": 6,
+      "faces": 21,
+      "geometry_sha256": "239738b6231dbbdfda7071d8d34fb173e2148741f54d4b398d6131a8bf94f35c"
+    },
+    {
+      "strokes": 39,
+      "vertices": 30,
+      "edges": 43,
+      "components": 7,
+      "faces": 21,
+      "geometry_sha256": "ace7de2b3d5c45e6242f9b45a3ef44130becf1c03ef32a8541346eba083506ab"
+    },
+    {
+      "strokes": 40,
+      "vertices": 31,
+      "edges": 44,
+      "components": 7,
+      "faces": 21,
+      "geometry_sha256": "1a9e25e09fac5c468034db0bef6f04bb635be067432aa4b5e23347302f7aaa5d"
+    },
+    {
+      "strokes": 41,
+      "vertices": 31,
+      "edges": 45,
+      "components": 7,
+      "faces": 22,
+      "geometry_sha256": "f70bf40dc4263e3748a8033514f46c3600218ea3aa05d1be2dfe4c1841d738e0"
+    },
+    {
+      "strokes": 42,
+      "vertices": 33,
+      "edges": 46,
+      "components": 8,
+      "faces": 22,
+      "geometry_sha256": "78a8046a136d504d6d23caa5315650554c18fd85d18960c336ef1d57687c3ab1"
+    },
+    {
+      "strokes": 43,
+      "vertices": 34,
+      "edges": 47,
+      "components": 8,
+      "faces": 22,
+      "geometry_sha256": "e8e42aebb293b78b451885bcbe7afd30a49ee56c24e9a6326d0435afb1628a7a"
+    },
+    {
+      "strokes": 44,
+      "vertices": 34,
+      "edges": 48,
+      "components": 8,
+      "faces": 23,
+      "geometry_sha256": "3cced27cdcd7fc48dadf7400a80991e92f25b4ec56af944c822c1c7451b3cf72"
+    },
+    {
+      "strokes": 45,
+      "vertices": 36,
+      "edges": 49,
+      "components": 9,
+      "faces": 23,
+      "geometry_sha256": "f01d0016501604202c9caaf24c8dde764b01829f67a26e7a5375f41135f2ba90"
+    },
+    {
+      "strokes": 46,
+      "vertices": 37,
+      "edges": 50,
+      "components": 9,
+      "faces": 23,
+      "geometry_sha256": "c6496058006e1949ed64559445c74d2637461b0687dca61f4e28e0af5e4c51ab"
+    },
+    {
+      "strokes": 47,
+      "vertices": 37,
+      "edges": 51,
+      "components": 9,
+      "faces": 24,
+      "geometry_sha256": "2e68b001f272a61ccd747dbd3ea2fe2eac6e2ada5e1e6f30bd79052e1d3df8e6"
+    },
+    {
+      "strokes": 48,
+      "vertices": 39,
+      "edges": 52,
+      "components": 10,
+      "faces": 24,
+      "geometry_sha256": "b84932689425691e6daac504ae34a9c73f25a6217bf2e5c27d9a1b02b5ab0969"
+    },
+    {
+      "strokes": 49,
+      "vertices": 40,
+      "edges": 53,
+      "components": 10,
+      "faces": 24,
+      "geometry_sha256": "aa4b72ff18c1780fd060f3dcb3b31184cea1f1f96d8fb1992de09eedb555f67f"
+    },
+    {
+      "strokes": 50,
+      "vertices": 40,
+      "edges": 54,
+      "components": 10,
+      "faces": 25,
+      "geometry_sha256": "1306232a0025904ebeb806ea2db307448c68d6329bc232201c24e027adc71c07"
+    },
+    {
+      "strokes": 51,
+      "vertices": 42,
+      "edges": 55,
+      "components": 11,
+      "faces": 25,
+      "geometry_sha256": "9b05654e461f895c6bffa52603e3a769bebda3715d9910a5c36ac338f7559bd1"
+    },
+    {
+      "strokes": 52,
+      "vertices": 43,
+      "edges": 56,
+      "components": 11,
+      "faces": 25,
+      "geometry_sha256": "0fbe39d6a373e9a3da166db5d7d5e36ded88767e41defc9a5952a87c7f972a27"
+    },
+    {
+      "strokes": 53,
+      "vertices": 43,
+      "edges": 57,
+      "components": 11,
+      "faces": 26,
+      "geometry_sha256": "d7149b0e026188d8b667bbf0c5a9b383933aea5337d1178b01480d22e1ad5dca"
+    },
+    {
+      "strokes": 54,
+      "vertices": 45,
+      "edges": 58,
+      "components": 12,
+      "faces": 26,
+      "geometry_sha256": "2f1d56215f276db385ca87cc104de3e2ef775f7f55d8014cc6c00a4670179f78"
+    },
+    {
+      "strokes": 55,
+      "vertices": 46,
+      "edges": 59,
+      "components": 12,
+      "faces": 26,
+      "geometry_sha256": "a5e3e9e1dc3dc564fede5a054f0cf7f1a1db61e19b2e392f8dd3b652a03d6ef0"
+    },
+    {
+      "strokes": 56,
+      "vertices": 46,
+      "edges": 60,
+      "components": 12,
+      "faces": 27,
+      "geometry_sha256": "eef5e46c0c094e744d3718cca979e92b217e1f2612b18df451fb0cb65d2ef92d"
+    },
+    {
+      "strokes": 57,
+      "vertices": 48,
+      "edges": 61,
+      "components": 13,
+      "faces": 27,
+      "geometry_sha256": "e3af0dd5ceb6b5d69b457db43b6c8d81a54f5ccad1655c09639007313519005c"
+    },
+    {
+      "strokes": 58,
+      "vertices": 49,
+      "edges": 62,
+      "components": 13,
+      "faces": 27,
+      "geometry_sha256": "8bae79643d08f433e1bf35dcd8a2a1a03600d9ae4b08f36cee791eab1bbcc316"
+    },
+    {
+      "strokes": 59,
+      "vertices": 49,
+      "edges": 63,
+      "components": 13,
+      "faces": 28,
+      "geometry_sha256": "c8d8a3584860eee26e1d0366c9c596f5b7bb6b8957d9b905acd5c35f9c3026db"
+    },
+    {
+      "strokes": 60,
+      "vertices": 51,
+      "edges": 64,
+      "components": 14,
+      "faces": 28,
+      "geometry_sha256": "5c5ff0729f65c48b3bfafe2fd233fcaa7e4c2bba6af33efdea8c9f2d9a8fbef1"
+    },
+    {
+      "strokes": 61,
+      "vertices": 52,
+      "edges": 65,
+      "components": 14,
+      "faces": 28,
+      "geometry_sha256": "1a0d325efa11af110ea300b8a99db6a88ce94e0adefd79d9ef442081bffcbbaa"
+    },
+    {
+      "strokes": 62,
+      "vertices": 52,
+      "edges": 66,
+      "components": 14,
+      "faces": 29,
+      "geometry_sha256": "0c5b43de75f8c772b81081b8e8c09e0e3b67a6dab99ec328ecd0596cd62fb067"
+    },
+    {
+      "strokes": 63,
+      "vertices": 54,
+      "edges": 67,
+      "components": 15,
+      "faces": 29,
+      "geometry_sha256": "b88234f34a32ae34171186d3d77a1fa0e421a519906d66a6fee7ed727ffddb02"
+    },
+    {
+      "strokes": 64,
+      "vertices": 55,
+      "edges": 68,
+      "components": 15,
+      "faces": 29,
+      "geometry_sha256": "230135f13e2b773557b4c26d4c8eebde64aa072452cdf645fe44ee9d503515ae"
+    },
+    {
+      "strokes": 65,
+      "vertices": 55,
+      "edges": 69,
+      "components": 15,
+      "faces": 30,
+      "geometry_sha256": "e19ae8af2ec4d7806245c19fab227fc8755e5e7cd2783c56554a9ba16fd9abbd"
+    },
+    {
+      "strokes": 66,
+      "vertices": 57,
+      "edges": 70,
+      "components": 16,
+      "faces": 30,
+      "geometry_sha256": "3f94d3d2071c40bcf036c06dd6d7f3729da7a499df1c81315b9110b3259bc6ef"
+    },
+    {
+      "strokes": 67,
+      "vertices": 58,
+      "edges": 71,
+      "components": 16,
+      "faces": 30,
+      "geometry_sha256": "9b0117f6c1ca3d0815d8baee09c34554697575d5e8da79373b40e2527bbb0b86"
+    },
+    {
+      "strokes": 68,
+      "vertices": 58,
+      "edges": 72,
+      "components": 16,
+      "faces": 31,
+      "geometry_sha256": "7ecfb2f111b0cb69d92e93e5d9cd5e9da9a3bec32283744966c72255a9a4d779"
+    },
+    {
+      "strokes": 69,
+      "vertices": 60,
+      "edges": 73,
+      "components": 17,
+      "faces": 31,
+      "geometry_sha256": "2d9d89bc534976a32ee7321b50727b91ab284575c625d918bc04cb01bde37665"
+    },
+    {
+      "strokes": 70,
+      "vertices": 61,
+      "edges": 74,
+      "components": 17,
+      "faces": 31,
+      "geometry_sha256": "d00ac63fddad767d0ac6d9850ce997e028366030ff08fc08bce9fb5909dbb598"
+    },
+    {
+      "strokes": 71,
+      "vertices": 61,
+      "edges": 75,
+      "components": 17,
+      "faces": 32,
+      "geometry_sha256": "9d4b5208d575915f08df6c01e4587d8e390a9b3d9d1462fdd317fbf774ad599d"
+    }
+  ],
+  "plan_sha256": "8ae1cddcb84fe36f87ad4a00e8708690f9c0b7b4ce6dd79dbba5b756a93d4bb4",
+  "mapping": {
+    "u1": "S1",
+    "p_u1": "S0",
+    "v1": "S4",
+    "p_v1": "S17",
+    "u2": "S2",
+    "p_u2": "S18",
+    "v2": "S3",
+    "p_v2": "S19",
+    "a1": "S5",
+    "p_a1": "S20",
+    "b1": "S6",
+    "p_b1": "S21",
+    "y1": "S9",
+    "p_y1": "S22",
+    "c1": "S7",
+    "p_c1": "S23",
+    "d1": "S8",
+    "p_d1": "S24",
+    "z1": "S10",
+    "p_z1": "S25",
+    "a2": "S11",
+    "p_a2": "S26",
+    "b2": "S12",
+    "p_b2": "S27",
+    "y2": "S15",
+    "p_y2": "S28",
+    "c2": "S13",
+    "p_c2": "S29",
+    "d2": "S14",
+    "p_d2": "S30",
+    "z2": "S16",
+    "p_z2": "S31"
+  },
+  "adjacencies": [
+    [
+      "S0",
+      "S1"
+    ],
+    [
+      "S1",
+      "S2"
+    ],
+    [
+      "S1",
+      "S3"
+    ],
+    [
+      "S1",
+      "S5"
+    ],
+    [
+      "S1",
+      "S7"
+    ],
+    [
+      "S10",
+      "S25"
+    ],
+    [
+      "S10",
+      "S7"
+    ],
+    [
+      "S10",
+      "S8"
+    ],
+    [
+      "S10",
+      "S9"
+    ],
+    [
+      "S11",
+      "S12"
+    ],
+    [
+      "S11",
+      "S15"
+    ],
+    [
+      "S11",
+      "S2"
+    ],
+    [
+      "S11",
+      "S26"
+    ],
+    [
+      "S12",
+      "S15"
+    ],
+    [
+      "S12",
+      "S27"
+    ],
+    [
+      "S12",
+      "S3"
+    ],
+    [
+      "S13",
+      "S14"
+    ],
+    [
+      "S13",
+      "S16"
+    ],
+    [
+      "S13",
+      "S2"
+    ],
+    [
+      "S13",
+      "S29"
+    ],
+    [
+      "S14",
+      "S16"
+    ],
+    [
+      "S14",
+      "S3"
+    ],
+    [
+      "S14",
+      "S30"
+    ],
+    [
+      "S15",
+      "S16"
+    ],
+    [
+      "S15",
+      "S28"
+    ],
+    [
+      "S16",
+      "S31"
+    ],
+    [
+      "S17",
+      "S4"
+    ],
+    [
+      "S18",
+      "S2"
+    ],
+    [
+      "S19",
+      "S3"
+    ],
+    [
+      "S2",
+      "S4"
+    ],
+    [
+      "S20",
+      "S5"
+    ],
+    [
+      "S21",
+      "S6"
+    ],
+    [
+      "S22",
+      "S9"
+    ],
+    [
+      "S23",
+      "S7"
+    ],
+    [
+      "S24",
+      "S8"
+    ],
+    [
+      "S3",
+      "S4"
+    ],
+    [
+      "S4",
+      "S6"
+    ],
+    [
+      "S4",
+      "S8"
+    ],
+    [
+      "S5",
+      "S6"
+    ],
+    [
+      "S5",
+      "S9"
+    ],
+    [
+      "S6",
+      "S9"
+    ],
+    [
+      "S7",
+      "S8"
+    ]
+  ],
+  "mothers": 72,
+  "coloring_performed": false,
+  "seconds": 1.3831632000074023
+}

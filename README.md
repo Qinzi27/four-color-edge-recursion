@@ -6,6 +6,10 @@ and verifiable Klein-four-group flow repair.**
 [中文说明](README.zh-CN.md) · [Mathematical foundations](docs/FOUNDATIONS.en.md) · [数学基础](docs/FOUNDATIONS.md)
 · [Research questions](docs/RESEARCH_PLAN.md) · [Related work](docs/RELATED_WORK.md)
 
+## Framed grids and Ore graphs · December 2026
+
+[Odd-height strip bounds](docs/ODD_GAP-2026-12-24.md) and [verification scripts](scripts/odd_gap/README.md) cover widths 3, 6, 9 and 12. General odd-height formulas for widths 15 and 18 remain open. See the [research handoff](docs/MAC_HANDOFF.md) and the separate [Ore graph paper](research/ore/README.md).
+
 ## When does the last leaf lose every extension? · 2026-12-22
 
 On the 32-vertex graph formed by attaching one private leaf to each vertex of

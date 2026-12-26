@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1508" height="1084" viewBox="0 0 1508 1084" role="img" aria-labelledby="title desc">
+<title id="title">八面体实图上的三点冲突 · A cofacial triple obstruction</title>
+<desc id="desc">With r fixed to 2, pinning h to 1, a to 3 and the triangular leaf to 4 blocks every color at b. Each pair of these three pins has a full extension.</desc>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="1508" height="1084" rx="0" fill="white"/>
+<defs>
+<pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse">
+<rect x="0" y="0" width="12" height="12" rx="0" fill="#fff1e9"/>
+<path d="M-2 2L2 -2M0 12L12 0M10 14L14 10" stroke="#efc7b7" stroke-width="1.5"/>
+</pattern>
+<clipPath id="window"><rect x="1020" y="205" width="438" height="305" rx="12"/></clipPath>
+<g id="map">
+<rect x="0" y="0" width="900" height="600" rx="0" fill="#e1edfb"/>
+<polygon points="160,70 740,70 740,530 160,530" fill="#f9fbfc"/>
+<polygon points="160,70 740,70 580,190 320,190" fill="#ffe4cf"/>
+<polygon points="580,190 740,70 740,530 580,410" fill="url(#hatch)"/>
+<polygon points="320,190 580,190 580,410 320,410" fill="#d8f3e8"/>
+<polygon points="580,190 665,200 642,297" fill="#734495"/>
+<rect width="900" height="600" fill="none" stroke="#132f42" stroke-width="3"/>
+<line x1="160" y1="70" x2="740" y2="70" stroke="#132f42" stroke-width="2.7" stroke-linecap="round"/>
+<line x1="740" y1="70" x2="740" y2="530" stroke="#132f42" stroke-width="2.7" stroke-linecap="round"/>
+<line x1="740" y1="530" x2="160" y2="530" stroke="#132f42" stroke-width="2.7" stroke-linecap="round"/>
+<line x1="160" y1="530" x2="160" y2="70" stroke="#132f42" stroke-width="2.7" stroke-linecap="round"/>
+<line x1="320" y1="190" x2="580" y2="190" stroke="#132f42" stroke-width="2.7" stroke-linecap="round"/>
+<line x1="580" y1="190" x2="580" y2="410" stroke="#132f42" stroke-width="2.7" stroke-linecap="round"/>
+<line x1="580" y1="410" x2="320" y2="410" stroke="#132f42" stroke-width="2.7" stroke-linecap="round"/>
+<line x1="320" y1="410" x2="320" y2="190" stroke="#132f42" stroke-width="2.7" stroke-linecap="round"/>
+<line x1="160" y1="70" x2="320" y2="190" stroke="#132f42" stroke-width="2.7" stroke-linecap="round"/>
+<line x1="740" y1="70" x2="580" y2="190" stroke="#132f42" stroke-width="2.7" stroke-linecap="round"/>
+<line x1="740" y1="530" x2="580" y2="410" stroke="#132f42" stroke-width="2.7" stroke-linecap="round"/>
+<line x1="160" y1="530" x2="320" y2="410" stroke="#132f42" stroke-width="2.7" stroke-linecap="round"/>
+<line x1="580" y1="190" x2="665" y2="200" stroke="#132f42" stroke-width="2.7" stroke-linecap="round"/>
+<line x1="665" y1="200" x2="642" y2="297" stroke="#132f42" stroke-width="2.7" stroke-linecap="round"/>
+<line x1="642" y1="297" x2="580" y2="190" stroke="#132f42" stroke-width="2.7" stroke-linecap="round"/>
+</g>
+</defs>
+<text x="35" y="54" font-size="33" fill="#132f42" font-weight="700" text-anchor="start">八面体实图上的共面三点冲突</text>
+<text x="540" y="53" font-size="25" fill="#425e71" font-weight="400" text-anchor="start">A cofacial triple obstruction on the octahedral map</text>
+<text x="35" y="101" font-size="21" fill="#132f42" font-weight="400" text-anchor="start">双锚之外，另行固定 h = 1、a = 3、p<tspan dy="5" font-size="16">b</tspan><tspan dy="-5">&#8203;</tspan> = 4。白色面尚未赋值。</text>
+<text x="746" y="101" font-size="19" fill="#425e71" font-weight="400" text-anchor="start">The extra three pins form a separate test. White faces are unassigned.</text>
+<rect x="34" y="132" width="956" height="696" rx="16" fill="#dcf1e8"/>
+<text x="64" y="170" font-size="20" fill="#08695d" font-weight="700" text-anchor="start">框外面 p<tspan dy="5" font-size="15">r</tspan><tspan dy="-5">&#8203;</tspan> = 1</text>
+<text x="924" y="170" font-size="20" fill="#132f42" font-weight="700" text-anchor="middle">15 笔 · 8 面</text>
+<g transform="translate(62 198)">
+<use href="#map"/>
+<text x="450" y="45" font-size="27" fill="#265c9d" font-weight="700" text-anchor="middle">r = 2</text>
+<text x="450" y="138" font-size="29" fill="#a74619" font-weight="700" text-anchor="middle">a = 3</text>
+<text x="450" y="310" font-size="32" fill="#08695d" font-weight="700" text-anchor="middle">h = 1</text>
+<text x="237" y="310" font-size="27" fill="#425e71" font-weight="700" text-anchor="middle">d</text>
+<text x="450" y="484" font-size="27" fill="#425e71" font-weight="700" text-anchor="middle">c</text>
+<rect x="596" y="326" width="128" height="60" rx="9" fill="white"/>
+<text x="660" y="351" font-size="22" fill="#a13127" font-weight="700" text-anchor="middle">D(b) = ∅</text>
+<text x="660" y="375" font-size="17" fill="#a13127" font-weight="400" text-anchor="middle">No color</text>
+<text x="630" y="234" font-size="23" fill="white" font-weight="700" text-anchor="middle">4</text>
+<path d="M656 224H772" stroke="white" stroke-width="6"/>
+<path d="M656 224H772" stroke="#734495" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="656" cy="224" r="4" fill="white"/>
+<text x="826" y="231" font-size="23" fill="#734495" font-weight="700" text-anchor="middle">p<tspan dy="5" font-size="17">b</tspan><tspan dy="-5">&#8203;</tspan> = 4</text>
+<path d="M548 224L580 190" stroke="#132f42" stroke-width="1.7" stroke-dasharray="5 3"/>
+<circle cx="580" cy="190" r="6" fill="white" stroke="#132f42" stroke-width="3"/>
+<text x="535" y="240" font-size="23" fill="#132f42" font-weight="700" text-anchor="middle">F</text>
+</g>
+<rect x="1004" y="132" width="470" height="696" rx="16" fill="#f2f6f9"/>
+<text x="1239" y="177" font-size="24" fill="#132f42" font-weight="700" text-anchor="middle">F 点局部放大  ·  Junction F</text>
+<g clip-path="url(#window)">
+<use href="#map" transform="translate(1164 306) scale(1.7) translate(-580 -190)"/>
+<path d="M1020 306H1164" stroke="#12698b" stroke-width="7"/>
+<circle cx="1164" cy="306" r="7" fill="white" stroke="#132f42" stroke-width="3"/>
+<text x="1141" y="338" font-size="21" fill="#132f42" font-weight="700" text-anchor="middle">F</text>
+<text x="1077" y="418" font-size="24" fill="#08695d" font-weight="700" text-anchor="middle">h = 1</text>
+<text x="1091" y="265" font-size="24" fill="#a74619" font-weight="700" text-anchor="middle">a = 3</text>
+<text x="1254" y="374" font-size="22" fill="white" font-weight="700" text-anchor="middle">p<tspan dy="5" font-size="16">b</tspan><tspan dy="-5">&#8203;</tspan></text>
+<text x="1264" y="405" font-size="22" fill="white" font-weight="700" text-anchor="middle">4</text>
+<text x="1345" y="279" font-size="24" fill="#a13127" font-weight="700" text-anchor="middle">b</text>
+<text x="1196" y="464" font-size="24" fill="#a13127" font-weight="700" text-anchor="middle">b</text>
+</g>
+<text x="1239" y="548" font-size="21" fill="#132f42" font-weight="700" text-anchor="middle">绕 F 的对偶面边界走法</text>
+<text x="1239" y="586" font-size="23" fill="#132f42" font-weight="700" text-anchor="middle">h → b → p<tspan dy="5" font-size="17">b</tspan><tspan dy="-5">&#8203;</tspan> → b → a → h</text>
+<text x="1239" y="619" font-size="18" fill="#425e71" font-weight="400" text-anchor="middle">Both b sectors are the same face.</text>
+<path d="M1028 651H1450" stroke="#cad7df" stroke-width="2"/>
+<path d="M1036 690H1079" stroke="#12698b" stroke-width="6"/>
+<text x="1100" y="697" font-size="20" fill="#132f42" font-weight="700" text-anchor="start">h 与 a 共享一条真边</text>
+<text x="1100" y="723" font-size="17" fill="#425e71" font-weight="400" text-anchor="start">h and a share an edge.</text>
+<circle cx="1057" cy="763" r="7" fill="white" stroke="#132f42" stroke-width="3"/>
+<text x="1100" y="770" font-size="20" fill="#132f42" font-weight="700" text-anchor="start">p<tspan dy="5" font-size="15">b</tspan><tspan dy="-5">&#8203;</tspan> 与 h、a 都只在 F 点相触</text>
+<text x="1100" y="799" font-size="17" fill="#425e71" font-weight="400" text-anchor="start">Point contact adds no inequality.</text>
+<rect x="34" y="849" width="956" height="206" rx="16" fill="#f2f6f9"/>
+<text x="67" y="892" font-size="24" fill="#132f42" font-weight="700" text-anchor="start">分开固定任意一对时，b 都能取得颜色</text>
+<text x="67" y="923" font-size="19" fill="#425e71" font-weight="400" text-anchor="start">Three different complete colorings witness the three pairs.</text>
+<text x="207" y="970" font-size="21" fill="#132f42" font-weight="700" text-anchor="middle">h = 1,  a = 3</text>
+<text x="207" y="1017" font-size="27" fill="#734495" font-weight="700" text-anchor="middle">b = 4</text>
+<text x="510" y="970" font-size="21" fill="#132f42" font-weight="700" text-anchor="middle">h = 1,  p<tspan dy="5" font-size="16">b</tspan><tspan dy="-5">&#8203;</tspan> = 4</text>
+<text x="510" y="1017" font-size="27" fill="#a74619" font-weight="700" text-anchor="middle">b = 3</text>
+<text x="813" y="970" font-size="21" fill="#132f42" font-weight="700" text-anchor="middle">a = 3,  p<tspan dy="5" font-size="16">b</tspan><tspan dy="-5">&#8203;</tspan> = 4</text>
+<text x="813" y="1017" font-size="27" fill="#08695d" font-weight="700" text-anchor="middle">b = 1</text>
+<rect x="1004" y="849" width="470" height="206" rx="16" fill="#fff0e8"/>
+<text x="1239" y="892" font-size="24" fill="#a13127" font-weight="700" text-anchor="middle">三点同时固定，b 无色可用</text>
+<text x="1239" y="923" font-size="18" fill="#425e71" font-weight="400" text-anchor="middle">Every color is blocked by a true neighbor.</text>
+<text x="1089" y="966" font-size="22" fill="#132f42" font-weight="700" text-anchor="middle">h</text>
+<circle cx="1089" cy="1008" r="22" fill="#08695d"/>
+<text x="1089" y="1016" font-size="22" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="1189" y="966" font-size="22" fill="#132f42" font-weight="700" text-anchor="middle">r</text>
+<circle cx="1189" cy="1008" r="22" fill="#265c9d"/>
+<text x="1189" y="1016" font-size="22" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="1289" y="966" font-size="22" fill="#132f42" font-weight="700" text-anchor="middle">a</text>
+<circle cx="1289" cy="1008" r="22" fill="#a74619"/>
+<text x="1289" y="1016" font-size="22" fill="white" font-weight="700" text-anchor="middle">3</text>
+<text x="1389" y="966" font-size="22" fill="#132f42" font-weight="700" text-anchor="middle">p<tspan dy="5" font-size="16">b</tspan><tspan dy="-5">&#8203;</tspan></text>
+<circle cx="1389" cy="1008" r="22" fill="#734495"/>
+<text x="1389" y="1016" font-size="22" fill="white" font-weight="700" text-anchor="middle">4</text>
+</svg>

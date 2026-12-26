@@ -1,0 +1,3 @@
+# Ten-row retry, 24 December 2026
+
+The initial frontier search crossed 1,000,000 states at height 10. Keep its unknown outcomes and hashes. The new run inherits the same relaxation and lower checks. Add only color-exchange normalization and necessary lookahead on completed row prefixes. A future scan line must admit a prefix without squares. For a still pending pin at its frontier tip, allow satisfaction from the right. Ignore all component constraints in this lookahead. Verify against heights 3 and 4 controls, 6×15 and 8×12, then run 10×12, 10×15, 10×18. Stop status unknown over 900 CPU seconds or 1600000 states per rectangle. Same deterministic policy, no samples. Source or formula changes require a new file.

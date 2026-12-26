@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网格中的着色差值 · 4color</title>
+<style>
+:root{--paper:#f5f4ee;--ink:#172e32;--mute:#455e60;--line:#d6ded8;--teal:#006c62;--wash:#e2eee7;--white:#fffefa;--rust:#ae4522}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.74 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1080px;width:94%;margin:0 auto;padding:32px 0 60px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(28px,4vw,47px);letter-spacing:-1px;line-height:1.25;margin-top:20px}h2{font-size:22px;line-height:1.5}h3{font-size:17px}header p,small,.caption{color:var(--mute)}.tag{font-size:12px;letter-spacing:2px;font-weight:750;color:var(--teal)}header{padding-bottom:10px}.meta,.flex,.ctrl,.chips{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.meta{justify-content:space-between;border-bottom:1px solid #a6b7b1;padding-bottom:14px}.ctrl{padding:12px 0 18px;gap:12px 24px}.ctrl label{display:flex;align-items:center;gap:10px}button,select{border:1px solid #abc1b8;border-radius:6px;background:var(--white);font:inherit;font-weight:600;color:var(--ink);padding:5px 13px;cursor:pointer}button:hover,button:focus-visible{border-color:var(--teal);color:var(--teal)}button.active,button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}button:disabled{opacity:.48;cursor:default}input{accent-color:var(--teal);cursor:pointer;width:160px;max-width:60vw}output{font-weight:750;color:var(--teal);font-size:19px;display:inline-block;min-width:28px}section{margin:24px 0}article,.sheet{padding:clamp(14px,2.5vw,26px);background:var(--white);border:1px solid var(--line);border-radius:12px;min-width:0}.panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}.board{max-width:100%;height:auto;width:100%;display:block;margin:8px auto 12px;max-height:560px}.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);color:white;border-radius:12px;margin-bottom:14px;padding:21px 0}.stats div{padding:0 8%;border-left:1px solid #426268}.stats div:first-child{border:0}.stats span{font-size:14px;color:#daece9;display:block}.stats b{font-size:clamp(27px,4vw,42px);line-height:1.25}.stats div:last-child b{color:#a7f2cd}.caption,small{font-size:14px}.chips button{font-size:14px;padding:4px 10px}.formula{font:600 clamp(18px,2.3vw,24px)/1.7 Georgia,"Microsoft YaHei",serif;margin:12px 0;color:var(--teal);overflow-wrap:anywhere}.note{background:var(--wash);border-radius:8px;padding:14px 18px;margin-top:14px}.note b{color:var(--teal)}.result{border-top:1px solid var(--line);padding-top:12px}#status{font-weight:650;color:var(--rust);margin:6px 0}#right [data-id]{cursor:pointer;outline:none}#right [data-id]:hover rect,#right [data-id]:focus rect{stroke:#cf461e;stroke-width:1.7}.odd{margin:0;width:100%;max-width:600px}a{color:var(--teal);text-underline-offset:3px}details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-size:17px;font-weight:700}details p{margin-top:12px}table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:right;border-bottom:1px solid var(--line);padding:7px}th{color:var(--teal)}td:first-child,th:first-child{text-align:left}footer{font-size:13px;color:var(--mute);margin-top:24px}#phase{font-size:14px;color:var(--mute)}.squares{font-size:15px;margin-bottom:0}.dot{display:inline-block;border-radius:3px;width:12px;height:12px;margin:0 5px 0 10px}.orange{background:#f2c280}.blue{background:#accbe8}.green{background:#007466}
+@media(max-width:720px){.panels{grid-template-columns:1fr}.stats span{font-size:12px}.tag{letter-spacing:1px}.meta{font-size:12px}.sheet,article{padding:15px}.ctrl{gap:12px}.stats div{padding:0 10px}.board{max-height:500px}.squares{font-size:13px}}
+@media print{body{background:#fff}main{width:100%;padding:0}button,input,select{display:none}.panels{grid-template-columns:1fr 1fr}.sheet,article,details{break-inside:avoid}.board{height:290px}.stats{background:white;color:var(--ink)}.stats span,.stats div:last-child b{color:var(--ink)}}
+</style></head>
+<body><main>
+<div class="meta"><span class="tag">4COLOR &nbsp; / &nbsp; RESEARCH NOTE &nbsp; 02</span><small>2026.12.24　研究工作稿</small></div>
+<header><h1>同一张网格，着色条件损失了多少格？</h1>
+<p>固定框色 2，指定点至多用两色，其他格仍可用四色。我们寻找尽可能大的指定集，使全体无法完成，但去掉任意一个指定就有解。</p></header>
+<div class="ctrl"><div class="flex" id="widths"><b>列数</b><button data-w="12">12</button><button data-w="15">15</button><button data-w="18">18</button></div>
+<label for="height"><b>偶数高度</b><input id="height" type="range" min="4" max="48" step="2" value="18"><output id="heightOut">18</output></label>
+<button id="reset">恢复初始布局</button></div>
+<div class="stats" aria-live="polite"><div><span>几何上限　R</span><b id="geom"></b></div><div><span>冲突极值　H₂</span><b id="h2"></b></div><div><span>差值　D₂</span><b id="gap"></b></div></div>
+<p id="phase"></p>
+<div class="panels">
+<article><span class="tag">01　CONNECTED DOMINATION</span><h2>最小连通支配集</h2><p id="descL" class="caption"></p>
+<svg id="left" class="board" role="img" aria-label="连通支配集示意"></svg>
+<p class="squares"><span class="dot green"></span>支配集　浅色格都与支配集相邻</p><div id="eqL" class="formula"></div>
+<p class="caption">任一极小冲突的指定点数量都不超过 R。这个几何上限由普通格图给出，不计外框。</p>
+</article>
+<article><span class="tag">02　PRECOLOURING</span><h2>极小冲突的一个实现</h2><p class="caption">点选带数字的格子取消指定，再点一次恢复。解数由浏览器按真实邻接重新计算。</p>
+<svg id="right" class="board" role="group" aria-label="选择一个指定点进行删除"></svg>
+<p class="squares"><span class="dot green"></span>自由格树<span class="dot orange"></span>指定 1<span class="dot blue"></span>指定 3</p>
+<div id="status" role="status"></div><p class="caption" id="counts"></p>
+</article></div>
+<div class="note"><b>切换桥的位置</b>　每座桥都连接相邻的两条长线。逐个切换会改变布局，极值保持不变。<div class="chips" id="bridges" style="margin-top:10px"></div></div>
+<section class="sheet"><span class="tag">03　TWO ROUTES TO DIVERGENCE</span><h2>为什么差值没有统一上界？</h2>
+<div class="panels"><div><h3>同时增加高度和宽度</h3>
+<p>取宽度 3k，偶数高度 m ≥ 3k，k ≥ 3。普通连通支配只需要 km + k 格。双色极小冲突则必须保留至少 km + 2k − 2 个自由格。</p>
+<div class="formula">D₂ = (km + 2k − 2) − (km + k)<br>= k − 2</div>
+<p>例如取 m = 6k，k 每增加 1，差值就增加 1。</p></div><div>
+<h3>固定宽度，只增加奇数高度</h3><p>一条稳定的横行会迫使竖线首尾同以 4 标号，所以线长必须为偶数。奇数高度排除了这种方向。</p>
+<div class="flex"><label for="odd">奇数高度　</label><input id="odd" type="range" min="19" max="151" step="2" value="37"><output id="oddOut">37</output></div>
+<div class="formula" id="oddBound"></div><p class="caption">适用于上面三种固定宽度。这里给出下界，尚未给出一般奇数高度的精确值。</p></div></div>
+<svg id="plot" viewBox="0 0 850 215" role="img" aria-label="所选宽度的偶数精确值与奇数下界对照" style="width:100%"></svg>
+<p class="caption">横轴为高度 m。绿色圆点为偶数高度精确值，橙色三角为奇数高度下界，三角以上仍可能取值。</p>
+</section>
+<section class="sheet"><span class="tag">04　PROOF &amp; EVIDENCE</span><h2>结论在哪些条件下成立？</h2>
+<table><thead><tr><th>高度 m</th><th>12 列</th><th>15 列</th><th>18 列</th></tr></thead><tbody id="table"></tbody></table>
+<p class="caption">表中数值为 D₂。短矩形需要分别考虑高度能否被 3 整除、旋转后长线长度是否为偶数。</p>
+<details open><summary>一行怎样决定整张图？</summary>
+<p>删去指定格后，每格剩余的可用颜色至少有自身自由邻居那么多。若有余量就能从叶往根贪心，若分量有圈就能留一条最短偶圈最后着色。因此不可着色的分量只能是列表恰好用满的树。</p>
+<p>将这棵树逐叶剥离，可给每条边标上叶的唯一颜色。这样每个树点四个方向的相邻指定色、框色和树边标号恰好用完 1、2、3、4。</p>
+<p>找一条离上下边至少两格、左右端都为指定、只含指定与孤立竖向树点的非空树点行。相邻行中，只要在某段连续指定的上方新增一个树点，就会迫使整段填满。每段必须向一个中心列取得一个指定色标号。这样的中心列必须夹在两个填满区间之间，且最多服务一个区间。若填满 f 段，最多只能找到 f − 1 个这样的中心，矛盾。</p>
+<p>因此所有中心列一直通到两端。指定必须接触树，中心间至多隔两格。只隔一格就无法用标号 4 连接两列。每个间隔都只能长两格，并在一端架桥。若找不到这样的行或列，同时数直线段、边界接触和多余自由格可得另一上界。</p></details>
+<details><summary>验证范围与文献边界</summary><p>三行局部核查遍历 198 个可达状态，无违规终态。320 个构造全部无解，在 64,400 次单指定删除中，1、2、7 解的次数分别是 15,152、46,544、2,704。短矩形另有前沿动态规划，用所有可能冲突都满足的必要条件求上界。这里显示的交互计算只针对当前布局。</p>
+<p>普通几何极值采用 <a href="https://arxiv.org/abs/2109.14108">Goto–Kobayashi 定理 1.1</a>。梳形布局见 <a href="https://combinatorialpress.com/jcmcc-articles/volume-073/maximum-leaf-spanning-tree-problem-for-grid-graphs/">Li–Toulouse 引理 4.2</a>。线段覆盖和格点交替强制分别见 <a href="https://arxiv.org/abs/2011.11328">Srinivasan–Narayanaswamy</a>、<a href="https://arxiv.org/abs/1411.2289">Briceño</a>。两条无界性证明只需显式支配构造，不依赖精确支配数下界。</p></details>
+<details lang="en"><summary>Proof of the two unboundedness statements · English</summary>
+<p><b>Notation.</b> The m × n grid is a cell adjacency graph. Every boundary cell sees a single common frame vertex of colour 2. Put n = 3k ≥ 9. We use four named colours in completions and at most two on the specified cells (pins). H₂ denotes the largest size of an inclusion-minimal nonextendible pin assignment. Define D₂ = mn − γ<sub>c</sub> − H₂, where γ<sub>c</sub> is the connected domination number of the grid without its frame.</p>
+<p><b>1. The obstruction tree.</b> Assume a minimal obstruction has p &gt; 2 pins. All fixed edges are proper. Remove the fixed vertices and remove their colours from the lists of their remaining neighbours. Every list has size at least the remaining degree. Pick an uncolourable component T. A strict inequality at a vertex allows greedy colouring in reverse order of a spanning tree rooted there. If there is a cycle, reserve a shortest one and greedily colour from greatest to least distance from it. Each cycle list still has size at least two. Identical lists allow alternating colours on this even cycle. Otherwise choose a pair of adjacent vertices with a colour available at the first but absent at the second. Use it first and colour around the cycle, ending at the second, which loses at most one choice.</p>
+<p>Thus T is a tree with tight lists, without corners. Each pin touches T by minimality. Write U for all other free cells and t, u for the sizes of T, U. A singleton T would need four distinct fixed colours. A leaf needs three distinct fixed colours, hence is on the boundary. Relabel the pins 1 and 3. Strip a leaf, labelling its edge with its unique colour and deleting that colour at its parent. The smaller tree remains uncolourable, so the colour must have been present at its parent by the strict inequality argument. Induction gives an edge labelling whose incident labels at every vertex are precisely its list without repetition. Conversely such a labelling forbids a colouring, which would inject t vertices into t − 1 edges. Thus each tree cell sees all four colours once across its four directions, counting incident labels and fixed neighbours.</p>
+<p><b>2. Propagation.</b> Take an interior row Y containing tree cells, no horizontal tree edge, no U and no tree cell at either end. All its tree cells have both vertical edges, labelled 2 and 4, and opposite pin colours on their sides. Call their columns centres. In the next row Z, also interior, every centre is occupied by T. Any run of pins in Y, including an end run, has either all or no tree cells above it in Z. At a change, a tree cell would see the same pin colour below and beside it by alternation in Y.</p>
+<p>In each filled run choose a neighbouring centre A in Z and the run cell B next to it. Write c for the pin below B and d for the other pin colour. The centre below A has a pin of colour d on the other side. A cannot get d from that side, whether it meets a pin or a tree cell, and its lower edge is labelled 2 or 4. It needs d above or on AB. Two adjacent tree cells cannot both receive d from above. Two upper pins would clash, two upper tree cells close a square and one of each repeats d at a tree cell. If the run has length at least two, B cannot receive d from the next position, whose lower pin is d. For an end singleton the frame also excludes d there. Therefore AB must carry d in these cases. For a singleton between two centres B must receive d from one of them, since otherwise both B and A need d above.</p>
+<p>Choose one such d-edge per filled run. B needs a tree neighbour above because its lower and one horizontal incidence already use c and d. Then A cannot have a tree neighbour above. It must have the other horizontal neighbour in T to supply both 2 and 4, so it lies between two filled runs and can pay only once. For f positive filled runs at most f − 1 centres qualify. This contradiction forbids every addition.</p>
+<p>When Y is at distance at least two from both boundaries, both directions propagate. Each pin must touch a centre in Y, so end gaps have size one and inner gaps at most two. The next row has no U since all noncentres touch centres. Continue to the boundary. Each long line ends with edge label 4 at both ends, so its length L is even. A boundary centre can only offer 1 and 3 sideways. A one-cell gap can never connect across the boundary, because the intermediate tree cell would lack 4. A two-cell gap can only connect using both cells, with label 4 between them. Connectivity and acyclicity require exactly one end bridge per gap. All non-tree sites touch T. The transverse dimension W is therefore 3r for r strands, t = rL + 2r − 2 and p = 2r(L − 1) + 2. Interchange rows and columns for a vertical seed.</p>
+<p><b>3. Counting missing lines.</b> Let b count boundary tree cells, δ the sum over pins of their number of tree neighbours minus one, and C = b + δ + 2u. Counting four directions gives 4t = 2(t − 1) + b + p + δ, hence C = 2mn + 2 − 3p. If ℓ is the leaf count, a the number of bends of degree two and dᵢ the number of degree-i vertices, then ℓ = 2 + d₃ + 2d₄. The number θ of perpendicular pairs is a + 2ℓ − 4, and the number s of maximal straight segments is t − 1 − (d₂ − a) − d₃ − 2d₄ = θ + 3 − ℓ − d₄. Each perpendicular pair faces a pin across a unit square. At a pin connect tree neighbours paired in this way. A cycle in the auxiliary graph would expand to a cycle in T through distinct intermediate corners. Thus θ ≤ δ.</p>
+<p>For m,n ≥ 7 consider the m + n − 8 rows and columns at distance at least two from both respective boundaries. An ineligible line can be charged to a parallel segment on it, a tree endpoint on the grid boundary, or a U site. This gives s + b + 2u charges. A line entirely of pins leaves T on one side. All lines strictly on the other side consist of U. Use one otherwise unused row or column charge of a noncorner site on that extreme boundary. There is at most one such all-pin line per side.</p>
+<p>If r₀ corners are pins, discard two unused charges per other corner and one per distinct boundary tree neighbour selected for each pinned corner. Its two coordinates are excluded from the candidate lines. It is an endpoint of a segment, or of two if it is not a leaf. At most two chosen vertices use the same segment. The total saving is at least 2(4 − r₀) + r₀ + ⌈(r₀ + max(0,r₀ − ℓ))/2⌉ ≥ 8 − ⌊ℓ/2⌋. In the absence of a seed in either direction, m + n − 8 ≤ C + 3 − ℓ − 8 + ⌊ℓ/2⌋, hence C ≥ m + n − 2.</p>
+<p><b>4. Sharpness and divergence.</b> For even m ≥ n a propagated tree has C = 2W − 4 ≥ 2n − 4. Without a seed C ≥ m + n − 2 is strictly larger. To attain equality, index from zero and take all columns 3j + 1 as strands. Connect successive strands by a bridge at either end, independently. Pin the left and right flanks of each strand alternately 1,3 and 3,1 by row parity, omitting bridge cells. Label vertical edges alternately 4,2 starting with 4. For hypothetical flank colours c,d on the omitted pair, label its three bridge edges c,4,d. All four directions are distinct at every tree cell. Deleting a pin that touched two tree cells creates a cycle, so extension follows from step 1. A released pin with one tree contact sees repeated fixed colours or has a corner deficit, giving strict list slack. Thus H₂ = 2k(m − 1) + 2.</p>
+<p>Take row 1 from columns 1 to n − 2, all strands below row 1 and cells (1,0),(n − 2,0). This connected dominating set has n − 2 + k(m − 2) + 2 = km + k cells. Hence D₂ ≥ 3km − (km + k) − H₂ = k − 2, already unbounded. Theorem 1.1 of Goto and Kobayashi gives equality for γ<sub>c</sub> and therefore for D₂. For odd m &gt; n there is no vertical propagation. Horizontal propagation would require 3 dividing m, hence m ≥ n + 3 and C = 2m − 4 ≥ m + n − 2. With or without a seed the bound on C yields H₂ ≤ ⌊(2mn − m − n + 4)/3⌋. The same explicit dominating set gives D₂ ≥ ⌈(m − 4)/3⌉ at fixed width.</p>
+</details>
+</section>
+<footer>4color · Framed grids · 研究稿，未经同行评审。差值衡量普通几何界与带框双色极小冲突之间的距离。未证明所有指定色不限时的精确极值，未主张首创。</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let n=12,m=18,word=0,removed=-1;
+function model(m,n,word=0){
+  const rot=m<n && m%3===0 && n%2===0;
+  const L=rot?n:m, r=(rot?m:n)/3;
+  const pins=Array(m*n).fill(0), cds=Array(m*n).fill(false), adj=[];
+  // Domination may rotate even if the colouring construction may not.
+  const twist=m<n && m%3===0, W=twist?m:n;
+  for(let i=0;i<m*n;i++){
+    const u=i%n,v=Math.floor(i/n);
+    const x=rot?v:u,y=rot?u:v,b=Math.floor((x-2)/3);
+    if(x%3!==1 && !(b>=0 && b<r-1 && y===((word>>b)&1)*(L-1)))
+      pins[i]=(y+(x%3===2))%2===0?1:3;
+    const X=twist?v:u,Y=twist?u:v;
+    cds[i]=(Y===1 && X>0 && X<W-1) || (Y>=2 && X%3===1) ||
+      (Y===0 && (X===1||X===W-2));
+    adj.push([u?i-1:-1,u<n-1?i+1:-1,v?i-n:-1,v<m-1?i+n:-1].filter(z=>z>=0));
+  }
+  const gamma=cds.filter(Boolean).length,H=pins.filter(Boolean).length;
+  return {m,n,r,L,rot,pins,cds,adj,gamma,H,R:m*n-gamma,D:m*n-gamma-H};
+}
+function count(g,release=-1){
+  const a=g.pins.map((p,i)=>p&&i!==release?1<<(p-1):(g.adj[i].length===4?15:13));
+  function solve(mask,todo){
+    while(todo.length){
+      const i=todo.pop();
+      for(const j of g.adj[i])if(mask[j]&mask[i]){
+        mask[j]&=~mask[i];
+        if(!mask[j])return 0;
+        if(!(mask[j]&(mask[j]-1)))todo.push(j);
+      }
+    }
+    const i=mask.findIndex(z=>z&(z-1));
+    if(i<0)return 1;
+    let total=0;
+    for(let z=mask[i];z;z&=z-1){const b=mask.slice();b[i]=z&-z;total+=solve(b,[i]);}
+    return total;
+  }
+  return solve(a,a.map((x,i)=>x&(x-1)?-1:i).filter(j=>j>=0));
+}
+function board(g,side){
+  const left=side==='left',svg=$(side),s=24;
+  const tree=i=>left?g.cds[i]:!g.pins[i], px=i=>i%g.n*s+16,py=i=>Math.floor(i/g.n)*s+16;
+  svg.setAttribute('viewBox','0 0 '+(g.n*s+8)+' '+(g.m*s+8));
+  let bg='',lines='',fg='';
+  for(let i=0;i<g.m*g.n;i++){
+    const x=px(i),y=py(i),p=g.pins[i];
+    const t=tree(i),sel=!left&&i===removed;
+    let fill=t?'#deeee7':left?'#edf0ed':sel?'#fffefa':p===1?'#f2c280':'#accbe8';
+    let attrs=(!left&&p)?' data-id="'+i+'" tabindex="0" role="button" aria-label="第'+(1+Math.floor(i/g.n))+'行，第'+(i%g.n+1)+'列，颜色'+p+'" aria-pressed="'+sel+'"':'';
+    bg+='<g'+attrs+'><rect x="'+(x-11)+'" y="'+(y-11)+'" width="22" height="22" rx="3" fill="'+fill+'" '+(sel?'stroke="#af4220" stroke-width="2"':'')+'/>';
+    if(!left&&p)bg+='<text x="'+x+'" y="'+(y+5)+'" font-size="14" font-weight="650" text-anchor="middle" fill="#193235">'+(sel?'×':p)+'</text>';
+    bg+='</g>';
+    if(t){
+      for(const j of g.adj[i])if(j>i&&tree(j))lines+='<path d="M'+x+' '+y+' L'+px(j)+' '+py(j)+'" stroke="#007466" stroke-width="3.5"/>';
+      fg+='<circle cx="'+x+'" cy="'+y+'" r="5.1" fill="#007466"/>';
+    }
+  }
+  svg.innerHTML=bg+lines+fg;
+}
+function mark(i){
+  const g=model(m,n,word);
+  removed=(i===removed)?-1:i;
+  board(g,'right');
+  const total=count(g,removed);
+  $('status').textContent=removed===-1?'全部指定保留　·　'+total+' 解':'取消第 '+(1+Math.floor(removed/n))+' 行第 '+(1+removed%n)+' 列　·　'+total+' 解';
+}
+function plot(){
+  const h=+$('odd').value;
+  $('oddOut').textContent=h;
+  $('oddBound').textContent='D₂('+h+', '+n+') ≥ ⌈('+h+' − 4) / 3⌉ = '+Math.ceil((h-4)/3);
+  const hi=151,lo=19, X=x=>44+780*(x-lo)/(hi-lo), Y=y=>182-y*3.16;
+  let svg='';
+  for(let j=0;j<=50;j+=10)svg+='<path d="M43 '+Y(j)+' H826" stroke="#d6ded8"/><text x="33" y="'+(Y(j)+4)+'" text-anchor="end">'+j+'</text>';
+  for(let a=lo;a<=hi;a+=22)svg+='<text x="'+X(a)+'" y="204" text-anchor="middle">'+a+'</text>';
+  for(let a=lo;a<=hi;a++){
+    const x=X(a),y=Y(a%2?Math.ceil((a-4)/3):n/3-2);
+    svg+=a%2?'<path d="M'+x+' '+(y-4)+' l-3.8 7 h7.6Z" fill="#b75025"/>':'<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="#007466"/>';
+  }
+  svg+='<circle cx="'+X(h)+'" cy="'+Y(Math.ceil((h-4)/3))+'" r="8" fill="none" stroke="#a53c17" stroke-width="2"/>';
+  $('plot').innerHTML='<g font-size="14" fill="#455e60">'+svg+'</g>';
+}
+function refresh(){
+  const g=model(m,n,word);
+  $('heightOut').textContent=m;$('geom').textContent=g.R;$('h2').textContent=g.H;$('gap').textContent=g.D;
+  $('height').value=m;
+  document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===n));
+  $('descL').textContent=m+' × '+n+' 共 '+(m*n)+' 格。图中的绿色连通支配集占 '+g.gamma+' 格，其余 '+g.R+' 格。';
+  $('eqL').textContent='D₂ = '+g.R+' − '+g.H+' = '+g.D;
+  $('phase').textContent=(g.rot?'本例旋转后更优。':'')+'极值实例含 '+g.r+' 条长度为 '+g.L+' 的'+(g.rot?'横':'竖')+'线，桥有 '+(g.r-1)+' 座，总计 '+(g.L*g.r)+' + '+2*(g.r-1)+' = '+(m*n-g.H)+' 个自由格。';
+  $('counts').textContent='逐点删除的分类　1 解 × '+(2*g.L+2*g.r-2)+'　2 解 × '+(2*(g.r-1)*(g.L-3))+'　7 解 × '+(2*(g.r-1));
+  board(g,'left');mark(-1);
+  $('bridges').innerHTML=Array.from({length:g.r-1},(_,b)=>'<button data-b="'+b+'" aria-pressed="'+!!(word&(1<<b))+'">桥 '+(b+1)+'　'+(g.rot?['左','右']:['上','下'])[(word>>b)&1]+'</button>').join('');
+  plot();
+}
+$('widths').addEventListener('click',e=>{if(e.target.dataset.w){n=+e.target.dataset.w;word=0;refresh();}});
+$('height').oninput=e=>{m=+e.target.value;word=0;refresh();};
+$('odd').oninput=plot;
+$('reset').onclick=()=>{m=18;n=12;word=0;$('odd').value=37;refresh();};
+$('bridges').onclick=e=>{if(e.target.dataset.b!==undefined){word^=1<<(+e.target.dataset.b);refresh();}};
+$('right').onclick=e=>{const q=e.target.closest('[data-id]');if(q)mark(+q.dataset.id);};
+$('right').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const q=e.target.closest('[data-id]');if(q){e.preventDefault();mark(+q.dataset.id);$('right').querySelector('[data-id="'+q.dataset.id+'"]').focus();}}};
+$('table').innerHTML=[4,6,8,10,12,14,16,18].map(h=>'<tr><td>'+(h===18?'≥ 18':h)+'</td>'+[12,15,18].map(w=>'<td>'+model(h,w).D+'</td>').join('')+'</tr>').join('');
+refresh();
+</script></body></html>

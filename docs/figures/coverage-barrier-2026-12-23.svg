@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1330 746" width="1330" height="746">
+<title>十二面体原图与二十面体对偶 · Anchored icosahedral residual</title>
+<style>text {font-family:Arial,"Microsoft YaHei",sans-serif;fill:#142f41}</style>
+<rect width="1330" height="746" fill="#fafbf9"/>
+<text x="32" y="50" font-size="30" font-weight="700">十二面体原图与二十面体对偶</text>
+<text x="485" y="49" font-size="21">Dodecahedral map · Icosahedral dual</text>
+<g transform="translate(34,104)">
+<rect width="900" height="600" stroke="#60778a" stroke-width="3" fill="#eaf0f6"/>
+<polygon points="450,37 700,219 598,252 542,174 450,144" fill="#fde4c9" stroke="#142f41" stroke-width="2.5"/>
+<polygon points="499,233 529,326 598,348 598,252 542,174" fill="#c6e8dc" stroke="#142f41" stroke-width="2.5"/>
+<polygon points="700,219 605,513 542,426 598,348 598,252" fill="#fde4c9" stroke="#142f41" stroke-width="2.5"/>
+<polygon points="529,326 450,383 450,456 542,426 598,348" fill="#c6e8dc" stroke="#142f41" stroke-width="2.5"/>
+<polygon points="605,513 295,513 358,426 450,456 542,426" fill="#fde4c9" stroke="#142f41" stroke-width="2.5"/>
+<polygon points="450,383 371,326 302,348 358,426 450,456" fill="#c6e8dc" stroke="#142f41" stroke-width="2.5"/>
+<polygon points="295,513 200,219 302,252 302,348 358,426" fill="#fde4c9" stroke="#142f41" stroke-width="2.5"/>
+<polygon points="371,326 401,233 358,174 302,252 302,348" fill="#c6e8dc" stroke="#142f41" stroke-width="2.5"/>
+<polygon points="200,219 450,37 450,144 358,174 302,252" fill="#fde4c9" stroke="#142f41" stroke-width="2.5"/>
+<polygon points="401,233 499,233 542,174 450,144 358,174" fill="#c6e8dc" stroke="#142f41" stroke-width="2.5"/>
+<polygon points="499,233 529,326 450,383 371,326 401,233" fill="#c6e8dc" stroke="#142f41" stroke-width="2.5"/>
+<text x="558" y="158" font-size="21" text-anchor="middle">U0</text>
+<text x="624" y="363" font-size="21" text-anchor="middle">U1</text>
+<text x="450" y="488" font-size="21" text-anchor="middle">U2</text>
+<text x="276" y="363" font-size="21" text-anchor="middle">U3</text>
+<text x="342" y="158" font-size="21" text-anchor="middle">U4</text>
+<text x="561" y="271" font-size="21" text-anchor="middle">V0</text>
+<text x="519" y="402" font-size="21" text-anchor="middle">V1</text>
+<text x="381" y="402" font-size="21" text-anchor="middle">V2</text>
+<text x="339" y="271" font-size="21" text-anchor="middle">V3</text>
+<text x="450" y="190" font-size="21" text-anchor="middle">V4</text>
+<text x="450" y="307" font-size="22" text-anchor="middle">h</text>
+<text x="12" y="-13" font-size="18">p_r = 1</text>
+<text x="28" y="38" font-size="21">r = 2</text>
+</g>
+<text x="972" y="158" font-size="25">保留未锚定的 11 个面</text>
+<text x="972" y="197" font-size="17">11 unpinned dual vertices</text>
+<text x="972" y="273" font-size="22">U0–U4　各有 4 个剩余邻点</text>
+<text x="972" y="313" font-size="22">V0–V4、h　各有 5 个</text>
+<text x="972" y="393" font-size="24">第一步至少需要宽度 4</text>
+<text x="972" y="448" font-size="22">最优诱导宽度  5</text>
+<text x="972" y="490" font-size="17">Optimal induced width</text>
+<text x="972" y="567" font-size="22">双锚下仍有 60 份配色</text>
+<text x="972" y="611" font-size="17">Proper labeled colorings exist</text>
+<text x="972" y="685" font-size="17">填色表示度数组别，不是配色方案。</text>
+<rect x="946" y="257" width="17" height="17" fill="#fde4c9"/>
+<rect x="946" y="297" width="17" height="17" fill="#c6e8dc"/>
+</svg>

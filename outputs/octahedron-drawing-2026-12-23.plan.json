@@ -1,0 +1,352 @@
+{
+  "version": "octahedron-drawing-v1",
+  "seed": null,
+  "drawing": {
+    "schemaVersion": 1,
+    "frame": {
+      "width": 900,
+      "height": 600
+    },
+    "strokes": [
+      {
+        "a": [
+          160,
+          70
+        ],
+        "b": [
+          740,
+          70
+        ]
+      },
+      {
+        "a": [
+          740,
+          70
+        ],
+        "b": [
+          740,
+          530
+        ]
+      },
+      {
+        "a": [
+          740,
+          530
+        ],
+        "b": [
+          160,
+          530
+        ]
+      },
+      {
+        "a": [
+          160,
+          530
+        ],
+        "b": [
+          160,
+          70
+        ]
+      },
+      {
+        "a": [
+          320,
+          190
+        ],
+        "b": [
+          580,
+          190
+        ]
+      },
+      {
+        "a": [
+          580,
+          190
+        ],
+        "b": [
+          580,
+          410
+        ]
+      },
+      {
+        "a": [
+          580,
+          410
+        ],
+        "b": [
+          320,
+          410
+        ]
+      },
+      {
+        "a": [
+          320,
+          410
+        ],
+        "b": [
+          320,
+          190
+        ]
+      },
+      {
+        "a": [
+          160,
+          70
+        ],
+        "b": [
+          320,
+          190
+        ]
+      },
+      {
+        "a": [
+          740,
+          70
+        ],
+        "b": [
+          580,
+          190
+        ]
+      },
+      {
+        "a": [
+          740,
+          530
+        ],
+        "b": [
+          580,
+          410
+        ]
+      },
+      {
+        "a": [
+          160,
+          530
+        ],
+        "b": [
+          320,
+          410
+        ]
+      },
+      {
+        "a": [
+          438,
+          121
+        ],
+        "b": [
+          462,
+          121
+        ]
+      },
+      {
+        "a": [
+          462,
+          121
+        ],
+        "b": [
+          450,
+          142
+        ]
+      },
+      {
+        "a": [
+          450,
+          142
+        ],
+        "b": [
+          438,
+          121
+        ]
+      },
+      {
+        "a": [
+          648,
+          259
+        ],
+        "b": [
+          672,
+          259
+        ]
+      },
+      {
+        "a": [
+          672,
+          259
+        ],
+        "b": [
+          660,
+          280
+        ]
+      },
+      {
+        "a": [
+          660,
+          280
+        ],
+        "b": [
+          648,
+          259
+        ]
+      },
+      {
+        "a": [
+          458,
+          463
+        ],
+        "b": [
+          482,
+          463
+        ]
+      },
+      {
+        "a": [
+          482,
+          463
+        ],
+        "b": [
+          470,
+          484
+        ]
+      },
+      {
+        "a": [
+          470,
+          484
+        ],
+        "b": [
+          458,
+          463
+        ]
+      },
+      {
+        "a": [
+          223,
+          331
+        ],
+        "b": [
+          247,
+          331
+        ]
+      },
+      {
+        "a": [
+          247,
+          331
+        ],
+        "b": [
+          235,
+          352
+        ]
+      },
+      {
+        "a": [
+          235,
+          352
+        ],
+        "b": [
+          223,
+          331
+        ]
+      },
+      {
+        "a": [
+          448,
+          301
+        ],
+        "b": [
+          472,
+          301
+        ]
+      },
+      {
+        "a": [
+          472,
+          301
+        ],
+        "b": [
+          460,
+          322
+        ]
+      },
+      {
+        "a": [
+          460,
+          322
+        ],
+        "b": [
+          448,
+          301
+        ]
+      }
+    ]
+  },
+  "prefix_sha256": [
+    "7532a38f2e0c3b693d377df2f392c1f0f685a3dc4c2304496943443d58b6df62",
+    "5ddd3d8650b08184edc9fb477382bc90ed26aac5a03da6f1c5ab3c21c97e519a",
+    "ece98fa7ca92ed8c7de70be7a7743bb4ec08546e3531b689324adefbf0b56f9b",
+    "806dea458a7240abdacf3add3bfdbaf3095c313103565063872e89fdcbcb6e76",
+    "d8e0a37d2611b7fa1b7541bc5c8705827fd088df1e364becbd6035e88334279b",
+    "2ac121aaef142011b6485acaf06847a8ddf03b1efcfd44aa27ed83c090405768",
+    "a59a7fffa10978d25cc27a1df289edd0daa850fd5eb044383bd5c7c1ab8d69d0",
+    "2c3a5ac0f6dd8060080a1c161d8a661bf4415ee05714a52fe22328c37ca61822",
+    "d606ba82ad856b26c7b9fc28da011192572213274bf5bf4f17dd536a12e73ff7",
+    "b26f5f1c4487d1c09178e62afb78bc1ab8ae5e82d6dda0d751bdc1a642ee1c5b",
+    "6208f07f18cf7d3e9cede464d15166b9242de33de9b46bde9e02dcc05891a5f3",
+    "bda637e891626b02fd88860307131a2f0a1d90e5110d036ff7c93c7d91558823",
+    "23193edd45430a0cb49abc18e32196fc10c6a96a2d178f5aca7f696f1893200a",
+    "79318a585f0faa204bd058eea766790be8013643f7049c9007996715797edc9e",
+    "da9572a62de92a134d23d0f100a2e1cab23c472c6c8abeeb0869997bd7a100f9",
+    "14b2f0eba22937161bdb1a8abd708c6cdc482e4badd741995ec12523a6e7a6fa",
+    "549564bd71d79d39823a43b1175390685c328350adbc1192b7fcf353c6df7069",
+    "edb6a5e7f9f5f29a1662f3e0e2f8f879e6930b30bbbd7dfb660b792c9ec19a73",
+    "6e53241d448ed6b4f3c15e195731443c7b0ceccc0cfe85969ff185594e5a0f30",
+    "5a1a931276209f0ef698260e132029bb93fdebb63273545a380e0f34ea216eec",
+    "a23954ca3e140de1226797ac94ecffe07392e9c88d99f612191c3a5f5f89400d",
+    "bd0496129a17eba0e07165948754b8940051e4d68ad918bf433e3a8ee42ed8e2",
+    "7159f5f823c70c0c9db18eb88d3fbf5a834da30d3adf23155e15d0d93f060177",
+    "04a174ae1191871d55bec52507010c08b345cef66409d6f2e19cb194898795f3",
+    "cc35b676300785edf29b4320f17ade73b5e032da016a7c493162a5d5e88695b4",
+    "5b2e7fde4cc3e04432862508da37f3d323ccc5d0b1fa55d6e834d9c2b87d5de8",
+    "8c70bdf8d2de0761a71bd10ff452493094ff1b143434a5c26c88a3f7072c0e8a",
+    "b846add742c07f4ae4e90391e6b7d9a5acb01faca14c6099a0989ce5a4aa4d7d"
+  ],
+  "node_timeout": 60,
+  "soft_seconds": 180,
+  "sources": {
+    "docs/OCTAHEDRON_DRAWING_PROTOCOL-2026-12-23.md": "8a30fb643dd96720d004499ad39b8fc0962eb5b13d348c3f862295e8d5f1719e",
+    "fourcolor/__init__.py": "dd3939384003ac2beb3abc6d0890b7d5feb5b7642c257a8e8c7b7a67940eba4f",
+    "fourcolor/anchor_forest.py": "6bf04f6365d8fbfd086e77d65a9cd845f4b0d8965b4ff861576c41e226f1d42e",
+    "fourcolor/closed_support.py": "0a95dd2802d16654a4342332ae9f9825944a26c4fe2cad182de0a214fbfc56f1",
+    "fourcolor/embedding.py": "1b36ed820e7f6affc5e38ce60c9ca3c21c42df5d9da7d5d54986d4b02fee180e",
+    "fourcolor/frontier_restart.py": "2b82e9de0ecad888b5248602d039997889becac1718282f5c4a5eaa6d8c1c533",
+    "fourcolor/global_restart.py": "56aafff2632cf4c02cc20c7a056d02b9932f65f700311846d7d81c1cb32b3cbb",
+    "fourcolor/inherited_names.py": "235751061bc97b7cac9036890a29971c3d11688cad4aa628ceafa09412fd4c14",
+    "fourcolor/joint_lines.py": "7d0fa2df82b719ceba514818f27d4b155f7e96d47b3c173743e3adf44b930e88",
+    "fourcolor/level_sides.py": "222a8f752722e95c646d5ec58bbbcfc6ff94108d1d893d00806c960a25fd45ba",
+    "fourcolor/line_names.py": "8fdfb7019d89edd01643bb5e1554a3aba8480dfbc032f34c72039782c620ce33",
+    "fourcolor/local_reuse.py": "f16793e320bb446c2966a14b5c723158c908f13214ed00b94ba6a009e9b5f5e8",
+    "fourcolor/relation_frontier.py": "9d385da99c36e0b9f59c3d2182b697cd8d2b27734014cf97b0314c4ef785e316",
+    "fourcolor/relation_names.py": "cc6566e959ab87c47d670dc8113d856f64e77132e5542c6d6ec8e98cec28d8cf",
+    "fourcolor/retained_profiles.py": "5caed3fe79850cd7bd66a142ada98e5732e3af058325adfc2772fc2da5faec47",
+    "fourcolor/strip_chain.py": "30f33bb5f988d34b8ab5a68f6887b6dfa13dadb7cf1ca7a550f6c9098be67d1c",
+    "fourcolor/weighted_lines.py": "21cf5484a0504807463dafaa54992bf2cd6b1a4924e80b5a4ad29d3381ddd389",
+    "fourcolor/whole_lines.py": "5bd54516c18ff74c2dcba2a5e89a27b1af7e3c0277fb3aa8e12f0efa55f9312c",
+    "scripts/audit_quaternary_geometry.py": "58cc6019a952cb874ee4f37552c552ae0fef3276de16d67fff3669be4ecbaa41",
+    "scripts/audit_retained_blocks.py": "be76a3a94cc9e2a473045b8575283ad84264247ae6ad494b3387aa92808fdb19",
+    "scripts/compare_local_marks.py": "d77aca237830512b78127222c2c8a660bd50d418a6cfa47439bda7bee29cce73",
+    "scripts/current_corpus.py": "f107a35500c84db4fbfc3b9b4c02b7dbd8dc49f0402309525066dd6d0023e519",
+    "scripts/exact_extendibility_oracle.py": "8e11354484b53c38446b5afab607064b6314ac46a1d6f2594089b11167f0ece2",
+    "scripts/octahedron_drawing.py": "32a2a56144f98ae6a638b6a6f731780dfa47f8bb416e24a56726e4b79853d0ce",
+    "scripts/private_leaf_drawing.py": "571e88ee01ae7fed9f261ef472961004e8c816f632fd5fd989094f2d1f6a74fe",
+    "scripts/quaternary_contact_model.py": "12bd29155a224d72484981033f2fa18ca3c6ac1c9193bd919602c78d929b9dd1",
+    "scripts/quaternary_geometry_adapter.py": "6219e8b66e65844fdb646ee2ea26dd1e2fd1e9981395db4b264b56f9a4499204",
+    "scripts/restart-geometry.mjs": "66d72196c12e56e2ca63b6debb06b661e6dc9a110be6c4f236d9f8f32653897e",
+    "scripts/validate_global_restart.py": "2807c3ce904e42e4fb2bd194f773724c6bf7364f592d8cc730dfecc856601c18",
+    "scripts/validate_local_reuse.py": "4bd55b56a41ef7e3cea32a80293d4d2e8ab4a711bd20441fc376371b21aa350c",
+    "scripts/validate_quaternary_contacts.py": "cd348938078377136c41ae9bc3038b1ff524dc173eaacc2d1b02d354ba309a72",
+    "scripts/validate_quaternary_contacts_v2.py": "e5c6584c881d74a6189a301cb161e55c9b1533138bb4491aa4b819efbb4c3fc2",
+    "scripts/validate_retained_profiles.py": "0a5d700d557bb0a54f401c3a8c7d7f8dc21d448720f24404ba195f2292c941c4",
+    "scripts/validate_weighted_lines.py": "d4cd30cb02e5e269598d48599fcd090731c92c7d9903222bd581e81cdd6f0eea",
+    "web/engine.js": "1451287b703e6f90765a1ed96acd2c4c5fc30d467be6c207da81f4b982035d84"
+  }
+}

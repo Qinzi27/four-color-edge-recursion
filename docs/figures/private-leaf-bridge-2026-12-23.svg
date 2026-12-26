@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1230" height="633"
+ viewBox="0 0 1230 633" role="img" aria-labelledby="title desc">
+<title id="title">同一邻接图，不同的首选面 · Same adjacency graph, different first choices</title>
+<desc id="desc">Both maps have 32 regions and 42 adjacent pairs. In B the new
+dangling segment from U to (420,73) has the same leaf on both shores.</desc>
+<defs><clipPath id="window"><rect width="552" height="318"/></clipPath></defs>
+<style>
+text { font-family: Arial, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #102d42 }
+.small { fill: #435f70; font-size: 16px }
+.point { font: italic 20px Georgia, serif; text-anchor: middle }
+.symbol { font: 600 21px Arial, sans-serif; text-anchor: middle }
+line { stroke-linecap: round }
+.wire { stroke: #193b52; stroke-width: .36 }
+.leaf { stroke: #bb4c09; stroke-width: .48 }
+.selected { stroke: #16716d; stroke-width: .85 }
+</style>
+<rect width="1230" height="633" fill="#fff"/>
+<text x="45" y="41" font-size="26" font-weight="700">同一邻接图，不同的首选面</text>
+<text x="391" y="41" font-size="21">Same adjacency graph, different first choices</text>
+<text x="1207" y="40" class="small" text-anchor="end">局部放大 / Detail ×6</text>
+<g transform="translate(45 144)">
+<text x="0" y="-52" font-size="21" font-weight="600">A　无悬边 / Without the bridge</text>
+<text x="552" y="-52" class="small" text-anchor="end">71 划 / strokes</text>
+<rect width="552" height="318" fill="#f5f9fa"/>
+<path d="M0 318V0H552" stroke="#91a9b3" fill="none"/>
+<text x="547" y="-11" class="small" text-anchor="end">x →</text>
+<text x="-8" y="316" class="small" text-anchor="end">y ↓</text>
+<path d="M90 0v-6" stroke="#91a9b3"/>
+<text x="90" y="-11" class="small" text-anchor="middle">390</text>
+<path d="M270 0v-6" stroke="#91a9b3"/>
+<text x="270" y="-11" class="small" text-anchor="middle">420</text>
+<path d="M450 0v-6" stroke="#91a9b3"/>
+<text x="450" y="-11" class="small" text-anchor="middle">450</text>
+<path d="M0 60h-6" stroke="#91a9b3"/>
+<text x="-9" y="65" class="small" text-anchor="end">60</text>
+<path d="M0 138h-6" stroke="#91a9b3"/>
+<text x="-9" y="143" class="small" text-anchor="end">73</text>
+<path d="M0 192h-6" stroke="#91a9b3"/>
+<text x="-9" y="197" class="small" text-anchor="end">82</text>
+<path d="M0 252h-6" stroke="#91a9b3"/>
+<text x="-9" y="257" class="small" text-anchor="end">92</text>
+<g clip-path="url(#window)"><g transform="scale(6) translate(-375 -50)">
+<line id="A-0" x1="150" y1="150" x2="450" y2="550" class="wire"/>
+<line id="A-1" x1="750" y1="150" x2="450" y2="550" class="wire"/>
+<line id="A-2" x1="150" y1="150" x2="450" y2="300" class="wire"/>
+<line id="A-3" x1="750" y1="150" x2="450" y2="300" class="wire"/>
+<line id="A-4" x1="150" y1="150" x2="450" y2="60" class="wire"/>
+<line id="A-5" x1="150" y1="150" x2="300" y2="150" class="wire"/>
+<line id="A-6" x1="150" y1="150" x2="450" y2="230" class="wire"/>
+<line id="A-7" x1="750" y1="150" x2="450" y2="60" class="wire"/>
+<line id="A-8" x1="750" y1="150" x2="600" y2="150" class="wire"/>
+<line id="A-9" x1="750" y1="150" x2="450" y2="230" class="wire"/>
+<line id="A-10" x1="300" y1="150" x2="450" y2="60" class="wire"/>
+<line id="A-11" x1="300" y1="150" x2="450" y2="230" class="wire"/>
+<line id="A-12" x1="600" y1="150" x2="450" y2="60" class="wire"/>
+<line id="A-13" x1="600" y1="150" x2="450" y2="230" class="wire"/>
+<line id="A-14" x1="450" y1="60" x2="450" y2="230" class="wire"/>
+<line id="A-15" x1="450" y1="300" x2="390" y2="415" class="wire"/>
+<line id="A-16" x1="450" y1="300" x2="450" y2="360" class="wire"/>
+<line id="A-17" x1="450" y1="300" x2="510" y2="415" class="wire"/>
+<line id="A-18" x1="450" y1="550" x2="390" y2="415" class="wire"/>
+<line id="A-19" x1="450" y1="550" x2="450" y2="480" class="wire"/>
+<line id="A-20" x1="450" y1="550" x2="510" y2="415" class="wire"/>
+<line id="A-21" x1="450" y1="360" x2="390" y2="415" class="wire"/>
+<line id="A-22" x1="450" y1="360" x2="510" y2="415" class="wire"/>
+<line id="A-23" x1="450" y1="480" x2="390" y2="415" class="wire"/>
+<line id="A-24" x1="450" y1="480" x2="510" y2="415" class="wire"/>
+<line id="A-25" x1="390" y1="415" x2="510" y2="415" class="wire"/>
+<line id="A-26" x1="445" y1="256" x2="455" y2="256" class="wire"/>
+<line id="A-27" x1="455" y1="256" x2="450" y2="265" class="wire"/>
+<line id="A-28" x1="450" y1="265" x2="445" y2="256" class="wire"/>
+<line id="A-29" x1="325" y1="316" x2="335" y2="316" class="wire"/>
+<line id="A-30" x1="335" y1="316" x2="330" y2="325" class="wire"/>
+<line id="A-31" x1="330" y1="325" x2="325" y2="316" class="wire"/>
+<line id="A-32" x1="565" y1="316" x2="575" y2="316" class="wire"/>
+<line id="A-33" x1="575" y1="316" x2="570" y2="325" class="wire"/>
+<line id="A-34" x1="570" y1="325" x2="565" y2="316" class="wire"/>
+<line id="A-35" x1="450" y1="60" x2="390" y2="82" class="selected"/>
+<line id="A-36" x1="390" y1="82" x2="390" y2="92" class="leaf"/>
+<line id="A-37" x1="390" y1="92" x2="450" y2="60" class="leaf"/>
+<line id="A-38" x1="295" y1="173" x2="305" y2="173" class="wire"/>
+<line id="A-39" x1="305" y1="173" x2="300" y2="182" class="wire"/>
+<line id="A-40" x1="300" y1="182" x2="295" y2="173" class="wire"/>
+<line id="A-41" x1="395" y1="142" x2="405" y2="142" class="wire"/>
+<line id="A-42" x1="405" y1="142" x2="400" y2="151" class="wire"/>
+<line id="A-43" x1="400" y1="151" x2="395" y2="142" class="wire"/>
+<line id="A-44" x1="595" y1="116" x2="605" y2="116" class="wire"/>
+<line id="A-45" x1="605" y1="116" x2="600" y2="125" class="wire"/>
+<line id="A-46" x1="600" y1="125" x2="595" y2="116" class="wire"/>
+<line id="A-47" x1="595" y1="173" x2="605" y2="173" class="wire"/>
+<line id="A-48" x1="605" y1="173" x2="600" y2="182" class="wire"/>
+<line id="A-49" x1="600" y1="182" x2="595" y2="173" class="wire"/>
+<line id="A-50" x1="495" y1="142" x2="505" y2="142" class="wire"/>
+<line id="A-51" x1="505" y1="142" x2="500" y2="151" class="wire"/>
+<line id="A-52" x1="500" y1="151" x2="495" y2="142" class="wire"/>
+<line id="A-53" x1="425" y1="354" x2="435" y2="354" class="wire"/>
+<line id="A-54" x1="435" y1="354" x2="430" y2="363" class="wire"/>
+<line id="A-55" x1="430" y1="363" x2="425" y2="354" class="wire"/>
+<line id="A-56" x1="465" y1="354" x2="475" y2="354" class="wire"/>
+<line id="A-57" x1="475" y1="354" x2="470" y2="363" class="wire"/>
+<line id="A-58" x1="470" y1="363" x2="465" y2="354" class="wire"/>
+<line id="A-59" x1="445" y1="393" x2="455" y2="393" class="wire"/>
+<line id="A-60" x1="455" y1="393" x2="450" y2="402" class="wire"/>
+<line id="A-61" x1="450" y1="402" x2="445" y2="393" class="wire"/>
+<line id="A-62" x1="425" y1="478" x2="435" y2="478" class="wire"/>
+<line id="A-63" x1="435" y1="478" x2="430" y2="487" class="wire"/>
+<line id="A-64" x1="430" y1="487" x2="425" y2="478" class="wire"/>
+<line id="A-65" x1="465" y1="478" x2="475" y2="478" class="wire"/>
+<line id="A-66" x1="475" y1="478" x2="470" y2="487" class="wire"/>
+<line id="A-67" x1="470" y1="487" x2="465" y2="478" class="wire"/>
+<line id="A-68" x1="445" y1="433" x2="455" y2="433" class="wire"/>
+<line id="A-69" x1="455" y1="433" x2="450" y2="442" class="wire"/>
+<line id="A-70" x1="450" y1="442" x2="445" y2="433" class="wire"/>
+</g></g>
+<circle cx="450" cy="60" r="4.5" fill="#193b52"/>
+<text x="450" y="42" class="point">U</text>
+<text x="45" y="245" class="symbol">a<tspan dy="4" font-size="14">1</tspan></text>
+<text x="133" y="207" class="symbol">p<tspan dy="4" font-size="14">a1</tspan></text>
+<text x="259" y="52" class="symbol">u<tspan dy="4" font-size="14">1</tspan></text>
+<text x="312" y="248" class="symbol">y<tspan dy="4" font-size="14">1</tspan></text>
+<text x="0" y="351" class="small">首个承诺 / First commit</text>
+<text x="302" y="351" class="small">候选域 / Candidate set</text>
+<text x="0" y="383" font-size="23" font-weight="600">a<tspan dy="4" font-size="14">1</tspan><tspan dy="-4"> = 1　(S5)</tspan></text>
+<text x="302" y="383" font-size="23">{1, 3, 4}</text>
+</g>
+<g transform="translate(655 144)">
+<text x="0" y="-52" font-size="21" font-weight="600">B　加入悬边 / With the bridge</text>
+<text x="552" y="-52" class="small" text-anchor="end">72 划 / strokes</text>
+<rect width="552" height="318" fill="#f5f9fa"/>
+<path d="M0 318V0H552" stroke="#91a9b3" fill="none"/>
+<text x="547" y="-11" class="small" text-anchor="end">x →</text>
+<text x="-8" y="316" class="small" text-anchor="end">y ↓</text>
+<path d="M90 0v-6" stroke="#91a9b3"/>
+<text x="90" y="-11" class="small" text-anchor="middle">390</text>
+<path d="M270 0v-6" stroke="#91a9b3"/>
+<text x="270" y="-11" class="small" text-anchor="middle">420</text>
+<path d="M450 0v-6" stroke="#91a9b3"/>
+<text x="450" y="-11" class="small" text-anchor="middle">450</text>
+<path d="M0 60h-6" stroke="#91a9b3"/>
+<text x="-9" y="65" class="small" text-anchor="end">60</text>
+<path d="M0 138h-6" stroke="#91a9b3"/>
+<text x="-9" y="143" class="small" text-anchor="end">73</text>
+<path d="M0 192h-6" stroke="#91a9b3"/>
+<text x="-9" y="197" class="small" text-anchor="end">82</text>
+<path d="M0 252h-6" stroke="#91a9b3"/>
+<text x="-9" y="257" class="small" text-anchor="end">92</text>
+<g clip-path="url(#window)"><g transform="scale(6) translate(-375 -50)">
+<line id="B-0" x1="150" y1="150" x2="450" y2="550" class="wire"/>
+<line id="B-1" x1="750" y1="150" x2="450" y2="550" class="wire"/>
+<line id="B-2" x1="150" y1="150" x2="450" y2="300" class="wire"/>
+<line id="B-3" x1="750" y1="150" x2="450" y2="300" class="wire"/>
+<line id="B-4" x1="150" y1="150" x2="450" y2="60" class="wire"/>
+<line id="B-5" x1="150" y1="150" x2="300" y2="150" class="wire"/>
+<line id="B-6" x1="150" y1="150" x2="450" y2="230" class="wire"/>
+<line id="B-7" x1="750" y1="150" x2="450" y2="60" class="wire"/>
+<line id="B-8" x1="750" y1="150" x2="600" y2="150" class="wire"/>
+<line id="B-9" x1="750" y1="150" x2="450" y2="230" class="wire"/>
+<line id="B-10" x1="300" y1="150" x2="450" y2="60" class="wire"/>
+<line id="B-11" x1="300" y1="150" x2="450" y2="230" class="wire"/>
+<line id="B-12" x1="600" y1="150" x2="450" y2="60" class="wire"/>
+<line id="B-13" x1="600" y1="150" x2="450" y2="230" class="wire"/>
+<line id="B-14" x1="450" y1="60" x2="450" y2="230" class="wire"/>
+<line id="B-15" x1="450" y1="300" x2="390" y2="415" class="wire"/>
+<line id="B-16" x1="450" y1="300" x2="450" y2="360" class="wire"/>
+<line id="B-17" x1="450" y1="300" x2="510" y2="415" class="wire"/>
+<line id="B-18" x1="450" y1="550" x2="390" y2="415" class="wire"/>
+<line id="B-19" x1="450" y1="550" x2="450" y2="480" class="wire"/>
+<line id="B-20" x1="450" y1="550" x2="510" y2="415" class="wire"/>
+<line id="B-21" x1="450" y1="360" x2="390" y2="415" class="wire"/>
+<line id="B-22" x1="450" y1="360" x2="510" y2="415" class="wire"/>
+<line id="B-23" x1="450" y1="480" x2="390" y2="415" class="wire"/>
+<line id="B-24" x1="450" y1="480" x2="510" y2="415" class="wire"/>
+<line id="B-25" x1="390" y1="415" x2="510" y2="415" class="wire"/>
+<line id="B-26" x1="445" y1="256" x2="455" y2="256" class="wire"/>
+<line id="B-27" x1="455" y1="256" x2="450" y2="265" class="wire"/>
+<line id="B-28" x1="450" y1="265" x2="445" y2="256" class="wire"/>
+<line id="B-29" x1="325" y1="316" x2="335" y2="316" class="wire"/>
+<line id="B-30" x1="335" y1="316" x2="330" y2="325" class="wire"/>
+<line id="B-31" x1="330" y1="325" x2="325" y2="316" class="wire"/>
+<line id="B-32" x1="565" y1="316" x2="575" y2="316" class="wire"/>
+<line id="B-33" x1="575" y1="316" x2="570" y2="325" class="wire"/>
+<line id="B-34" x1="570" y1="325" x2="565" y2="316" class="wire"/>
+<line id="B-35" x1="450" y1="60" x2="390" y2="82" class="leaf"/>
+<line id="B-36" x1="390" y1="82" x2="390" y2="92" class="leaf"/>
+<line id="B-37" x1="390" y1="92" x2="450" y2="60" class="leaf"/>
+<line id="B-38" x1="295" y1="173" x2="305" y2="173" class="wire"/>
+<line id="B-39" x1="305" y1="173" x2="300" y2="182" class="wire"/>
+<line id="B-40" x1="300" y1="182" x2="295" y2="173" class="wire"/>
+<line id="B-41" x1="395" y1="142" x2="405" y2="142" class="wire"/>
+<line id="B-42" x1="405" y1="142" x2="400" y2="151" class="wire"/>
+<line id="B-43" x1="400" y1="151" x2="395" y2="142" class="wire"/>
+<line id="B-44" x1="595" y1="116" x2="605" y2="116" class="wire"/>
+<line id="B-45" x1="605" y1="116" x2="600" y2="125" class="wire"/>
+<line id="B-46" x1="600" y1="125" x2="595" y2="116" class="wire"/>
+<line id="B-47" x1="595" y1="173" x2="605" y2="173" class="wire"/>
+<line id="B-48" x1="605" y1="173" x2="600" y2="182" class="wire"/>
+<line id="B-49" x1="600" y1="182" x2="595" y2="173" class="wire"/>
+<line id="B-50" x1="495" y1="142" x2="505" y2="142" class="wire"/>
+<line id="B-51" x1="505" y1="142" x2="500" y2="151" class="wire"/>
+<line id="B-52" x1="500" y1="151" x2="495" y2="142" class="wire"/>
+<line id="B-53" x1="425" y1="354" x2="435" y2="354" class="wire"/>
+<line id="B-54" x1="435" y1="354" x2="430" y2="363" class="wire"/>
+<line id="B-55" x1="430" y1="363" x2="425" y2="354" class="wire"/>
+<line id="B-56" x1="465" y1="354" x2="475" y2="354" class="wire"/>
+<line id="B-57" x1="475" y1="354" x2="470" y2="363" class="wire"/>
+<line id="B-58" x1="470" y1="363" x2="465" y2="354" class="wire"/>
+<line id="B-59" x1="445" y1="393" x2="455" y2="393" class="wire"/>
+<line id="B-60" x1="455" y1="393" x2="450" y2="402" class="wire"/>
+<line id="B-61" x1="450" y1="402" x2="445" y2="393" class="wire"/>
+<line id="B-62" x1="425" y1="478" x2="435" y2="478" class="wire"/>
+<line id="B-63" x1="435" y1="478" x2="430" y2="487" class="wire"/>
+<line id="B-64" x1="430" y1="487" x2="425" y2="478" class="wire"/>
+<line id="B-65" x1="465" y1="478" x2="475" y2="478" class="wire"/>
+<line id="B-66" x1="475" y1="478" x2="470" y2="487" class="wire"/>
+<line id="B-67" x1="470" y1="487" x2="465" y2="478" class="wire"/>
+<line id="B-68" x1="445" y1="433" x2="455" y2="433" class="wire"/>
+<line id="B-69" x1="455" y1="433" x2="450" y2="442" class="wire"/>
+<line id="B-70" x1="450" y1="442" x2="445" y2="433" class="wire"/>
+<line id="B-71" x1="450" y1="60" x2="420" y2="73" class="selected"/>
+</g></g>
+<circle cx="270" cy="138" r="5.5" fill="#16716d"/>
+<circle cx="450" cy="60" r="4.5" fill="#193b52"/>
+<text x="450" y="42" class="point">U</text>
+<text x="45" y="245" class="symbol">a<tspan dy="4" font-size="14">1</tspan></text>
+<text x="133" y="207" class="symbol">p<tspan dy="4" font-size="14">a1</tspan></text>
+<text x="259" y="52" class="symbol">u<tspan dy="4" font-size="14">1</tspan></text>
+<text x="312" y="248" class="symbol">y<tspan dy="4" font-size="14">1</tspan></text>
+<text x="0" y="351" class="small">首个承诺 / First commit</text>
+<text x="302" y="351" class="small">候选域 / Candidate set</text>
+<text x="0" y="383" font-size="23" font-weight="600">p<tspan dy="4" font-size="14">a1</tspan><tspan dy="-4"> = 1　(S20)</tspan></text>
+<text x="302" y="383" font-size="23">{1, 2, 3, 4}</text>
+</g>
+<path d="M45 548H1207" stroke="#c4d4d9"/>
+<path d="M45 575h40" stroke="#16716d" stroke-width="5" stroke-linecap="round"/>
+<text x="98" y="581" font-size="17">首选母线 / First selected line</text>
+<text x="396" y="581" font-size="17">B 的悬边从 U 伸至 (420, 73)，两侧同属一个叶面。两图均为 32 面、42 对共边邻接。</text>
+<text x="396" y="610" class="small">In B the bridge stays inside one leaf. Both maps have 32 regions and 42 adjacent pairs.</text>
+</svg>

@@ -1,0 +1,380 @@
+{
+  "plan_sha256": "603d40c5a43527b90c699d4c37246d76236274832c83372772f4a63f61d53f56",
+  "status": "passed",
+  "prefixes": [
+    {
+      "strokes": 0,
+      "vertices": 4,
+      "edges": 4,
+      "components": 1,
+      "faces": 2,
+      "adjacent_pairs": 1,
+      "geometry_sha256": "8ec45c50c234d908aa34b15a798003989c3f9dbb99d580629d2d6bd51a590b64"
+    },
+    {
+      "strokes": 1,
+      "vertices": 6,
+      "edges": 5,
+      "components": 2,
+      "faces": 2,
+      "adjacent_pairs": 1,
+      "geometry_sha256": "f9e448c607e408795bf79c7bf2b727655c634673ff7e8bb0c11315f3d9a02c96"
+    },
+    {
+      "strokes": 2,
+      "vertices": 7,
+      "edges": 6,
+      "components": 2,
+      "faces": 2,
+      "adjacent_pairs": 1,
+      "geometry_sha256": "8779addeac2842f756d75a571089e141106e02caba5c6a7e383fb2ea9acf2e06"
+    },
+    {
+      "strokes": 3,
+      "vertices": 8,
+      "edges": 7,
+      "components": 2,
+      "faces": 2,
+      "adjacent_pairs": 1,
+      "geometry_sha256": "550bdd711a4c15ce71b93646b0443cba228959df446cc2ed43c0010a2ab612ca"
+    },
+    {
+      "strokes": 4,
+      "vertices": 8,
+      "edges": 8,
+      "components": 2,
+      "faces": 3,
+      "adjacent_pairs": 2,
+      "geometry_sha256": "225bbb7ebfba4490f3b163a1558a3e4bc1f66dff10e9fc0fff938cf188dbdb04"
+    },
+    {
+      "strokes": 5,
+      "vertices": 10,
+      "edges": 9,
+      "components": 3,
+      "faces": 3,
+      "adjacent_pairs": 2,
+      "geometry_sha256": "d4e02c1cf06f4d12f9d05d483b3d9703d6391c32c034aa270ecff553985e8900"
+    },
+    {
+      "strokes": 6,
+      "vertices": 11,
+      "edges": 10,
+      "components": 3,
+      "faces": 3,
+      "adjacent_pairs": 2,
+      "geometry_sha256": "47856f23eaa9d568d60df039f5abf3d5dc97d91e5b1a0e7e89533fed63b90780"
+    },
+    {
+      "strokes": 7,
+      "vertices": 12,
+      "edges": 11,
+      "components": 3,
+      "faces": 3,
+      "adjacent_pairs": 2,
+      "geometry_sha256": "af0c655b6fb3c10333d8a0982192461a1e5634ecc8a31c1b25e845a4148460b5"
+    },
+    {
+      "strokes": 8,
+      "vertices": 12,
+      "edges": 12,
+      "components": 3,
+      "faces": 4,
+      "adjacent_pairs": 3,
+      "geometry_sha256": "28027370ee93dceaa24ebe8cbe4d6f5f19749e2b345f0ff2191bed5ac19eae75"
+    },
+    {
+      "strokes": 9,
+      "vertices": 12,
+      "edges": 13,
+      "components": 2,
+      "faces": 4,
+      "adjacent_pairs": 3,
+      "geometry_sha256": "0781114b0dcf1ffaaee49cc4d52cd385d4755c345d1112347c2a3979b3c21ee1"
+    },
+    {
+      "strokes": 10,
+      "vertices": 12,
+      "edges": 14,
+      "components": 2,
+      "faces": 5,
+      "adjacent_pairs": 6,
+      "geometry_sha256": "3e6256846abdcf9747d2fea7b6bbeff42dd22b42cda528249c03ae5f64468ce7"
+    },
+    {
+      "strokes": 11,
+      "vertices": 12,
+      "edges": 15,
+      "components": 2,
+      "faces": 6,
+      "adjacent_pairs": 10,
+      "geometry_sha256": "e7233798e69afa6a96884ac79c02db2a8cbc0c037f2b58f3ce1b8166c2f4749f"
+    },
+    {
+      "strokes": 12,
+      "vertices": 12,
+      "edges": 16,
+      "components": 2,
+      "faces": 7,
+      "adjacent_pairs": 13,
+      "geometry_sha256": "197ce971e7d229f4b6a1b9e78bbaeaeedde693b004daef7be0ee7747858c7217"
+    },
+    {
+      "strokes": 13,
+      "vertices": 14,
+      "edges": 17,
+      "components": 3,
+      "faces": 7,
+      "adjacent_pairs": 13,
+      "geometry_sha256": "b8048527cab72161ea1c81d5ebfe244b90a886e3c08748a7ca2d34683b84c487"
+    },
+    {
+      "strokes": 14,
+      "vertices": 15,
+      "edges": 18,
+      "components": 3,
+      "faces": 7,
+      "adjacent_pairs": 13,
+      "geometry_sha256": "1c3a778dfe9c707c9e6db1d5d838513fef43d0aa7e900fa02ac21ab059fe9ad8"
+    },
+    {
+      "strokes": 15,
+      "vertices": 15,
+      "edges": 19,
+      "components": 3,
+      "faces": 8,
+      "adjacent_pairs": 14,
+      "geometry_sha256": "1aa898ddfb50a25e5b8c351592799cdd4b44db89da93eec644dc927e05f7d7cc"
+    },
+    {
+      "strokes": 16,
+      "vertices": 17,
+      "edges": 20,
+      "components": 4,
+      "faces": 8,
+      "adjacent_pairs": 14,
+      "geometry_sha256": "865d70acd41ce48af069c8f520995c812bced1edeff02db21910b1c2cf12ae75"
+    },
+    {
+      "strokes": 17,
+      "vertices": 18,
+      "edges": 21,
+      "components": 4,
+      "faces": 8,
+      "adjacent_pairs": 14,
+      "geometry_sha256": "0db5bd552fcdc2870abcb632053bef8d51c1fdfd0714c769d5daf982c09de62d"
+    },
+    {
+      "strokes": 18,
+      "vertices": 18,
+      "edges": 22,
+      "components": 4,
+      "faces": 9,
+      "adjacent_pairs": 15,
+      "geometry_sha256": "f9687247f3b3b24feec57f69f6ada7a4a47197603f24c424921f25456d06d96d"
+    },
+    {
+      "strokes": 19,
+      "vertices": 20,
+      "edges": 23,
+      "components": 5,
+      "faces": 9,
+      "adjacent_pairs": 15,
+      "geometry_sha256": "65bed09a74a201e089e2cdf97f27167cd1af9d0fe336738155f3d188ec9ce18b"
+    },
+    {
+      "strokes": 20,
+      "vertices": 21,
+      "edges": 24,
+      "components": 5,
+      "faces": 9,
+      "adjacent_pairs": 15,
+      "geometry_sha256": "f9ca1d29db3a1e9786646f44d4486164817a3aecf0cf55394ee4cc532e4efa13"
+    },
+    {
+      "strokes": 21,
+      "vertices": 21,
+      "edges": 25,
+      "components": 5,
+      "faces": 10,
+      "adjacent_pairs": 16,
+      "geometry_sha256": "f35184082eeed4861b68e86319b767c3bef8f4beba369df195da4cba0d4b32fe"
+    },
+    {
+      "strokes": 22,
+      "vertices": 23,
+      "edges": 26,
+      "components": 6,
+      "faces": 10,
+      "adjacent_pairs": 16,
+      "geometry_sha256": "80f1992a5c49cf0dc4beb48189de11b1b64677549b25b90c2f46aa7f8a7d4a4f"
+    },
+    {
+      "strokes": 23,
+      "vertices": 24,
+      "edges": 27,
+      "components": 6,
+      "faces": 10,
+      "adjacent_pairs": 16,
+      "geometry_sha256": "fc89c22fe485f8f8917005a0e686536ded10475ed529d375d6418ec41d166f90"
+    },
+    {
+      "strokes": 24,
+      "vertices": 24,
+      "edges": 28,
+      "components": 6,
+      "faces": 11,
+      "adjacent_pairs": 17,
+      "geometry_sha256": "f9edba930b14b8333485262d452439fcfb73307fcab4634cc13ef8df6f5b358b"
+    },
+    {
+      "strokes": 25,
+      "vertices": 26,
+      "edges": 29,
+      "components": 7,
+      "faces": 11,
+      "adjacent_pairs": 17,
+      "geometry_sha256": "0d2be5616f39943c60af3cf81086c4e3a04df0225704ade88a64840c7b24f804"
+    },
+    {
+      "strokes": 26,
+      "vertices": 27,
+      "edges": 30,
+      "components": 7,
+      "faces": 11,
+      "adjacent_pairs": 17,
+      "geometry_sha256": "5a50c38cc7075cd2f1c10561f933d89245b7766c6b9320dae6661c6e6de6e2c0"
+    },
+    {
+      "strokes": 27,
+      "vertices": 27,
+      "edges": 31,
+      "components": 7,
+      "faces": 12,
+      "adjacent_pairs": 18,
+      "geometry_sha256": "f32a41116a00b7f308e6ddd06f09e8178eeb3ed701d32f48e6481e8dc5b38853"
+    }
+  ],
+  "mapping": {
+    "r": "S1",
+    "p_r": "S0",
+    "a": "S2",
+    "p_a": "S7",
+    "b": "S3",
+    "p_b": "S8",
+    "c": "S4",
+    "p_c": "S9",
+    "d": "S5",
+    "p_d": "S10",
+    "h": "S6",
+    "p_h": "S11"
+  },
+  "adjacencies": [
+    [
+      "S0",
+      "S1"
+    ],
+    [
+      "S1",
+      "S2"
+    ],
+    [
+      "S1",
+      "S3"
+    ],
+    [
+      "S1",
+      "S4"
+    ],
+    [
+      "S1",
+      "S5"
+    ],
+    [
+      "S10",
+      "S5"
+    ],
+    [
+      "S11",
+      "S6"
+    ],
+    [
+      "S2",
+      "S3"
+    ],
+    [
+      "S2",
+      "S5"
+    ],
+    [
+      "S2",
+      "S6"
+    ],
+    [
+      "S2",
+      "S7"
+    ],
+    [
+      "S3",
+      "S4"
+    ],
+    [
+      "S3",
+      "S6"
+    ],
+    [
+      "S3",
+      "S8"
+    ],
+    [
+      "S4",
+      "S5"
+    ],
+    [
+      "S4",
+      "S6"
+    ],
+    [
+      "S4",
+      "S9"
+    ],
+    [
+      "S5",
+      "S6"
+    ]
+  ],
+  "unranked_extrema_checked": 27,
+  "parts": [
+    [
+      "r",
+      "h"
+    ],
+    [
+      "a",
+      "c"
+    ],
+    [
+      "b",
+      "d"
+    ]
+  ],
+  "geometry_audit": {
+    "passed": true,
+    "faces": 12,
+    "real_edges": 37,
+    "virtual_edges": 6,
+    "true_adjacencies": 18,
+    "point_only_pairs": 0,
+    "real_components": 7,
+    "real_boundary_walks": 18,
+    "coordinate_rotation_outer_and_crossings_checked": true,
+    "source_coverage_checked": true,
+    "precision_pixels": 1e-05,
+    "shared_checks": [
+      "Node planarization input",
+      "whole-line grouping metadata"
+    ]
+  },
+  "coloring_performed": false,
+  "seconds": 0.28572030000214
+}

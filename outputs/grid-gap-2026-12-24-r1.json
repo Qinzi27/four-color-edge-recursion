@@ -1,0 +1,4937 @@
+{
+  "protocol": "040e167f0e4d78b5d6de7a35a1bb2c5a7dc7ce3ea9b6a05a370b09295f11e33a",
+  "source": "98ac3c30f3faddaa7f80f26f94b6c77ad12cdf5016ea6b8e89826551a325376d",
+  "python": "3.14.3",
+  "row": {
+    "tiles": 48,
+    "states": 198,
+    "transitions": 836,
+    "terminal_states": 56,
+    "bad_terminal_states": 0,
+    "witness": null
+  },
+  "drop_square": {
+    "tiles": 48,
+    "states": 414,
+    "transitions": 1966,
+    "terminal_states": 150,
+    "bad_terminal_states": 94,
+    "witness": [
+      [
+        1,
+        0,
+        0,
+        2,
+        3,
+        1,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        1,
+        2,
+        4
+      ],
+      [
+        3,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    ]
+  },
+  "small": [
+    {
+      "m": 3,
+      "n": 3,
+      "full": 504,
+      "proper": 2021,
+      "feasible": 2021,
+      "minimal_by_size": {},
+      "maximum": 0
+    },
+    {
+      "m": 4,
+      "n": 4,
+      "full": 57864,
+      "proper": 536453,
+      "feasible": 531843,
+      "minimal_by_size": {
+        "4": 8,
+        "8": 8
+      },
+      "maximum": 8
+    }
+  ],
+  "arithmetic": 8836,
+  "cds": [
+    [
+      6,
+      9,
+      21
+    ],
+    [
+      7,
+      9,
+      24
+    ],
+    [
+      8,
+      9,
+      27
+    ],
+    [
+      9,
+      9,
+      30
+    ],
+    [
+      10,
+      9,
+      33
+    ],
+    [
+      11,
+      9,
+      36
+    ],
+    [
+      12,
+      9,
+      39
+    ],
+    [
+      13,
+      9,
+      42
+    ],
+    [
+      14,
+      9,
+      45
+    ],
+    [
+      15,
+      9,
+      48
+    ],
+    [
+      16,
+      9,
+      51
+    ],
+    [
+      17,
+      9,
+      54
+    ],
+    [
+      18,
+      9,
+      57
+    ],
+    [
+      19,
+      9,
+      60
+    ],
+    [
+      9,
+      12,
+      40
+    ],
+    [
+      10,
+      12,
+      44
+    ],
+    [
+      11,
+      12,
+      48
+    ],
+    [
+      12,
+      12,
+      52
+    ],
+    [
+      13,
+      12,
+      56
+    ],
+    [
+      14,
+      12,
+      60
+    ],
+    [
+      15,
+      12,
+      64
+    ],
+    [
+      16,
+      12,
+      68
+    ],
+    [
+      17,
+      12,
+      72
+    ],
+    [
+      18,
+      12,
+      76
+    ],
+    [
+      19,
+      12,
+      80
+    ],
+    [
+      20,
+      12,
+      84
+    ],
+    [
+      21,
+      12,
+      88
+    ],
+    [
+      22,
+      12,
+      92
+    ],
+    [
+      23,
+      12,
+      96
+    ],
+    [
+      24,
+      12,
+      100
+    ],
+    [
+      25,
+      12,
+      104
+    ],
+    [
+      12,
+      15,
+      65
+    ],
+    [
+      13,
+      15,
+      70
+    ],
+    [
+      14,
+      15,
+      75
+    ],
+    [
+      15,
+      15,
+      80
+    ],
+    [
+      16,
+      15,
+      85
+    ],
+    [
+      17,
+      15,
+      90
+    ],
+    [
+      18,
+      15,
+      95
+    ],
+    [
+      19,
+      15,
+      100
+    ],
+    [
+      20,
+      15,
+      105
+    ],
+    [
+      21,
+      15,
+      110
+    ],
+    [
+      22,
+      15,
+      115
+    ],
+    [
+      23,
+      15,
+      120
+    ],
+    [
+      24,
+      15,
+      125
+    ],
+    [
+      25,
+      15,
+      130
+    ],
+    [
+      26,
+      15,
+      135
+    ],
+    [
+      27,
+      15,
+      140
+    ],
+    [
+      28,
+      15,
+      145
+    ],
+    [
+      29,
+      15,
+      150
+    ],
+    [
+      30,
+      15,
+      155
+    ],
+    [
+      31,
+      15,
+      160
+    ],
+    [
+      15,
+      18,
+      96
+    ],
+    [
+      16,
+      18,
+      102
+    ],
+    [
+      17,
+      18,
+      108
+    ],
+    [
+      18,
+      18,
+      114
+    ],
+    [
+      19,
+      18,
+      120
+    ],
+    [
+      20,
+      18,
+      126
+    ],
+    [
+      21,
+      18,
+      132
+    ],
+    [
+      22,
+      18,
+      138
+    ],
+    [
+      23,
+      18,
+      144
+    ],
+    [
+      24,
+      18,
+      150
+    ],
+    [
+      25,
+      18,
+      156
+    ],
+    [
+      26,
+      18,
+      162
+    ],
+    [
+      27,
+      18,
+      168
+    ],
+    [
+      28,
+      18,
+      174
+    ],
+    [
+      29,
+      18,
+      180
+    ],
+    [
+      30,
+      18,
+      186
+    ],
+    [
+      31,
+      18,
+      192
+    ],
+    [
+      32,
+      18,
+      198
+    ],
+    [
+      33,
+      18,
+      204
+    ],
+    [
+      34,
+      18,
+      210
+    ],
+    [
+      35,
+      18,
+      216
+    ],
+    [
+      36,
+      18,
+      222
+    ],
+    [
+      37,
+      18,
+      228
+    ]
+  ],
+  "cases": [
+    {
+      "m": 6,
+      "n": 9,
+      "word": 0,
+      "pins": 32,
+      "full": 0,
+      "histogram": {
+        "1": 16,
+        "7": 4,
+        "2": 12
+      },
+      "nodes": 105,
+      "counts_sha256": "dea18d033fb8686535fa16580c246cc556f7737e301a4cae55e286cd61ca6442"
+    },
+    {
+      "m": 6,
+      "n": 9,
+      "word": 1,
+      "pins": 32,
+      "full": 0,
+      "histogram": {
+        "1": 16,
+        "2": 12,
+        "7": 4
+      },
+      "nodes": 106,
+      "counts_sha256": "291eaa5ddf9123f543942dc6207cb26909f4b8277e87afdf63346e21120caa34"
+    },
+    {
+      "m": 6,
+      "n": 9,
+      "word": 2,
+      "pins": 32,
+      "full": 0,
+      "histogram": {
+        "1": 16,
+        "7": 4,
+        "2": 12
+      },
+      "nodes": 106,
+      "counts_sha256": "b92c9aba95a24abbd75349b4be94427b8febde0ee6a7157821a8b321efbbed7d"
+    },
+    {
+      "m": 6,
+      "n": 9,
+      "word": 3,
+      "pins": 32,
+      "full": 0,
+      "histogram": {
+        "1": 16,
+        "2": 12,
+        "7": 4
+      },
+      "nodes": 107,
+      "counts_sha256": "7a70d153449a14fe8618d0f482691285f8c1037ceeabcec866ef8d62720d5327"
+    },
+    {
+      "m": 8,
+      "n": 9,
+      "word": 0,
+      "pins": 44,
+      "full": 0,
+      "histogram": {
+        "1": 20,
+        "7": 4,
+        "2": 20
+      },
+      "nodes": 133,
+      "counts_sha256": "056d0fa46459cfdf7f539b034ae6f22ed5e8edfe2bc28ecd24a2637e51d19dac"
+    },
+    {
+      "m": 8,
+      "n": 9,
+      "word": 1,
+      "pins": 44,
+      "full": 0,
+      "histogram": {
+        "1": 20,
+        "2": 20,
+        "7": 4
+      },
+      "nodes": 134,
+      "counts_sha256": "dddf52b92e68e1f65225184bf271eda0fe2e6ce8400529b2a0061d1e95704fd6"
+    },
+    {
+      "m": 8,
+      "n": 9,
+      "word": 2,
+      "pins": 44,
+      "full": 0,
+      "histogram": {
+        "1": 20,
+        "7": 4,
+        "2": 20
+      },
+      "nodes": 134,
+      "counts_sha256": "dbfaf8b07ff3dded95013d1340025ccc11c0360ab9c556e27cdd4fa5b791ca51"
+    },
+    {
+      "m": 8,
+      "n": 9,
+      "word": 3,
+      "pins": 44,
+      "full": 0,
+      "histogram": {
+        "1": 20,
+        "2": 20,
+        "7": 4
+      },
+      "nodes": 135,
+      "counts_sha256": "30cc8565002f3ab54457ea3a5dbcdfa91a77435953b49967e04e1ad992d02637"
+    },
+    {
+      "m": 10,
+      "n": 9,
+      "word": 0,
+      "pins": 56,
+      "full": 0,
+      "histogram": {
+        "1": 24,
+        "7": 4,
+        "2": 28
+      },
+      "nodes": 161,
+      "counts_sha256": "f20f0045f3e902fcc93b7b7e7ab9677edce704412fa5e49a4f442988b37a1774"
+    },
+    {
+      "m": 10,
+      "n": 9,
+      "word": 1,
+      "pins": 56,
+      "full": 0,
+      "histogram": {
+        "1": 24,
+        "2": 28,
+        "7": 4
+      },
+      "nodes": 162,
+      "counts_sha256": "a25162469a3c7506247d2121807da40a0490d3ab054aca9a4fc7850e3ff4a3a2"
+    },
+    {
+      "m": 10,
+      "n": 9,
+      "word": 2,
+      "pins": 56,
+      "full": 0,
+      "histogram": {
+        "1": 24,
+        "7": 4,
+        "2": 28
+      },
+      "nodes": 162,
+      "counts_sha256": "96a05fac1a3d6a8e8b01fcefae75a4e137926a6470bcbbc32bd0fb8ed79a233b"
+    },
+    {
+      "m": 10,
+      "n": 9,
+      "word": 3,
+      "pins": 56,
+      "full": 0,
+      "histogram": {
+        "1": 24,
+        "2": 28,
+        "7": 4
+      },
+      "nodes": 163,
+      "counts_sha256": "1264c7c83c700aab8762be38db65db68b2ad4d18fb2959e859c816aacb319ee7"
+    },
+    {
+      "m": 12,
+      "n": 9,
+      "word": 0,
+      "pins": 68,
+      "full": 0,
+      "histogram": {
+        "1": 28,
+        "7": 4,
+        "2": 36
+      },
+      "nodes": 189,
+      "counts_sha256": "853451cc5959d53389d8b6272caf13e564c54f1dfc8d1a8e815e2011d7400a52"
+    },
+    {
+      "m": 12,
+      "n": 9,
+      "word": 1,
+      "pins": 68,
+      "full": 0,
+      "histogram": {
+        "1": 28,
+        "2": 36,
+        "7": 4
+      },
+      "nodes": 190,
+      "counts_sha256": "5ab72f8e351ef6b46cd112c02fa956cff6d49c29b20ce7e108b798155440e5fd"
+    },
+    {
+      "m": 12,
+      "n": 9,
+      "word": 2,
+      "pins": 68,
+      "full": 0,
+      "histogram": {
+        "1": 28,
+        "7": 4,
+        "2": 36
+      },
+      "nodes": 190,
+      "counts_sha256": "3217802f2fca858c1606cb255546e0376b74fe3ae7a13ab267a84e7a94114aae"
+    },
+    {
+      "m": 12,
+      "n": 9,
+      "word": 3,
+      "pins": 68,
+      "full": 0,
+      "histogram": {
+        "1": 28,
+        "2": 36,
+        "7": 4
+      },
+      "nodes": 191,
+      "counts_sha256": "452c9f536ba38d23ebac04757d1083729007ce45e301261346038b64d6c9371a"
+    },
+    {
+      "m": 14,
+      "n": 9,
+      "word": 0,
+      "pins": 80,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "7": 4,
+        "2": 44
+      },
+      "nodes": 217,
+      "counts_sha256": "a32946abe246f35ef151fab44311e13349ddbdbae427ad5ca657f2569e106425"
+    },
+    {
+      "m": 14,
+      "n": 9,
+      "word": 1,
+      "pins": 80,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "2": 44,
+        "7": 4
+      },
+      "nodes": 218,
+      "counts_sha256": "072421ffdf520cac966eaf3cd37f71648a04019f8f39a01cbfebd57d9e1997b4"
+    },
+    {
+      "m": 14,
+      "n": 9,
+      "word": 2,
+      "pins": 80,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "7": 4,
+        "2": 44
+      },
+      "nodes": 218,
+      "counts_sha256": "47ca5b9a4e049322458259d5f7fbbb5b79cec563d004e634e23855ba4f93cb2c"
+    },
+    {
+      "m": 14,
+      "n": 9,
+      "word": 3,
+      "pins": 80,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "2": 44,
+        "7": 4
+      },
+      "nodes": 219,
+      "counts_sha256": "2398baafd4cfc32f377efd09db35687f56a856ce9ec2cc1ac939b4ddfbe0cec9"
+    },
+    {
+      "m": 18,
+      "n": 9,
+      "word": 0,
+      "pins": 104,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "7": 4,
+        "2": 60
+      },
+      "nodes": 273,
+      "counts_sha256": "bcf3baa8466a5a385ab94c05fc4515942d8e7edd85a2c37f9b6282fa174c80a9"
+    },
+    {
+      "m": 18,
+      "n": 9,
+      "word": 1,
+      "pins": 104,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "2": 60,
+        "7": 4
+      },
+      "nodes": 274,
+      "counts_sha256": "4a01b5951516e2eb0898d2b196d741fcaa828187e8ebe19a38682fa89c5a6ed7"
+    },
+    {
+      "m": 18,
+      "n": 9,
+      "word": 2,
+      "pins": 104,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "7": 4,
+        "2": 60
+      },
+      "nodes": 274,
+      "counts_sha256": "d2fef59bc8a32fcb4108e50267de56e5446e0360c8136dbe6d4c41f47de44ece"
+    },
+    {
+      "m": 18,
+      "n": 9,
+      "word": 3,
+      "pins": 104,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "2": 60,
+        "7": 4
+      },
+      "nodes": 275,
+      "counts_sha256": "fb1b6d0c685eb7627756ff83c3ffec1506bdb1e8bb78c34baca6c030c1f576eb"
+    },
+    {
+      "m": 10,
+      "n": 12,
+      "word": 0,
+      "pins": 74,
+      "full": 0,
+      "histogram": {
+        "1": 26,
+        "7": 6,
+        "2": 42
+      },
+      "nodes": 231,
+      "counts_sha256": "bb75edc6f7595f6712cbd2475ba12edc83454c0270120acae2a0075265bd70e4"
+    },
+    {
+      "m": 10,
+      "n": 12,
+      "word": 1,
+      "pins": 74,
+      "full": 0,
+      "histogram": {
+        "1": 26,
+        "2": 42,
+        "7": 6
+      },
+      "nodes": 232,
+      "counts_sha256": "19853f416e3f5543c13f4d5a4ea3e8905edcf0c45df4133a82fd9f55774863e4"
+    },
+    {
+      "m": 10,
+      "n": 12,
+      "word": 2,
+      "pins": 74,
+      "full": 0,
+      "histogram": {
+        "1": 26,
+        "7": 6,
+        "2": 42
+      },
+      "nodes": 232,
+      "counts_sha256": "e0a4b7173903ff36609e00875fd12334a8a3c9009f847d22f0f9a81a4aa9834f"
+    },
+    {
+      "m": 10,
+      "n": 12,
+      "word": 3,
+      "pins": 74,
+      "full": 0,
+      "histogram": {
+        "1": 26,
+        "2": 42,
+        "7": 6
+      },
+      "nodes": 233,
+      "counts_sha256": "f03f68db62af5af521dd92577782925293ec6fb5923aa3e9fab8b2388b4e66d4"
+    },
+    {
+      "m": 10,
+      "n": 12,
+      "word": 4,
+      "pins": 74,
+      "full": 0,
+      "histogram": {
+        "1": 26,
+        "7": 6,
+        "2": 42
+      },
+      "nodes": 232,
+      "counts_sha256": "db78b0f59ddb3478123a263dedc891d166a42818c8726f11df79afd2d9bc2498"
+    },
+    {
+      "m": 10,
+      "n": 12,
+      "word": 5,
+      "pins": 74,
+      "full": 0,
+      "histogram": {
+        "1": 26,
+        "2": 42,
+        "7": 6
+      },
+      "nodes": 233,
+      "counts_sha256": "311677756bcaf0a45c24a90d81e5dc5f1784910193a74c5f63b58bcb7e7f4d90"
+    },
+    {
+      "m": 10,
+      "n": 12,
+      "word": 6,
+      "pins": 74,
+      "full": 0,
+      "histogram": {
+        "1": 26,
+        "7": 6,
+        "2": 42
+      },
+      "nodes": 233,
+      "counts_sha256": "1cfb0df32cb660d04ffdcc04f34f413a3672bfb603a6c299f3093562ddb0f4a8"
+    },
+    {
+      "m": 10,
+      "n": 12,
+      "word": 7,
+      "pins": 74,
+      "full": 0,
+      "histogram": {
+        "1": 26,
+        "2": 42,
+        "7": 6
+      },
+      "nodes": 234,
+      "counts_sha256": "0145c945c85996100dddde838cedb640eeee7cc2a647cb4c4d68b82deb97f734"
+    },
+    {
+      "m": 12,
+      "n": 12,
+      "word": 0,
+      "pins": 90,
+      "full": 0,
+      "histogram": {
+        "1": 30,
+        "7": 6,
+        "2": 54
+      },
+      "nodes": 271,
+      "counts_sha256": "06794e07e54240fe525b1ad87e73f09b207cf987bb24810796bf661eb16adf51"
+    },
+    {
+      "m": 12,
+      "n": 12,
+      "word": 1,
+      "pins": 90,
+      "full": 0,
+      "histogram": {
+        "1": 30,
+        "2": 54,
+        "7": 6
+      },
+      "nodes": 272,
+      "counts_sha256": "ef420dcb8a6dbf1196b93f260ab479d80d3e846158abbdd008e632bb9f374c1d"
+    },
+    {
+      "m": 12,
+      "n": 12,
+      "word": 2,
+      "pins": 90,
+      "full": 0,
+      "histogram": {
+        "1": 30,
+        "7": 6,
+        "2": 54
+      },
+      "nodes": 272,
+      "counts_sha256": "dd542e9f0cc3bf3246efa0ad97e89966be0096b4665fab93fd6a2e2d9ec89663"
+    },
+    {
+      "m": 12,
+      "n": 12,
+      "word": 3,
+      "pins": 90,
+      "full": 0,
+      "histogram": {
+        "1": 30,
+        "2": 54,
+        "7": 6
+      },
+      "nodes": 273,
+      "counts_sha256": "9036b51c48aeef9d6e68257686c80b8e0a87ebceec1910f54ce8a08337bd06d4"
+    },
+    {
+      "m": 12,
+      "n": 12,
+      "word": 4,
+      "pins": 90,
+      "full": 0,
+      "histogram": {
+        "1": 30,
+        "7": 6,
+        "2": 54
+      },
+      "nodes": 272,
+      "counts_sha256": "823c00bc061b8e711d2e0a008bf825f06d3e1e15fbb3db5ed814954073607192"
+    },
+    {
+      "m": 12,
+      "n": 12,
+      "word": 5,
+      "pins": 90,
+      "full": 0,
+      "histogram": {
+        "1": 30,
+        "2": 54,
+        "7": 6
+      },
+      "nodes": 273,
+      "counts_sha256": "0266a975945c81fc700d90012174348ab43594ca8b4469964699f9d06b663f53"
+    },
+    {
+      "m": 12,
+      "n": 12,
+      "word": 6,
+      "pins": 90,
+      "full": 0,
+      "histogram": {
+        "1": 30,
+        "7": 6,
+        "2": 54
+      },
+      "nodes": 273,
+      "counts_sha256": "4b2d073e767fd68c33dd6451a95abcdbab4e5c1b1d8136e59dc0722df7fdd4f5"
+    },
+    {
+      "m": 12,
+      "n": 12,
+      "word": 7,
+      "pins": 90,
+      "full": 0,
+      "histogram": {
+        "1": 30,
+        "2": 54,
+        "7": 6
+      },
+      "nodes": 274,
+      "counts_sha256": "ef4d23b44279aa855d9cea12966e724158f3e7456e0aebdc19a2f54c3e4076f3"
+    },
+    {
+      "m": 14,
+      "n": 12,
+      "word": 0,
+      "pins": 106,
+      "full": 0,
+      "histogram": {
+        "1": 34,
+        "7": 6,
+        "2": 66
+      },
+      "nodes": 311,
+      "counts_sha256": "dcde06bbe5b14bcae2526d0488db5e28aaadb0c99b16c97c12d475934ec0406a"
+    },
+    {
+      "m": 14,
+      "n": 12,
+      "word": 1,
+      "pins": 106,
+      "full": 0,
+      "histogram": {
+        "1": 34,
+        "2": 66,
+        "7": 6
+      },
+      "nodes": 312,
+      "counts_sha256": "ccadd71e823e7f78b5611562da3315a9af7498f3bf5fb682cefded0415def465"
+    },
+    {
+      "m": 14,
+      "n": 12,
+      "word": 2,
+      "pins": 106,
+      "full": 0,
+      "histogram": {
+        "1": 34,
+        "7": 6,
+        "2": 66
+      },
+      "nodes": 312,
+      "counts_sha256": "91320ab83a1bfd6e6b9afce242137f7e97263717123e707025a439ee6201dea1"
+    },
+    {
+      "m": 14,
+      "n": 12,
+      "word": 3,
+      "pins": 106,
+      "full": 0,
+      "histogram": {
+        "1": 34,
+        "2": 66,
+        "7": 6
+      },
+      "nodes": 313,
+      "counts_sha256": "47143e25d8e1ff9bcfeab49726542c6f27ba81f6af5b5b4454b5fff61af1b66a"
+    },
+    {
+      "m": 14,
+      "n": 12,
+      "word": 4,
+      "pins": 106,
+      "full": 0,
+      "histogram": {
+        "1": 34,
+        "7": 6,
+        "2": 66
+      },
+      "nodes": 312,
+      "counts_sha256": "31a1886570b0be9fc949c9323d3debf976e1989fb13b8b8730c7c06c6649a79d"
+    },
+    {
+      "m": 14,
+      "n": 12,
+      "word": 5,
+      "pins": 106,
+      "full": 0,
+      "histogram": {
+        "1": 34,
+        "2": 66,
+        "7": 6
+      },
+      "nodes": 313,
+      "counts_sha256": "9869d27247d77a53e29754c0a51ff251d2ec12c32538a53c99bbda93a24a1fd4"
+    },
+    {
+      "m": 14,
+      "n": 12,
+      "word": 6,
+      "pins": 106,
+      "full": 0,
+      "histogram": {
+        "1": 34,
+        "7": 6,
+        "2": 66
+      },
+      "nodes": 313,
+      "counts_sha256": "950dcdf436517d42dfdc2efa0c06083dfc8f5e54845236d93569237d9bb292ba"
+    },
+    {
+      "m": 14,
+      "n": 12,
+      "word": 7,
+      "pins": 106,
+      "full": 0,
+      "histogram": {
+        "1": 34,
+        "2": 66,
+        "7": 6
+      },
+      "nodes": 314,
+      "counts_sha256": "dcfef6bef4e6f33fe352ba487e3bf11c326f1630735f746543fb3b7d95230e7b"
+    },
+    {
+      "m": 16,
+      "n": 12,
+      "word": 0,
+      "pins": 122,
+      "full": 0,
+      "histogram": {
+        "1": 38,
+        "7": 6,
+        "2": 78
+      },
+      "nodes": 351,
+      "counts_sha256": "68a554bef6f9646ddaff7c3351ff5f5e1c4d285b94ff8ac0796c3d220d424b0c"
+    },
+    {
+      "m": 16,
+      "n": 12,
+      "word": 1,
+      "pins": 122,
+      "full": 0,
+      "histogram": {
+        "1": 38,
+        "2": 78,
+        "7": 6
+      },
+      "nodes": 352,
+      "counts_sha256": "5d511e5ffeead4cb4b25250fc66c3b90ce1b7157768ebc897eba7d0a9cf1e41b"
+    },
+    {
+      "m": 16,
+      "n": 12,
+      "word": 2,
+      "pins": 122,
+      "full": 0,
+      "histogram": {
+        "1": 38,
+        "7": 6,
+        "2": 78
+      },
+      "nodes": 352,
+      "counts_sha256": "ca0cd1dd2f4102e0c2a5125e50428020e4ab1c8ce55014a08c258bbe6468f154"
+    },
+    {
+      "m": 16,
+      "n": 12,
+      "word": 3,
+      "pins": 122,
+      "full": 0,
+      "histogram": {
+        "1": 38,
+        "2": 78,
+        "7": 6
+      },
+      "nodes": 353,
+      "counts_sha256": "cf115471f6ee542270dec075c7177e9bead8212017acab5ffa4e37e77498c472"
+    },
+    {
+      "m": 16,
+      "n": 12,
+      "word": 4,
+      "pins": 122,
+      "full": 0,
+      "histogram": {
+        "1": 38,
+        "7": 6,
+        "2": 78
+      },
+      "nodes": 352,
+      "counts_sha256": "8d36b054347afc30ea79d8e7e9ce14c7a108d314de3df6920cfb30c13369b358"
+    },
+    {
+      "m": 16,
+      "n": 12,
+      "word": 5,
+      "pins": 122,
+      "full": 0,
+      "histogram": {
+        "1": 38,
+        "2": 78,
+        "7": 6
+      },
+      "nodes": 353,
+      "counts_sha256": "d2fb8efef45d56cc026291b2fd95bddae640b45a4a2f50d3f581f7d334faefec"
+    },
+    {
+      "m": 16,
+      "n": 12,
+      "word": 6,
+      "pins": 122,
+      "full": 0,
+      "histogram": {
+        "1": 38,
+        "7": 6,
+        "2": 78
+      },
+      "nodes": 353,
+      "counts_sha256": "6a7380b6a04d0a8bd8b17523c431390e06d4964ca13b1dddb263b6829e3009c8"
+    },
+    {
+      "m": 16,
+      "n": 12,
+      "word": 7,
+      "pins": 122,
+      "full": 0,
+      "histogram": {
+        "1": 38,
+        "2": 78,
+        "7": 6
+      },
+      "nodes": 354,
+      "counts_sha256": "881b8a27fd9c2ad5804c756213938b2c7eb969b96122a337d23d61885e31c63b"
+    },
+    {
+      "m": 24,
+      "n": 12,
+      "word": 0,
+      "pins": 186,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 6,
+        "2": 126
+      },
+      "nodes": 511,
+      "counts_sha256": "6eb32e37582494bbf59d0f8531a718a33155a9224801850d6dbffc2d0c5aa69c"
+    },
+    {
+      "m": 24,
+      "n": 12,
+      "word": 1,
+      "pins": 186,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 126,
+        "7": 6
+      },
+      "nodes": 512,
+      "counts_sha256": "2b1a4417cae0ffe1fde08a629f80f2d072a19f80d733a7c5f8f5db67f0869936"
+    },
+    {
+      "m": 24,
+      "n": 12,
+      "word": 2,
+      "pins": 186,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 6,
+        "2": 126
+      },
+      "nodes": 512,
+      "counts_sha256": "46c9b13c3f2cc30d21090261f5689a30b34627f186c365ac3ef11075f2cc8214"
+    },
+    {
+      "m": 24,
+      "n": 12,
+      "word": 3,
+      "pins": 186,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 126,
+        "7": 6
+      },
+      "nodes": 513,
+      "counts_sha256": "01b96e19a2fc72a260d0333a3befdac9634effe36c611dac78eeb4e5a1b6ee99"
+    },
+    {
+      "m": 24,
+      "n": 12,
+      "word": 4,
+      "pins": 186,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 6,
+        "2": 126
+      },
+      "nodes": 512,
+      "counts_sha256": "3b8a61b15bd2648e5b856b7835b970d61f23f3a78419630e4b8df3871b85fe4b"
+    },
+    {
+      "m": 24,
+      "n": 12,
+      "word": 5,
+      "pins": 186,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 126,
+        "7": 6
+      },
+      "nodes": 513,
+      "counts_sha256": "7c22a4238925c179bc44ed7139113c136b97a542b7f23aaf7211501a4daa485b"
+    },
+    {
+      "m": 24,
+      "n": 12,
+      "word": 6,
+      "pins": 186,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 6,
+        "2": 126
+      },
+      "nodes": 513,
+      "counts_sha256": "039613b7b53743f0c2190abaaa3a2616f579a7344cbd7557dca1d210b8a1fbd5"
+    },
+    {
+      "m": 24,
+      "n": 12,
+      "word": 7,
+      "pins": 186,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 126,
+        "7": 6
+      },
+      "nodes": 514,
+      "counts_sha256": "22bf178b39cbf78ed8022ac399afc0091c40bc75224fcca32f05eb56968c4da2"
+    },
+    {
+      "m": 12,
+      "n": 15,
+      "word": 0,
+      "pins": 112,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "7": 8,
+        "2": 72
+      },
+      "nodes": 353,
+      "counts_sha256": "c5b284eb7930722a2eb738b6e0ef3e36ae888f2c9d21ccde8180a47a4db6669d"
+    },
+    {
+      "m": 12,
+      "n": 15,
+      "word": 1,
+      "pins": 112,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "2": 72,
+        "7": 8
+      },
+      "nodes": 354,
+      "counts_sha256": "6e533f13db31e59881752c5a60aa1e69e3e57b701c7c03a79be4ba60f19d35bb"
+    },
+    {
+      "m": 12,
+      "n": 15,
+      "word": 2,
+      "pins": 112,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "7": 8,
+        "2": 72
+      },
+      "nodes": 354,
+      "counts_sha256": "51b6f87c223a07b8825d3d2c2f96f96c5498f6ec960075eda50671d03ee73b99"
+    },
+    {
+      "m": 12,
+      "n": 15,
+      "word": 3,
+      "pins": 112,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "2": 72,
+        "7": 8
+      },
+      "nodes": 355,
+      "counts_sha256": "6bba25cc3a2283760f3c4b3b31dd0b5501ee57a0330210698e563f7c2d745030"
+    },
+    {
+      "m": 12,
+      "n": 15,
+      "word": 4,
+      "pins": 112,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "7": 8,
+        "2": 72
+      },
+      "nodes": 354,
+      "counts_sha256": "aa7b222781aa0f09847482f00f3fd89bee12618324cf3bb2ba2d5a9ce8375211"
+    },
+    {
+      "m": 12,
+      "n": 15,
+      "word": 5,
+      "pins": 112,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "2": 72,
+        "7": 8
+      },
+      "nodes": 355,
+      "counts_sha256": "453226cfed5f111ac6eabd806c87a6d9dc3fd2c69444cf68096f9e9f175ad233"
+    },
+    {
+      "m": 12,
+      "n": 15,
+      "word": 6,
+      "pins": 112,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "7": 8,
+        "2": 72
+      },
+      "nodes": 355,
+      "counts_sha256": "52c925d590e9446542a1af848e79a4c2102d2377d0475c322d9b9a8ed051ae7c"
+    },
+    {
+      "m": 12,
+      "n": 15,
+      "word": 7,
+      "pins": 112,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "2": 72,
+        "7": 8
+      },
+      "nodes": 356,
+      "counts_sha256": "28811b46c3872f5c88f7135a26c87e28fc8800dc704239936a8b240e5db1e3d4"
+    },
+    {
+      "m": 12,
+      "n": 15,
+      "word": 8,
+      "pins": 112,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "7": 8,
+        "2": 72
+      },
+      "nodes": 354,
+      "counts_sha256": "87f4f2666bccf93cc598cbae695dc5a5bee35d042b2f9b2c4f6837bd6ff29477"
+    },
+    {
+      "m": 12,
+      "n": 15,
+      "word": 9,
+      "pins": 112,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "2": 72,
+        "7": 8
+      },
+      "nodes": 355,
+      "counts_sha256": "d9e4c6fd4f80703c2f3bbf0351968e46c68f57834d765613598f43c1affff1fc"
+    },
+    {
+      "m": 12,
+      "n": 15,
+      "word": 10,
+      "pins": 112,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "7": 8,
+        "2": 72
+      },
+      "nodes": 355,
+      "counts_sha256": "a23d8e8254ee42e539a156b3f7b4600a23efdf1dfe0d68f967ecbb227610f7b4"
+    },
+    {
+      "m": 12,
+      "n": 15,
+      "word": 11,
+      "pins": 112,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "2": 72,
+        "7": 8
+      },
+      "nodes": 356,
+      "counts_sha256": "4761ecb5d51a51f3827d39c0bca1ef84aafd93ae018d3fd3b247e583b851d48a"
+    },
+    {
+      "m": 12,
+      "n": 15,
+      "word": 12,
+      "pins": 112,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "7": 8,
+        "2": 72
+      },
+      "nodes": 355,
+      "counts_sha256": "a452c5fca947218739fc7c2620e1c701d20dd967545736110183cfae992949c7"
+    },
+    {
+      "m": 12,
+      "n": 15,
+      "word": 13,
+      "pins": 112,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "2": 72,
+        "7": 8
+      },
+      "nodes": 356,
+      "counts_sha256": "392573a2d8753973db1fd554bd1af664861df6971669cc323d64a91e4fe794e0"
+    },
+    {
+      "m": 12,
+      "n": 15,
+      "word": 14,
+      "pins": 112,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "7": 8,
+        "2": 72
+      },
+      "nodes": 356,
+      "counts_sha256": "9207141dedca3bac65850fc77b8ac7836651c7d2821f586fd9abcab1c3b54ca7"
+    },
+    {
+      "m": 12,
+      "n": 15,
+      "word": 15,
+      "pins": 112,
+      "full": 0,
+      "histogram": {
+        "1": 32,
+        "2": 72,
+        "7": 8
+      },
+      "nodes": 357,
+      "counts_sha256": "ee603613a6700539f19e67e7e2a127b89c527c324e34a9b58140da8034289bf3"
+    },
+    {
+      "m": 14,
+      "n": 15,
+      "word": 0,
+      "pins": 132,
+      "full": 0,
+      "histogram": {
+        "1": 36,
+        "7": 8,
+        "2": 88
+      },
+      "nodes": 405,
+      "counts_sha256": "8069393cc5672f70f930e4e0e119c91ec44230186ad0c0ee902021c60ff99628"
+    },
+    {
+      "m": 14,
+      "n": 15,
+      "word": 1,
+      "pins": 132,
+      "full": 0,
+      "histogram": {
+        "1": 36,
+        "2": 88,
+        "7": 8
+      },
+      "nodes": 406,
+      "counts_sha256": "5e3cb4c64d88fcf3610300551a164758782906ad85c00be2401145d59f371111"
+    },
+    {
+      "m": 14,
+      "n": 15,
+      "word": 2,
+      "pins": 132,
+      "full": 0,
+      "histogram": {
+        "1": 36,
+        "7": 8,
+        "2": 88
+      },
+      "nodes": 406,
+      "counts_sha256": "760affcd6bbc09d0b1ad428507ecda6f459e605cab54c0c40923c4ca4d1ecae9"
+    },
+    {
+      "m": 14,
+      "n": 15,
+      "word": 3,
+      "pins": 132,
+      "full": 0,
+      "histogram": {
+        "1": 36,
+        "2": 88,
+        "7": 8
+      },
+      "nodes": 407,
+      "counts_sha256": "0160d33615286d7dd004a5d352d4657107b1cf6943d086dbc2968270daa82149"
+    },
+    {
+      "m": 14,
+      "n": 15,
+      "word": 4,
+      "pins": 132,
+      "full": 0,
+      "histogram": {
+        "1": 36,
+        "7": 8,
+        "2": 88
+      },
+      "nodes": 406,
+      "counts_sha256": "dc1394959e559ae6177eacd9301ffeb6b8478cc2aea855bce87990f9672f20f6"
+    },
+    {
+      "m": 14,
+      "n": 15,
+      "word": 5,
+      "pins": 132,
+      "full": 0,
+      "histogram": {
+        "1": 36,
+        "2": 88,
+        "7": 8
+      },
+      "nodes": 407,
+      "counts_sha256": "7c85cc06741a2ccdb79b3a265ee9989b9d5ca884004153e6f6446283daa78b95"
+    },
+    {
+      "m": 14,
+      "n": 15,
+      "word": 6,
+      "pins": 132,
+      "full": 0,
+      "histogram": {
+        "1": 36,
+        "7": 8,
+        "2": 88
+      },
+      "nodes": 407,
+      "counts_sha256": "ad432c911f99e40d127d4a938a53471b52257ee45ef20371d3e29830a791c59b"
+    },
+    {
+      "m": 14,
+      "n": 15,
+      "word": 7,
+      "pins": 132,
+      "full": 0,
+      "histogram": {
+        "1": 36,
+        "2": 88,
+        "7": 8
+      },
+      "nodes": 408,
+      "counts_sha256": "22b5a487d1e9906bbdf43f94d5eb398e2d8ea53ea49acd64a5738c3e3c12fc74"
+    },
+    {
+      "m": 14,
+      "n": 15,
+      "word": 8,
+      "pins": 132,
+      "full": 0,
+      "histogram": {
+        "1": 36,
+        "7": 8,
+        "2": 88
+      },
+      "nodes": 406,
+      "counts_sha256": "2effc6e2b9f63dfa73ada4a84f9d10c41ce6b8d8fa5c3313e337b158fffa53df"
+    },
+    {
+      "m": 14,
+      "n": 15,
+      "word": 9,
+      "pins": 132,
+      "full": 0,
+      "histogram": {
+        "1": 36,
+        "2": 88,
+        "7": 8
+      },
+      "nodes": 407,
+      "counts_sha256": "cf9a1bfc73c5be49192ebc05a9fc27a203e6663cebb80b8f388cb51b9b982ede"
+    },
+    {
+      "m": 14,
+      "n": 15,
+      "word": 10,
+      "pins": 132,
+      "full": 0,
+      "histogram": {
+        "1": 36,
+        "7": 8,
+        "2": 88
+      },
+      "nodes": 407,
+      "counts_sha256": "6b81ef85d38463bff3cbc8d98ba3df6629297003c811e0c26106e3947e255949"
+    },
+    {
+      "m": 14,
+      "n": 15,
+      "word": 11,
+      "pins": 132,
+      "full": 0,
+      "histogram": {
+        "1": 36,
+        "2": 88,
+        "7": 8
+      },
+      "nodes": 408,
+      "counts_sha256": "14c74c7151d0864d7af253bae4c57cb763402653fd347438f47199376d106da5"
+    },
+    {
+      "m": 14,
+      "n": 15,
+      "word": 12,
+      "pins": 132,
+      "full": 0,
+      "histogram": {
+        "1": 36,
+        "7": 8,
+        "2": 88
+      },
+      "nodes": 407,
+      "counts_sha256": "6f092321fe7f7130f62b5d89db7b5f49ac47cbbe1ffb204ecafa2aaea39a61a7"
+    },
+    {
+      "m": 14,
+      "n": 15,
+      "word": 13,
+      "pins": 132,
+      "full": 0,
+      "histogram": {
+        "1": 36,
+        "2": 88,
+        "7": 8
+      },
+      "nodes": 408,
+      "counts_sha256": "8d78fc2d03496296e614542fa0cbf6afb176e7e45fcb8a18e3a7663b752eeab7"
+    },
+    {
+      "m": 14,
+      "n": 15,
+      "word": 14,
+      "pins": 132,
+      "full": 0,
+      "histogram": {
+        "1": 36,
+        "7": 8,
+        "2": 88
+      },
+      "nodes": 408,
+      "counts_sha256": "71735b3433432acf060af6350682f5f106fc41ab3a8dcce300ff39deb80225a1"
+    },
+    {
+      "m": 14,
+      "n": 15,
+      "word": 15,
+      "pins": 132,
+      "full": 0,
+      "histogram": {
+        "1": 36,
+        "2": 88,
+        "7": 8
+      },
+      "nodes": 409,
+      "counts_sha256": "732f78e0bc5c5952be80b6836d21b2276b68f1756c8bf62eb011c8302a5cfbff"
+    },
+    {
+      "m": 16,
+      "n": 15,
+      "word": 0,
+      "pins": 152,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "7": 8,
+        "2": 104
+      },
+      "nodes": 457,
+      "counts_sha256": "31dc9a4ea7c93014849e826413ac0c13a4be81be4e02c4e122258339032ef29d"
+    },
+    {
+      "m": 16,
+      "n": 15,
+      "word": 1,
+      "pins": 152,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "2": 104,
+        "7": 8
+      },
+      "nodes": 458,
+      "counts_sha256": "2361817c7c7b7962342d80d1c6d001594cd6287ee625c4c133030b439dcbd5ed"
+    },
+    {
+      "m": 16,
+      "n": 15,
+      "word": 2,
+      "pins": 152,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "7": 8,
+        "2": 104
+      },
+      "nodes": 458,
+      "counts_sha256": "25b67eb7636299a58b7c5a147150f07813385bac0887e5ca22142ecb195ae758"
+    },
+    {
+      "m": 16,
+      "n": 15,
+      "word": 3,
+      "pins": 152,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "2": 104,
+        "7": 8
+      },
+      "nodes": 459,
+      "counts_sha256": "1ef7dfd1e5078d0ecf061ae8760f9f4f0f9fdfff7f92c1beaaf4010d4ccf56d7"
+    },
+    {
+      "m": 16,
+      "n": 15,
+      "word": 4,
+      "pins": 152,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "7": 8,
+        "2": 104
+      },
+      "nodes": 458,
+      "counts_sha256": "84e94fc3f40e29b34fbbb7a18618e6f04a319106ec902f63c483423889b035a1"
+    },
+    {
+      "m": 16,
+      "n": 15,
+      "word": 5,
+      "pins": 152,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "2": 104,
+        "7": 8
+      },
+      "nodes": 459,
+      "counts_sha256": "4e81d60025503f07a2608a77167c77069dc76373131c1d5103621de480e6390a"
+    },
+    {
+      "m": 16,
+      "n": 15,
+      "word": 6,
+      "pins": 152,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "7": 8,
+        "2": 104
+      },
+      "nodes": 459,
+      "counts_sha256": "7ff4a325e6fe303cc3a171d6e483416f0484ee207fceb2714ba03b0fe7d1b977"
+    },
+    {
+      "m": 16,
+      "n": 15,
+      "word": 7,
+      "pins": 152,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "2": 104,
+        "7": 8
+      },
+      "nodes": 460,
+      "counts_sha256": "dc0f602c312cdf5e4f3280d22a8b676ae29ee7a26ee432ef4f788be75d7c8aa9"
+    },
+    {
+      "m": 16,
+      "n": 15,
+      "word": 8,
+      "pins": 152,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "7": 8,
+        "2": 104
+      },
+      "nodes": 458,
+      "counts_sha256": "79bb986eba335664887cfa2f95ca8f9f678064f3332cae6075350b9461de7fed"
+    },
+    {
+      "m": 16,
+      "n": 15,
+      "word": 9,
+      "pins": 152,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "2": 104,
+        "7": 8
+      },
+      "nodes": 459,
+      "counts_sha256": "928e63042bb3bdbff5fb009b21f3de5ebd6a4908b84d778df9963176e243a0d0"
+    },
+    {
+      "m": 16,
+      "n": 15,
+      "word": 10,
+      "pins": 152,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "7": 8,
+        "2": 104
+      },
+      "nodes": 459,
+      "counts_sha256": "6f9bb6c6d285b658d3f1ceda364ead828258893a89906b41a15f6bce4067d8ec"
+    },
+    {
+      "m": 16,
+      "n": 15,
+      "word": 11,
+      "pins": 152,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "2": 104,
+        "7": 8
+      },
+      "nodes": 460,
+      "counts_sha256": "f2d1ab5c67465909c888c7bf557b66e7d9d041859eed0482e65732c91b16a5bd"
+    },
+    {
+      "m": 16,
+      "n": 15,
+      "word": 12,
+      "pins": 152,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "7": 8,
+        "2": 104
+      },
+      "nodes": 459,
+      "counts_sha256": "05eeb2b2347351db5e6c30758b2719ceabbce93c900379b7d4b0faf800f34641"
+    },
+    {
+      "m": 16,
+      "n": 15,
+      "word": 13,
+      "pins": 152,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "2": 104,
+        "7": 8
+      },
+      "nodes": 460,
+      "counts_sha256": "f33ea9eed5e1f433d3e0d5db3c73ffe14ecb456c54f744a39e7be0fe822691e2"
+    },
+    {
+      "m": 16,
+      "n": 15,
+      "word": 14,
+      "pins": 152,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "7": 8,
+        "2": 104
+      },
+      "nodes": 460,
+      "counts_sha256": "591a239da53c8cf76ba7faf6f77cf457282e9234d72833d8e221540c3d753551"
+    },
+    {
+      "m": 16,
+      "n": 15,
+      "word": 15,
+      "pins": 152,
+      "full": 0,
+      "histogram": {
+        "1": 40,
+        "2": 104,
+        "7": 8
+      },
+      "nodes": 461,
+      "counts_sha256": "b7994591c9a7a845573558eb6de4351918aae2e600c2259ff341bb821c2e7992"
+    },
+    {
+      "m": 18,
+      "n": 15,
+      "word": 0,
+      "pins": 172,
+      "full": 0,
+      "histogram": {
+        "1": 44,
+        "7": 8,
+        "2": 120
+      },
+      "nodes": 509,
+      "counts_sha256": "50c6e2ae765e907af58acb2ec7b81526823991e4d9a9891c8b69d0eeb4bdaf61"
+    },
+    {
+      "m": 18,
+      "n": 15,
+      "word": 1,
+      "pins": 172,
+      "full": 0,
+      "histogram": {
+        "1": 44,
+        "2": 120,
+        "7": 8
+      },
+      "nodes": 510,
+      "counts_sha256": "91369d085d28527bb105f1fa5f0c7582260c8b1bbcdb70fdb054152abf14633d"
+    },
+    {
+      "m": 18,
+      "n": 15,
+      "word": 2,
+      "pins": 172,
+      "full": 0,
+      "histogram": {
+        "1": 44,
+        "7": 8,
+        "2": 120
+      },
+      "nodes": 510,
+      "counts_sha256": "8d209f2228aa67d6a154993b14b89f748d8c562f7954a272215f5828e092bf35"
+    },
+    {
+      "m": 18,
+      "n": 15,
+      "word": 3,
+      "pins": 172,
+      "full": 0,
+      "histogram": {
+        "1": 44,
+        "2": 120,
+        "7": 8
+      },
+      "nodes": 511,
+      "counts_sha256": "90b25f348964513e17ce7d0fd4d55af772919d640112e3d3245df20c9b66348f"
+    },
+    {
+      "m": 18,
+      "n": 15,
+      "word": 4,
+      "pins": 172,
+      "full": 0,
+      "histogram": {
+        "1": 44,
+        "7": 8,
+        "2": 120
+      },
+      "nodes": 510,
+      "counts_sha256": "72b19e294cdadc3e12cabf6023a5300484119c0762cb5ca124ed304823bc6817"
+    },
+    {
+      "m": 18,
+      "n": 15,
+      "word": 5,
+      "pins": 172,
+      "full": 0,
+      "histogram": {
+        "1": 44,
+        "2": 120,
+        "7": 8
+      },
+      "nodes": 511,
+      "counts_sha256": "85cebf2215200b9f5c8ab09dc7815e494dc987e7b7be29751bec4bf51f8166f1"
+    },
+    {
+      "m": 18,
+      "n": 15,
+      "word": 6,
+      "pins": 172,
+      "full": 0,
+      "histogram": {
+        "1": 44,
+        "7": 8,
+        "2": 120
+      },
+      "nodes": 511,
+      "counts_sha256": "a39f903a839cf17e86922b5fd5357b4cce1006f14e3daf18eacc2458fba3a7f0"
+    },
+    {
+      "m": 18,
+      "n": 15,
+      "word": 7,
+      "pins": 172,
+      "full": 0,
+      "histogram": {
+        "1": 44,
+        "2": 120,
+        "7": 8
+      },
+      "nodes": 512,
+      "counts_sha256": "a424b69c140edcc5d6f9515bb6cbd32f1e6459284ff5da9a49298bf7b216b527"
+    },
+    {
+      "m": 18,
+      "n": 15,
+      "word": 8,
+      "pins": 172,
+      "full": 0,
+      "histogram": {
+        "1": 44,
+        "7": 8,
+        "2": 120
+      },
+      "nodes": 510,
+      "counts_sha256": "19653df3349aa0ab0f8630d7b14c514070358ee02e98c251440a3886a15ade5b"
+    },
+    {
+      "m": 18,
+      "n": 15,
+      "word": 9,
+      "pins": 172,
+      "full": 0,
+      "histogram": {
+        "1": 44,
+        "2": 120,
+        "7": 8
+      },
+      "nodes": 511,
+      "counts_sha256": "e2f04039397fdca77db8c35aa5165f7d0fdfc9f44a8ef495f9ed5465e300ce8a"
+    },
+    {
+      "m": 18,
+      "n": 15,
+      "word": 10,
+      "pins": 172,
+      "full": 0,
+      "histogram": {
+        "1": 44,
+        "7": 8,
+        "2": 120
+      },
+      "nodes": 511,
+      "counts_sha256": "ca44fdeec6a75883c2aaea133b42a81d959e21ba33d7ca0f224bd05b48e14809"
+    },
+    {
+      "m": 18,
+      "n": 15,
+      "word": 11,
+      "pins": 172,
+      "full": 0,
+      "histogram": {
+        "1": 44,
+        "2": 120,
+        "7": 8
+      },
+      "nodes": 512,
+      "counts_sha256": "e409b93e09c353309c138ea529f78c57e5774751fc567e91165c7e2e293f1558"
+    },
+    {
+      "m": 18,
+      "n": 15,
+      "word": 12,
+      "pins": 172,
+      "full": 0,
+      "histogram": {
+        "1": 44,
+        "7": 8,
+        "2": 120
+      },
+      "nodes": 511,
+      "counts_sha256": "13d9957e73527de9cb4b207feb88a1e218ddd27a66b4271486f8058269e37cea"
+    },
+    {
+      "m": 18,
+      "n": 15,
+      "word": 13,
+      "pins": 172,
+      "full": 0,
+      "histogram": {
+        "1": 44,
+        "2": 120,
+        "7": 8
+      },
+      "nodes": 512,
+      "counts_sha256": "d9e89cd18422e71046a1ac6e2ec1da9c9ebb1ac5ab8fb2cd589c27f25dcdd8f5"
+    },
+    {
+      "m": 18,
+      "n": 15,
+      "word": 14,
+      "pins": 172,
+      "full": 0,
+      "histogram": {
+        "1": 44,
+        "7": 8,
+        "2": 120
+      },
+      "nodes": 512,
+      "counts_sha256": "8ed70e773391aa122ecd96fa023fc6374bcaa311f6b6d200119b6ab3fbf0e35b"
+    },
+    {
+      "m": 18,
+      "n": 15,
+      "word": 15,
+      "pins": 172,
+      "full": 0,
+      "histogram": {
+        "1": 44,
+        "2": 120,
+        "7": 8
+      },
+      "nodes": 513,
+      "counts_sha256": "4cb02e3874ccccc5ae9194e51df69adc613ea772fd4d2ea00558d3013c0557ce"
+    },
+    {
+      "m": 20,
+      "n": 15,
+      "word": 0,
+      "pins": 192,
+      "full": 0,
+      "histogram": {
+        "1": 48,
+        "7": 8,
+        "2": 136
+      },
+      "nodes": 561,
+      "counts_sha256": "46e9ca316860fca3f11842059000a95ad729a68dbdcda1b7601936a471323763"
+    },
+    {
+      "m": 20,
+      "n": 15,
+      "word": 1,
+      "pins": 192,
+      "full": 0,
+      "histogram": {
+        "1": 48,
+        "2": 136,
+        "7": 8
+      },
+      "nodes": 562,
+      "counts_sha256": "7599d120a53299684b755c5d2d51961636a5ee3772904bddd8732190ed3a5bc7"
+    },
+    {
+      "m": 20,
+      "n": 15,
+      "word": 2,
+      "pins": 192,
+      "full": 0,
+      "histogram": {
+        "1": 48,
+        "7": 8,
+        "2": 136
+      },
+      "nodes": 562,
+      "counts_sha256": "e09936c1c96ae741b45e1540e0cd29c216229606a521f25e0cab529fe18a7e54"
+    },
+    {
+      "m": 20,
+      "n": 15,
+      "word": 3,
+      "pins": 192,
+      "full": 0,
+      "histogram": {
+        "1": 48,
+        "2": 136,
+        "7": 8
+      },
+      "nodes": 563,
+      "counts_sha256": "eca54178bdfbfa1b862e31c5b722778915e3144e999168143c90a8f4e5d2d518"
+    },
+    {
+      "m": 20,
+      "n": 15,
+      "word": 4,
+      "pins": 192,
+      "full": 0,
+      "histogram": {
+        "1": 48,
+        "7": 8,
+        "2": 136
+      },
+      "nodes": 562,
+      "counts_sha256": "c66f11806ae705dd1adfef66e662269de45e595a0a7262ca638a963267bb5bd6"
+    },
+    {
+      "m": 20,
+      "n": 15,
+      "word": 5,
+      "pins": 192,
+      "full": 0,
+      "histogram": {
+        "1": 48,
+        "2": 136,
+        "7": 8
+      },
+      "nodes": 563,
+      "counts_sha256": "d457011187a15f52a603af932af6cf78a4e22185aec5eaef475df7d4bc069834"
+    },
+    {
+      "m": 20,
+      "n": 15,
+      "word": 6,
+      "pins": 192,
+      "full": 0,
+      "histogram": {
+        "1": 48,
+        "7": 8,
+        "2": 136
+      },
+      "nodes": 563,
+      "counts_sha256": "5fe618ee7d1f48ea5c05ace000a0d92e61f386e5e3c476895d400bb0ad1232f5"
+    },
+    {
+      "m": 20,
+      "n": 15,
+      "word": 7,
+      "pins": 192,
+      "full": 0,
+      "histogram": {
+        "1": 48,
+        "2": 136,
+        "7": 8
+      },
+      "nodes": 564,
+      "counts_sha256": "28aaa716430938f0b9599ecc643c3f14f0d1ca14c0f6e66f47f8300a08deb0e5"
+    },
+    {
+      "m": 20,
+      "n": 15,
+      "word": 8,
+      "pins": 192,
+      "full": 0,
+      "histogram": {
+        "1": 48,
+        "7": 8,
+        "2": 136
+      },
+      "nodes": 562,
+      "counts_sha256": "adeed77852b9eb64968c534673b15b4f65f44ca53155d64887d33d0f30851658"
+    },
+    {
+      "m": 20,
+      "n": 15,
+      "word": 9,
+      "pins": 192,
+      "full": 0,
+      "histogram": {
+        "1": 48,
+        "2": 136,
+        "7": 8
+      },
+      "nodes": 563,
+      "counts_sha256": "e6e792f75cd842801a1e9f30a525ef1da98dce46e62134bc9aab3ff10ddbd299"
+    },
+    {
+      "m": 20,
+      "n": 15,
+      "word": 10,
+      "pins": 192,
+      "full": 0,
+      "histogram": {
+        "1": 48,
+        "7": 8,
+        "2": 136
+      },
+      "nodes": 563,
+      "counts_sha256": "1d3f3e8beee60929d95318ea3a5e624210f699a70584865c81e1f6dea8fb26f8"
+    },
+    {
+      "m": 20,
+      "n": 15,
+      "word": 11,
+      "pins": 192,
+      "full": 0,
+      "histogram": {
+        "1": 48,
+        "2": 136,
+        "7": 8
+      },
+      "nodes": 564,
+      "counts_sha256": "0d9ad55eae06b0b49b242d5f11bde4c1e6d935ee1b0e7f73575787733ae0e423"
+    },
+    {
+      "m": 20,
+      "n": 15,
+      "word": 12,
+      "pins": 192,
+      "full": 0,
+      "histogram": {
+        "1": 48,
+        "7": 8,
+        "2": 136
+      },
+      "nodes": 563,
+      "counts_sha256": "ad2054a974ee51b9802c6f8801322c5427ffe65ec665ebcbb99c88564e33fed5"
+    },
+    {
+      "m": 20,
+      "n": 15,
+      "word": 13,
+      "pins": 192,
+      "full": 0,
+      "histogram": {
+        "1": 48,
+        "2": 136,
+        "7": 8
+      },
+      "nodes": 564,
+      "counts_sha256": "8b915b38b86f7943c6eff7cc006342a6670d356259828f4053f26d5c38898cc1"
+    },
+    {
+      "m": 20,
+      "n": 15,
+      "word": 14,
+      "pins": 192,
+      "full": 0,
+      "histogram": {
+        "1": 48,
+        "7": 8,
+        "2": 136
+      },
+      "nodes": 564,
+      "counts_sha256": "6ca1ebd1a4d06c3d28886c015401bc3faf5d807a9c723bbead623bc4d0d05df5"
+    },
+    {
+      "m": 20,
+      "n": 15,
+      "word": 15,
+      "pins": 192,
+      "full": 0,
+      "histogram": {
+        "1": 48,
+        "2": 136,
+        "7": 8
+      },
+      "nodes": 565,
+      "counts_sha256": "0ac4f4ce94eea446271a2400be46e88d923b89855ec8cbce8c88713e31f0a76a"
+    },
+    {
+      "m": 30,
+      "n": 15,
+      "word": 0,
+      "pins": 292,
+      "full": 0,
+      "histogram": {
+        "1": 68,
+        "7": 8,
+        "2": 216
+      },
+      "nodes": 821,
+      "counts_sha256": "7a330cb12aa5ccdbfa731dccaf92cda61b2230f02ef42b68f2aaa0ab9b3450fd"
+    },
+    {
+      "m": 30,
+      "n": 15,
+      "word": 1,
+      "pins": 292,
+      "full": 0,
+      "histogram": {
+        "1": 68,
+        "2": 216,
+        "7": 8
+      },
+      "nodes": 822,
+      "counts_sha256": "32b8e56c293a9919acc22fbcd43cee1362a7440de24b03046c1c6e732d82d3c6"
+    },
+    {
+      "m": 30,
+      "n": 15,
+      "word": 2,
+      "pins": 292,
+      "full": 0,
+      "histogram": {
+        "1": 68,
+        "7": 8,
+        "2": 216
+      },
+      "nodes": 822,
+      "counts_sha256": "ccf8f6e0b47ff291ebef0634c5f9c7d6fbe95d53fad36ca1b987e3d94bf87508"
+    },
+    {
+      "m": 30,
+      "n": 15,
+      "word": 3,
+      "pins": 292,
+      "full": 0,
+      "histogram": {
+        "1": 68,
+        "2": 216,
+        "7": 8
+      },
+      "nodes": 823,
+      "counts_sha256": "dca4b922abdbab680310edb26064868c4d8f709c539dbab5189d41921e4596c4"
+    },
+    {
+      "m": 30,
+      "n": 15,
+      "word": 4,
+      "pins": 292,
+      "full": 0,
+      "histogram": {
+        "1": 68,
+        "7": 8,
+        "2": 216
+      },
+      "nodes": 822,
+      "counts_sha256": "4584c09f01ac86b6bc9d205d41d402ecd8791e2541e2f75d2dc8020eb81ebeb3"
+    },
+    {
+      "m": 30,
+      "n": 15,
+      "word": 5,
+      "pins": 292,
+      "full": 0,
+      "histogram": {
+        "1": 68,
+        "2": 216,
+        "7": 8
+      },
+      "nodes": 823,
+      "counts_sha256": "c9b58a58d641a68d60ecb9a3fa014bc9c0b54e2765287cc43d7496c52fca470e"
+    },
+    {
+      "m": 30,
+      "n": 15,
+      "word": 6,
+      "pins": 292,
+      "full": 0,
+      "histogram": {
+        "1": 68,
+        "7": 8,
+        "2": 216
+      },
+      "nodes": 823,
+      "counts_sha256": "62dd642a5a8be740c316f5d4d811f5b5ba0ca85b027fd113a73d8cf8236a8d68"
+    },
+    {
+      "m": 30,
+      "n": 15,
+      "word": 7,
+      "pins": 292,
+      "full": 0,
+      "histogram": {
+        "1": 68,
+        "2": 216,
+        "7": 8
+      },
+      "nodes": 824,
+      "counts_sha256": "f0b0244d0c80a9d93de8c92038b474bda3f498a3c80433286279ba2efb42244f"
+    },
+    {
+      "m": 30,
+      "n": 15,
+      "word": 8,
+      "pins": 292,
+      "full": 0,
+      "histogram": {
+        "1": 68,
+        "7": 8,
+        "2": 216
+      },
+      "nodes": 822,
+      "counts_sha256": "e1122588ebaa0d035ddac1cb049a4372fcc1888110797eba8b9305eb9b363990"
+    },
+    {
+      "m": 30,
+      "n": 15,
+      "word": 9,
+      "pins": 292,
+      "full": 0,
+      "histogram": {
+        "1": 68,
+        "2": 216,
+        "7": 8
+      },
+      "nodes": 823,
+      "counts_sha256": "2640f9322d1eaedf454648c398b499f7c7812c30504c01665690009798c9b837"
+    },
+    {
+      "m": 30,
+      "n": 15,
+      "word": 10,
+      "pins": 292,
+      "full": 0,
+      "histogram": {
+        "1": 68,
+        "7": 8,
+        "2": 216
+      },
+      "nodes": 823,
+      "counts_sha256": "1fd455dd7806909a20acecec89000f85cab1320f51652621eef887241572a5e1"
+    },
+    {
+      "m": 30,
+      "n": 15,
+      "word": 11,
+      "pins": 292,
+      "full": 0,
+      "histogram": {
+        "1": 68,
+        "2": 216,
+        "7": 8
+      },
+      "nodes": 824,
+      "counts_sha256": "89b3dc68fdaff025105dd955cd66d94f60d3c9fc9d204aa8d855a8f02d772476"
+    },
+    {
+      "m": 30,
+      "n": 15,
+      "word": 12,
+      "pins": 292,
+      "full": 0,
+      "histogram": {
+        "1": 68,
+        "7": 8,
+        "2": 216
+      },
+      "nodes": 823,
+      "counts_sha256": "fc87451a7c9c787569a4240d21dcb3c8202bbad034cd129254c98b5d27fe0527"
+    },
+    {
+      "m": 30,
+      "n": 15,
+      "word": 13,
+      "pins": 292,
+      "full": 0,
+      "histogram": {
+        "1": 68,
+        "2": 216,
+        "7": 8
+      },
+      "nodes": 824,
+      "counts_sha256": "12dd54b2c9c30afa1d5897f217928ef0cd4a168ec210aaccdcece92aff4bb623"
+    },
+    {
+      "m": 30,
+      "n": 15,
+      "word": 14,
+      "pins": 292,
+      "full": 0,
+      "histogram": {
+        "1": 68,
+        "7": 8,
+        "2": 216
+      },
+      "nodes": 824,
+      "counts_sha256": "5a053e3c24c162e122022f500b01c1a7d4d7f197e49ddb8df5db9e1abf71bea7"
+    },
+    {
+      "m": 30,
+      "n": 15,
+      "word": 15,
+      "pins": 292,
+      "full": 0,
+      "histogram": {
+        "1": 68,
+        "2": 216,
+        "7": 8
+      },
+      "nodes": 825,
+      "counts_sha256": "3c4e89a0ac09d58515e5b027ba99683b9b18325923f6a5ef8225369649079e27"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 0,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "7": 10,
+        "2": 130
+      },
+      "nodes": 563,
+      "counts_sha256": "366a588410e6a3efb71ce231a130b6383e07097405ff08ae9538dd878b106df9"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 1,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "2": 130,
+        "7": 10
+      },
+      "nodes": 564,
+      "counts_sha256": "1472932a26bafe5b4d93b5edbddb126f2c975e57e76f0bd1fa1aa6ede8958597"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 2,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "7": 10,
+        "2": 130
+      },
+      "nodes": 564,
+      "counts_sha256": "758576784f6e994e9e111691f274cf542ebf3bbf538b870b90434b11e85fa435"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 3,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "2": 130,
+        "7": 10
+      },
+      "nodes": 565,
+      "counts_sha256": "695e73fac7ed8f4383e201b1e5bf4f9e73bff3e77bf83fff86d64ff41ede1b74"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 4,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "7": 10,
+        "2": 130
+      },
+      "nodes": 564,
+      "counts_sha256": "4bb974d5e79b3f4a62e682215d56a41b46dd56c0180daed8cc2402224ca4d218"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 5,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "2": 130,
+        "7": 10
+      },
+      "nodes": 565,
+      "counts_sha256": "c4174f66b4ef89f37303dda7472dbe838c93a88db45841bc30dade2d491af4d5"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 6,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "7": 10,
+        "2": 130
+      },
+      "nodes": 565,
+      "counts_sha256": "96f4c79c31ed19c568aafa0d921ff4f989ce51151bdb9918ccd57bd70e950476"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 7,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "2": 130,
+        "7": 10
+      },
+      "nodes": 566,
+      "counts_sha256": "84afd864cc71d38b82750e6472abea2938560edc48959e2a03ab73dfe37aa706"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 8,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "7": 10,
+        "2": 130
+      },
+      "nodes": 564,
+      "counts_sha256": "6425cd16e2d4c63323810be38e8baca09e8395ad483859ab9232ea5423fe160b"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 9,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "2": 130,
+        "7": 10
+      },
+      "nodes": 565,
+      "counts_sha256": "af7d720217915114522d44738a05f1cb48a8cd02bb7a24fc58fb6db6eae0fa9d"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 10,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "7": 10,
+        "2": 130
+      },
+      "nodes": 565,
+      "counts_sha256": "fe67a7b84a96308ea455307691ac233f32f938288af9a185784aa80fa03d46d0"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 11,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "2": 130,
+        "7": 10
+      },
+      "nodes": 566,
+      "counts_sha256": "e7263c186cb573eae361165b8d059181512654aa6bad5094e52a10d4197ae6ba"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 12,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "7": 10,
+        "2": 130
+      },
+      "nodes": 565,
+      "counts_sha256": "25dce9ad800f1a5880a57b2eb6e5519a8811e029bccc4fb00605be58716f20c3"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 13,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "2": 130,
+        "7": 10
+      },
+      "nodes": 566,
+      "counts_sha256": "0492bfaaea82a6aa00e5d9da1596cff65fca313c37734a9c76f361066323b2c2"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 14,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "7": 10,
+        "2": 130
+      },
+      "nodes": 566,
+      "counts_sha256": "b862fd311a822e1ea1b4b04796b4f923e1d54c2b0b8c17e5ecd4c14b3ba66848"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 15,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "2": 130,
+        "7": 10
+      },
+      "nodes": 567,
+      "counts_sha256": "6e90142af8911d3d38802b4e933c8cd038887720300d675a52767ce43b63c0d5"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 16,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "7": 10,
+        "2": 130
+      },
+      "nodes": 564,
+      "counts_sha256": "8cda8e14d0b1a712349b44912f2a1c3fdcf99dc31fa9a89071cd3b3cd78dd55b"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 17,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "2": 130,
+        "7": 10
+      },
+      "nodes": 565,
+      "counts_sha256": "860952934d60e440eba98d66ea219522f917540a6bb55ead67d934b189496e98"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 18,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "7": 10,
+        "2": 130
+      },
+      "nodes": 565,
+      "counts_sha256": "b0c396ecfcd1e5d2b7d89ef172854ed0c6b7248e0e4f7d4420f62a32916c0d5e"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 19,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "2": 130,
+        "7": 10
+      },
+      "nodes": 566,
+      "counts_sha256": "42f468d1a3f084234fefb77f6d2d2d826da49f61110b81304747c629e72af3b8"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 20,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "7": 10,
+        "2": 130
+      },
+      "nodes": 565,
+      "counts_sha256": "b9502fd04635a0f30a747dff90b083a380e0827944267228f3a5b746551c67ea"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 21,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "2": 130,
+        "7": 10
+      },
+      "nodes": 566,
+      "counts_sha256": "876f9a7d5bd1b578c81c280abcdf612209c52d760b470bde9d3927df8277995a"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 22,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "7": 10,
+        "2": 130
+      },
+      "nodes": 566,
+      "counts_sha256": "03e04f225e3d4ca087aeeff0e53c6927b8514b07c60e53276c5db4f6af1a5139"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 23,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "2": 130,
+        "7": 10
+      },
+      "nodes": 567,
+      "counts_sha256": "a2047f5fad21b8f2116c4cbb571b6488a2e7a7582545f6302277351c4b394adb"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 24,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "7": 10,
+        "2": 130
+      },
+      "nodes": 565,
+      "counts_sha256": "cd1862607bf03741ef2fa62f0074f83de9fb9fb5baab03f9d36550d8ee1fb948"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 25,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "2": 130,
+        "7": 10
+      },
+      "nodes": 566,
+      "counts_sha256": "4ecafc96acb09a27788178a41814b6033ba7333ae79259fa94fd02ea0f750b3c"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 26,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "7": 10,
+        "2": 130
+      },
+      "nodes": 566,
+      "counts_sha256": "ceb4d027c87911a85551a889b76bbe52bbb9e373ad082f6a9e10d31c589900a3"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 27,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "2": 130,
+        "7": 10
+      },
+      "nodes": 567,
+      "counts_sha256": "6a52374011169d299f9eb3e9f6dd8ea647aebb150d925121194298640cc3817f"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 28,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "7": 10,
+        "2": 130
+      },
+      "nodes": 566,
+      "counts_sha256": "a8ad4c6a5fc947cee00b6ea48b6fbeb1c2c37d0fcc23154cc35baa89aaf5cf7c"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 29,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "2": 130,
+        "7": 10
+      },
+      "nodes": 567,
+      "counts_sha256": "900a4e89a093e2ac34a0b53049f3643786e845312655986d8357620d7c1e0be0"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 30,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "7": 10,
+        "2": 130
+      },
+      "nodes": 567,
+      "counts_sha256": "6a9315f8966b62277aac93e55e218d4dd6290e00974c36371ce5091939be56cd"
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "word": 31,
+      "pins": 182,
+      "full": 0,
+      "histogram": {
+        "1": 42,
+        "2": 130,
+        "7": 10
+      },
+      "nodes": 568,
+      "counts_sha256": "05e8dac220e90457bc2b167cd8b3620b5d9f955a5e4ff79b904da3375192630d"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 0,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "7": 10,
+        "2": 150
+      },
+      "nodes": 627,
+      "counts_sha256": "16a04ac2034d24bbb3b2d6d14a9f46b8cf9e696ebf2f8e1b86be46ca5ef8ba53"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 1,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "2": 150,
+        "7": 10
+      },
+      "nodes": 628,
+      "counts_sha256": "b5deeae58d3f8fa53e8dd638f05fd774ab84ff4041a2767e38c32ac49db2bdf4"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 2,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "7": 10,
+        "2": 150
+      },
+      "nodes": 628,
+      "counts_sha256": "469bdfae838f2485a1f75e2613740079d608e796c7e0156f2fd3105e1555add9"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 3,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "2": 150,
+        "7": 10
+      },
+      "nodes": 629,
+      "counts_sha256": "9559facf3b0384ac80aec5d20d3e8120819c7de1b0ba56bf3b5d25db30fb215e"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 4,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "7": 10,
+        "2": 150
+      },
+      "nodes": 628,
+      "counts_sha256": "7814828663bf73c95b55b7a0d676b08709184b8b60383d32202b0efecd492f9d"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 5,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "2": 150,
+        "7": 10
+      },
+      "nodes": 629,
+      "counts_sha256": "12a71505e9f5524347b3255b2b9c9205670b1fa094e8fe6d04f60a4b31ba9b4d"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 6,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "7": 10,
+        "2": 150
+      },
+      "nodes": 629,
+      "counts_sha256": "07dbd86f3a68eb7517a5e09f4c3c396ecbff6c6a08ebdf60cc9417e129af9cf0"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 7,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "2": 150,
+        "7": 10
+      },
+      "nodes": 630,
+      "counts_sha256": "3fd46bc38e3800ade2f1bfd20c197be20065a107b87056f12cf589dc84025308"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 8,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "7": 10,
+        "2": 150
+      },
+      "nodes": 628,
+      "counts_sha256": "e91f5629c4e784477d1535ad556356e0a6c5913c070c317607808479f029afdc"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 9,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "2": 150,
+        "7": 10
+      },
+      "nodes": 629,
+      "counts_sha256": "e4a4972da734212423c6ee3c6ccc20af009c4a42caab98d5643b4036852c1055"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 10,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "7": 10,
+        "2": 150
+      },
+      "nodes": 629,
+      "counts_sha256": "ee0dcba033ae7c1e215052f5331314967eb0a1a55d3e04b9cd25487b2c9edbfc"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 11,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "2": 150,
+        "7": 10
+      },
+      "nodes": 630,
+      "counts_sha256": "37c9133993d46ddb2a1edfbab9df855a55fa4cafe6e5fee64f0c3c2b858caec4"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 12,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "7": 10,
+        "2": 150
+      },
+      "nodes": 629,
+      "counts_sha256": "f3e7cbaf608c33d740d129550d4282792adb9ee35108daff5af69ea733032d89"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 13,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "2": 150,
+        "7": 10
+      },
+      "nodes": 630,
+      "counts_sha256": "c916326130587e9f32ff231a569922ebc041a1444d19fcf6acbaf61136d5fd2d"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 14,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "7": 10,
+        "2": 150
+      },
+      "nodes": 630,
+      "counts_sha256": "5e4de254f35e20cd90ff4d7769c9f51bd5caeb592bd143b83bbadad494ab7c26"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 15,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "2": 150,
+        "7": 10
+      },
+      "nodes": 631,
+      "counts_sha256": "faf6cbb44f2e693eb98d11d9f5ef0798d7d97c598d81f2db958d808cdf768367"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 16,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "7": 10,
+        "2": 150
+      },
+      "nodes": 628,
+      "counts_sha256": "1889415d5929ea9db974fecd6ee3613811ebd229cb018b0348fe5cab39e5f7b5"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 17,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "2": 150,
+        "7": 10
+      },
+      "nodes": 629,
+      "counts_sha256": "1573087c6e8a1cba0042aae748bbd041ea1c249fdf3eef77855bbaa74c4c128f"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 18,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "7": 10,
+        "2": 150
+      },
+      "nodes": 629,
+      "counts_sha256": "06a5dfd396af9320a16da070fd1590320da5cea663345106f1324b72498f476b"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 19,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "2": 150,
+        "7": 10
+      },
+      "nodes": 630,
+      "counts_sha256": "4e4cad8c5944be5c05ca2c67a3073d7a4d6b6a5a8bb0ba4832e4fbf71c2f16a5"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 20,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "7": 10,
+        "2": 150
+      },
+      "nodes": 629,
+      "counts_sha256": "18f7ced95b1aabef3160c869ab18bad6d3a66d73fc245de883659460bd34c0a4"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 21,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "2": 150,
+        "7": 10
+      },
+      "nodes": 630,
+      "counts_sha256": "6c264a113aad86d65f8bf586f8e402f225c079af7f0fa6bf885aefb7349b9165"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 22,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "7": 10,
+        "2": 150
+      },
+      "nodes": 630,
+      "counts_sha256": "8e2d96ccb593457035e80c8d35ed6cc7e4dd17bee65dbcb498d73694a3d01366"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 23,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "2": 150,
+        "7": 10
+      },
+      "nodes": 631,
+      "counts_sha256": "04efc5101acffedc9aec888e0cb846ad54bdfeb6a1f405fc677f87510c80f8fd"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 24,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "7": 10,
+        "2": 150
+      },
+      "nodes": 629,
+      "counts_sha256": "7e662b3360c361790827307304c81116da650c17d741f4fb01ed4f32b1248d2e"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 25,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "2": 150,
+        "7": 10
+      },
+      "nodes": 630,
+      "counts_sha256": "2996ba9fded595d3e5b352bfddaa5f6422e4c7d0e0d235a306ee6d6cc3feef19"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 26,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "7": 10,
+        "2": 150
+      },
+      "nodes": 630,
+      "counts_sha256": "45d53f67f21bec9779b0cc951b8365de0bdc6b31c71611581758e724b47cb4f7"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 27,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "2": 150,
+        "7": 10
+      },
+      "nodes": 631,
+      "counts_sha256": "f6c568df38f9b5d6b291c0e834000ee3269a30121d3939c9077d8d9c3a813805"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 28,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "7": 10,
+        "2": 150
+      },
+      "nodes": 630,
+      "counts_sha256": "6cda29ca206eb330c89ba6b6be4484a5274c4f7fa5280720852deca2bdb11074"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 29,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "2": 150,
+        "7": 10
+      },
+      "nodes": 631,
+      "counts_sha256": "44cc20d2ac1bc47045286441058c355a79f6cca7460f81be1ebdfc1b7d2de173"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 30,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "7": 10,
+        "2": 150
+      },
+      "nodes": 631,
+      "counts_sha256": "50245cead6c8ab29ed01008773763e244d8298671590e4f66c204f8cb9b4e9cd"
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "word": 31,
+      "pins": 206,
+      "full": 0,
+      "histogram": {
+        "1": 46,
+        "2": 150,
+        "7": 10
+      },
+      "nodes": 632,
+      "counts_sha256": "73223076952b37e7efbffc48eb6ed7bde9927f0ffa8b154c502c3b3c60568cbe"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 0,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "7": 10,
+        "2": 170
+      },
+      "nodes": 691,
+      "counts_sha256": "8699ff88040adaff40cd0282317f721fbaa59d744da412af1919604d68f820b7"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 1,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "2": 170,
+        "7": 10
+      },
+      "nodes": 692,
+      "counts_sha256": "c5439ea43e06ef18d7caa99465c0290a9c5e19fe5c56cb24548f4186d448b766"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 2,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "7": 10,
+        "2": 170
+      },
+      "nodes": 692,
+      "counts_sha256": "404a8c63b838fbf4eb9b1114fe6ede073b9702293e52fc88e73d6df9ca01b0f5"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 3,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "2": 170,
+        "7": 10
+      },
+      "nodes": 693,
+      "counts_sha256": "fdaf058de7bf44df9569ce699de08d185733dc496a63c888b827caab2bf65ce5"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 4,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "7": 10,
+        "2": 170
+      },
+      "nodes": 692,
+      "counts_sha256": "99b17a9e45744779d9b6598d5d64236230a9b23f600e22da4e5be19d2e2d0bc5"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 5,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "2": 170,
+        "7": 10
+      },
+      "nodes": 693,
+      "counts_sha256": "e825a940be7e62214eaabf6240a570df94d46e24d81b68b8fcbd425749e6d525"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 6,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "7": 10,
+        "2": 170
+      },
+      "nodes": 693,
+      "counts_sha256": "3d3b2202c382d1dcd8eedd05495b34d2ca0f58e59c2f3f94e7b4d679490e216c"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 7,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "2": 170,
+        "7": 10
+      },
+      "nodes": 694,
+      "counts_sha256": "b00b6e08dc41b60ace68f2fd99586f5c5eb904e28f6ebd8ebb37d0dea18e9163"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 8,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "7": 10,
+        "2": 170
+      },
+      "nodes": 692,
+      "counts_sha256": "11917939749c55d895481f5867a1fbc13f53e6abbd068f3170f607c12523fb11"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 9,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "2": 170,
+        "7": 10
+      },
+      "nodes": 693,
+      "counts_sha256": "6596ba80046ef4b4034c60c06c71afe6d4ac12ed598693632dc17d46599557a9"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 10,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "7": 10,
+        "2": 170
+      },
+      "nodes": 693,
+      "counts_sha256": "9705094f8270a88ca18b0c30637602b108034557f7d3680dd5ae667bea96c60e"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 11,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "2": 170,
+        "7": 10
+      },
+      "nodes": 694,
+      "counts_sha256": "d666e19b3c373b23565e8d182f432094af335ccdf17c50dcafe511023da8870f"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 12,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "7": 10,
+        "2": 170
+      },
+      "nodes": 693,
+      "counts_sha256": "2ec01853357b8ad5faba32f3f32013a2a3ed97031fb4c04844d3f74508075d67"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 13,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "2": 170,
+        "7": 10
+      },
+      "nodes": 694,
+      "counts_sha256": "46ea7c658ed4e6d2af67218bd021d01f8d071cc6a0d80f2d1aa3de3f0dd2fa0c"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 14,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "7": 10,
+        "2": 170
+      },
+      "nodes": 694,
+      "counts_sha256": "b7b74ed9ca2ed37d78cb453dccc985d000aca2499e5d68e5cd5f9ecd023ea63f"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 15,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "2": 170,
+        "7": 10
+      },
+      "nodes": 695,
+      "counts_sha256": "ecf7b86418d31b7d42aa33ff4980251bcf04314ba9cab577cafa5da74019561c"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 16,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "7": 10,
+        "2": 170
+      },
+      "nodes": 692,
+      "counts_sha256": "1b173c782fdb1bb6423b602a53f7b470d8501d917fbc366fd327568f3491b45c"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 17,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "2": 170,
+        "7": 10
+      },
+      "nodes": 693,
+      "counts_sha256": "e3ad3ade8c0ad72f9b306430b1498cd2f29606e116e7f7c08295db151ee66c25"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 18,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "7": 10,
+        "2": 170
+      },
+      "nodes": 693,
+      "counts_sha256": "0c49f83ac1e083bf412f0c0b77a5834e0e7f48479ddfd870fab16a4d98290f2a"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 19,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "2": 170,
+        "7": 10
+      },
+      "nodes": 694,
+      "counts_sha256": "d3bf782d6c20541a1954f6e392f980e0d1523af9537b3510ebad827b4df3108d"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 20,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "7": 10,
+        "2": 170
+      },
+      "nodes": 693,
+      "counts_sha256": "000bd9dae81fbbac4dc2214dd40c9df1852c360e667558f97a78fc59358554ea"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 21,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "2": 170,
+        "7": 10
+      },
+      "nodes": 694,
+      "counts_sha256": "9b8676209222b54f749ec81b73e3bc79ea857a610a230a9c6d35096b2f6b8b36"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 22,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "7": 10,
+        "2": 170
+      },
+      "nodes": 694,
+      "counts_sha256": "7525f4cfbf4f850ad82be8bcf53d22e827300a48f9e89f0316a44276aa18909a"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 23,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "2": 170,
+        "7": 10
+      },
+      "nodes": 695,
+      "counts_sha256": "aab09d2019a862db900e051b3ccdb2a5f0d9d8acc7d4b4a8f659b7ec0d4d0b90"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 24,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "7": 10,
+        "2": 170
+      },
+      "nodes": 693,
+      "counts_sha256": "c33c84f3a7a2c4f8f1a47f4dc14b722c1546cd733df4264f1415e2f2c6da9c3c"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 25,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "2": 170,
+        "7": 10
+      },
+      "nodes": 694,
+      "counts_sha256": "a317612ec834cc0b719a275ef86435106db60ac9234dfbc41c605bc1fc5861fe"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 26,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "7": 10,
+        "2": 170
+      },
+      "nodes": 694,
+      "counts_sha256": "edc8ce332cb19022c6bd12665d014c258035d83fd0b73c40676b6394fde41869"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 27,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "2": 170,
+        "7": 10
+      },
+      "nodes": 695,
+      "counts_sha256": "52ac8e173332aa2e17bf7d40f1f32b98995c77a04110a9ca211d489dcd12e064"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 28,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "7": 10,
+        "2": 170
+      },
+      "nodes": 694,
+      "counts_sha256": "e4f0252bcb33259351d6f14c75a348cf6007aeac5ae674549781315b1b71125b"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 29,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "2": 170,
+        "7": 10
+      },
+      "nodes": 695,
+      "counts_sha256": "cb8803873c855d333a2113ec6f4ecaccbd63537e00d397e4daa9bdf32822ad77"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 30,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "7": 10,
+        "2": 170
+      },
+      "nodes": 695,
+      "counts_sha256": "a5fe5f5f78df382573eeed1acccc3fcb757624630120919243790cee1a17566c"
+    },
+    {
+      "m": 20,
+      "n": 18,
+      "word": 31,
+      "pins": 230,
+      "full": 0,
+      "histogram": {
+        "1": 50,
+        "2": 170,
+        "7": 10
+      },
+      "nodes": 696,
+      "counts_sha256": "8c7ac6d74906390b86cd1d653a13913e3cc6a7ef6c0e67c531c28df0577e5a0c"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 0,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 10,
+        "2": 190
+      },
+      "nodes": 755,
+      "counts_sha256": "cc86fea8dce6f736a02c90557c439111b9ba9ce5a91a47a326a4dace02b6884a"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 1,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 190,
+        "7": 10
+      },
+      "nodes": 756,
+      "counts_sha256": "8db642b64bd998ea47195b3bc18f8d851b34e741d2b0a7c271b85e51927756d6"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 2,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 10,
+        "2": 190
+      },
+      "nodes": 756,
+      "counts_sha256": "94162e50b82172b6ebdad3b1477ac74e31a24adbf49127e96cb1acccccb24bb7"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 3,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 190,
+        "7": 10
+      },
+      "nodes": 757,
+      "counts_sha256": "6fb3805728300775204923654ec8e100a3e5ee892d3c3aa8d5411826e622acb9"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 4,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 10,
+        "2": 190
+      },
+      "nodes": 756,
+      "counts_sha256": "b55784aa721b8e1ee7aad9666b1a81c61a4cb4b410375b8ac69cd165c1a2c788"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 5,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 190,
+        "7": 10
+      },
+      "nodes": 757,
+      "counts_sha256": "9078a52122140d07a07441cebf18ceea8587589c099eb2e7d4dba0f04949e2a9"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 6,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 10,
+        "2": 190
+      },
+      "nodes": 757,
+      "counts_sha256": "72b371463f1c69bc36de2209c22a4aaf55bf1d7e9de1604fced12fd9734f19e7"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 7,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 190,
+        "7": 10
+      },
+      "nodes": 758,
+      "counts_sha256": "98c7f7d0a09a090f15f2c6fcf9911b9dc98257dbcba1df98a584130d9e9d8527"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 8,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 10,
+        "2": 190
+      },
+      "nodes": 756,
+      "counts_sha256": "8b509bd4e1e7ed967fceb258ed145ea66bd2c77805ef5b95f80448a745100dc4"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 9,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 190,
+        "7": 10
+      },
+      "nodes": 757,
+      "counts_sha256": "e203dfc07057ac899de1d8ae1a83fe612699faf1fe6bdc59abe4dc19e491f304"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 10,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 10,
+        "2": 190
+      },
+      "nodes": 757,
+      "counts_sha256": "47ec934f6215ef60451fbe475cba0866b5aefb1bd371b1a00863339d337ee2e6"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 11,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 190,
+        "7": 10
+      },
+      "nodes": 758,
+      "counts_sha256": "e1add2420e095564a1733e11838191b0cea137009b17d181625c69b5e7bb3cb5"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 12,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 10,
+        "2": 190
+      },
+      "nodes": 757,
+      "counts_sha256": "761c56cf07d0331e597ae3a6a346d3c06a7cd9f44b915580b1d3b2f17fe8b8c3"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 13,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 190,
+        "7": 10
+      },
+      "nodes": 758,
+      "counts_sha256": "624554bf0ccc6ddd66ebb4140d50b40f25e114db36e4a29e08c967ae2f0a9f95"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 14,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 10,
+        "2": 190
+      },
+      "nodes": 758,
+      "counts_sha256": "682e74f31ba2c863e1f558e83f4e4bd2463b2351fc431e50b9248a6b71eec8fa"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 15,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 190,
+        "7": 10
+      },
+      "nodes": 759,
+      "counts_sha256": "ffb54742b7cdd94c6a6997249b780f27ba4d24fbc7004545164060508179ce64"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 16,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 10,
+        "2": 190
+      },
+      "nodes": 756,
+      "counts_sha256": "72536aadc2eb0a4a72c0efeef50a2a14c8c804b000a2d5a971af975340a40f55"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 17,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 190,
+        "7": 10
+      },
+      "nodes": 757,
+      "counts_sha256": "ae9ae76104c4e9f1eb71fc1be1941645851a02f7ad2e976e36ba83f717fcca49"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 18,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 10,
+        "2": 190
+      },
+      "nodes": 757,
+      "counts_sha256": "e132a73bc13cc77166d2334ea391da26940f84f3dfd685478feb9cea467e5469"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 19,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 190,
+        "7": 10
+      },
+      "nodes": 758,
+      "counts_sha256": "691f2acd0e58025afbd60522ab954ffb7b3f1267fd72621036aef5006218f3a6"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 20,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 10,
+        "2": 190
+      },
+      "nodes": 757,
+      "counts_sha256": "ab8fcdeaed1dd92361410db70eadf5922f470eec024859792638a3442ae93854"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 21,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 190,
+        "7": 10
+      },
+      "nodes": 758,
+      "counts_sha256": "2846bdb1728ffe130bf47c3c32e2bfa728cfc0187151dfa5707659434789c80c"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 22,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 10,
+        "2": 190
+      },
+      "nodes": 758,
+      "counts_sha256": "698389abf9992efa07efcdabb4f0b5cadbee34ada2c8949f535037060b52a614"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 23,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 190,
+        "7": 10
+      },
+      "nodes": 759,
+      "counts_sha256": "9ead88297d26b87ee92278165423dc7d5d6471b0531af15f501693b4fe95fe52"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 24,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 10,
+        "2": 190
+      },
+      "nodes": 757,
+      "counts_sha256": "0258391c60112a87b3749045b0320c3e33d1689ac039e645497e700d4ed6fcfb"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 25,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 190,
+        "7": 10
+      },
+      "nodes": 758,
+      "counts_sha256": "90e58f10bdd15233bcf7e13d17eec2ec8d7cbf40c107fd24707179ca64917439"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 26,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 10,
+        "2": 190
+      },
+      "nodes": 758,
+      "counts_sha256": "af833ffacbe1ebb761c20b08c049f40cbe378b0d1eeed8e3c1a7c687866dc6d4"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 27,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 190,
+        "7": 10
+      },
+      "nodes": 759,
+      "counts_sha256": "560d8c010bc25746b58e558968ae98e6b3809a41fca0c39b3dfae74fe62ab419"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 28,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 10,
+        "2": 190
+      },
+      "nodes": 758,
+      "counts_sha256": "e718557a587cdd1dc9fce38ab112ecb165f4f1457c8b5a5720ee1f416dcb1712"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 29,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 190,
+        "7": 10
+      },
+      "nodes": 759,
+      "counts_sha256": "aca9ba7a4dd4208c55905761632d837474bb8a9d87bd0228a240adea606864d9"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 30,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "7": 10,
+        "2": 190
+      },
+      "nodes": 759,
+      "counts_sha256": "e47e36fcdffd3e8235c536baf83d747b68e3db3704788a89e1530674a8f781db"
+    },
+    {
+      "m": 22,
+      "n": 18,
+      "word": 31,
+      "pins": 254,
+      "full": 0,
+      "histogram": {
+        "1": 54,
+        "2": 190,
+        "7": 10
+      },
+      "nodes": 760,
+      "counts_sha256": "ada8040638ef95db03a4e80b52ecc85b9db489893c5d83ee4de56180a3aeba7f"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 0,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "7": 10,
+        "2": 330
+      },
+      "nodes": 1203,
+      "counts_sha256": "84f7ec9a3e999025af4c14fe6b25c03515b77b811c6092630623ed00ad80caa1"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 1,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "2": 330,
+        "7": 10
+      },
+      "nodes": 1204,
+      "counts_sha256": "44b181a5310519bf6f26ad4ffe0828294eb123d9f0e3a3a803a751cd48aa3e58"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 2,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "7": 10,
+        "2": 330
+      },
+      "nodes": 1204,
+      "counts_sha256": "9165d158dfb19db50547be3c16c6cfb2ec9b9fc54eadebac8ddac2aa2dc3cc22"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 3,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "2": 330,
+        "7": 10
+      },
+      "nodes": 1205,
+      "counts_sha256": "72efb754810d5adb70cf7c3f8ed1dded4d787cb37b3e9366c728468aa7d6f0b0"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 4,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "7": 10,
+        "2": 330
+      },
+      "nodes": 1204,
+      "counts_sha256": "4bc3e858ea201e6c4fb109b5cd2fc5a25b607e283af54ebc0c0d85742e4ed424"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 5,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "2": 330,
+        "7": 10
+      },
+      "nodes": 1205,
+      "counts_sha256": "15758a929335b7a4772a649b094713d27e9c32f38ab0864a464a8899907b132d"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 6,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "7": 10,
+        "2": 330
+      },
+      "nodes": 1205,
+      "counts_sha256": "36663179735747c09e5ed2715528b1b2337d108c6364c0dc5db34f95e06efb3a"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 7,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "2": 330,
+        "7": 10
+      },
+      "nodes": 1206,
+      "counts_sha256": "5fe3c60f0b2653592c8a8435ef6324667c5c15d53465f02fbc9488ceee7d764c"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 8,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "7": 10,
+        "2": 330
+      },
+      "nodes": 1204,
+      "counts_sha256": "6ed92995e5700f355e438f6604dbb23ce19f838f12697c2254f0d7718030002e"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 9,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "2": 330,
+        "7": 10
+      },
+      "nodes": 1205,
+      "counts_sha256": "4c58ac3a97d202021fa97452a943c4ff9833c14b93366029ef41edb820330d95"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 10,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "7": 10,
+        "2": 330
+      },
+      "nodes": 1205,
+      "counts_sha256": "026767e3752eecd9084d73aa8ff854ed95f63a448e56bb7aa0aa667b8e45922a"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 11,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "2": 330,
+        "7": 10
+      },
+      "nodes": 1206,
+      "counts_sha256": "14c5398aa22d3ab6a208b1ddbcec9a9cb4cdf12ce67ca7f9f32d2c186c2ade74"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 12,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "7": 10,
+        "2": 330
+      },
+      "nodes": 1205,
+      "counts_sha256": "fd70e2ca4d8bf524899ee5ea720fc7e18ee48cf015481cd759b1781ba0ed9d55"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 13,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "2": 330,
+        "7": 10
+      },
+      "nodes": 1206,
+      "counts_sha256": "1ee73afe17e14a54f63ec5a66d0535a9201fee96c7744a89943eeec58430941a"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 14,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "7": 10,
+        "2": 330
+      },
+      "nodes": 1206,
+      "counts_sha256": "bc4d756d092331c7a7244eb9416c3dc72c1f60b46d4591def1d290c9ab075350"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 15,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "2": 330,
+        "7": 10
+      },
+      "nodes": 1207,
+      "counts_sha256": "1f3caaded93d3188dce24d0c4f14131c31b83fc3f6c55e4f4710e0ec769ffea3"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 16,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "7": 10,
+        "2": 330
+      },
+      "nodes": 1204,
+      "counts_sha256": "c3ebbf5fb57340a65645c1d56098c2025cc7c7d5806899c07b507502de454fae"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 17,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "2": 330,
+        "7": 10
+      },
+      "nodes": 1205,
+      "counts_sha256": "0ab917e3811be2e5b8f4464143a1fe1bea07a08e41ac7fee8b14696544cd6f94"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 18,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "7": 10,
+        "2": 330
+      },
+      "nodes": 1205,
+      "counts_sha256": "18e6ccfa569a68c6b8de385f1b16a845abaedcd534231e9cf185de1eb1c35756"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 19,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "2": 330,
+        "7": 10
+      },
+      "nodes": 1206,
+      "counts_sha256": "9ee2043c048edfc8fd2cdb081cdd4920d50fb1bf6f976b8748c3c1f369efe1a5"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 20,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "7": 10,
+        "2": 330
+      },
+      "nodes": 1205,
+      "counts_sha256": "4b05f4de1738a13273cd4c45422acddb5c27c8cce9a545e8474e90093ac12cc8"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 21,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "2": 330,
+        "7": 10
+      },
+      "nodes": 1206,
+      "counts_sha256": "12329b74f7224856c87956de5988ed97abe28f54d699f2e9c11f291ff0aece49"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 22,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "7": 10,
+        "2": 330
+      },
+      "nodes": 1206,
+      "counts_sha256": "000e8561c81403862944f22efd82d41665537b58afe0ffbc2ac76f8ec3e4f98d"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 23,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "2": 330,
+        "7": 10
+      },
+      "nodes": 1207,
+      "counts_sha256": "e098bd53c9fb390ea29f8836dc234ac13cf12546e810bbe7352d79ea417e5698"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 24,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "7": 10,
+        "2": 330
+      },
+      "nodes": 1205,
+      "counts_sha256": "a9a4edfb38716f1eb6ff904f1a5d6130d4014ffb50dc4bc7110787037bc36e66"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 25,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "2": 330,
+        "7": 10
+      },
+      "nodes": 1206,
+      "counts_sha256": "ebbf4dffd356a8e754854d28bf44a8e9a32ad239c2d3bbd11cbc53fcae917a75"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 26,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "7": 10,
+        "2": 330
+      },
+      "nodes": 1206,
+      "counts_sha256": "553a4f69baff4d35fe8a0bf9ad58db0e46e6f0cfc2b6b4f1f52cb7ad23024c75"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 27,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "2": 330,
+        "7": 10
+      },
+      "nodes": 1207,
+      "counts_sha256": "5326584440c47fb30df508b8d205b8fc886a32f88e57d76c982f4e30e56f902b"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 28,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "7": 10,
+        "2": 330
+      },
+      "nodes": 1206,
+      "counts_sha256": "e45cedc36af09602dcdb1638a21e1a11604ac4a889aa56a6329deb02d79b01c8"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 29,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "2": 330,
+        "7": 10
+      },
+      "nodes": 1207,
+      "counts_sha256": "ae594b548308bbfaa348327e8ad62ecf273021b416f7350bce1b0326070f99c7"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 30,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "7": 10,
+        "2": 330
+      },
+      "nodes": 1207,
+      "counts_sha256": "eccb4af8200d5695ec890caee7c443589f78a19f570eb45ace36d5722062172e"
+    },
+    {
+      "m": 36,
+      "n": 18,
+      "word": 31,
+      "pins": 422,
+      "full": 0,
+      "histogram": {
+        "1": 82,
+        "2": 330,
+        "7": 10
+      },
+      "nodes": 1208,
+      "counts_sha256": "78ad293eb1dc18a20e130eeb1861849009e34daac731665efcdc5aa49c5870a9"
+    }
+  ],
+  "totals": {
+    "layouts": 320,
+    "deletions": 64400,
+    "solutions_per_deletion": {
+      "1": 15152,
+      "7": 2704,
+      "2": 46544
+    },
+    "cds": 74
+  }
+}

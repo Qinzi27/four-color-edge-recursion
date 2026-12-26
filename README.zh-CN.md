@@ -3,6 +3,10 @@
 [English](README.md) · [完整数学基础](docs/FOUNDATIONS.md) · [研究计划](docs/RESEARCH_PLAN.md)
 · [文献对照](docs/RELATED_WORK.md) · [API 与示例](docs/API.md)
 
+## 2026 年 12 月 · 固定边框网格和 Ore 图
+
+[奇数高度差值研究稿](docs/ODD_GAP-2026-12-24.md)与[验证程序](scripts/odd_gap/README.md)覆盖三、六、九、十二列。十五和十八列的一般公式仍待证明。另见 [Mac 工作交接](docs/MAC_HANDOFF.md)及 [Ore 图研究稿](research/ore/README.md)。
+
 ## 最后一片叶为什么会丢解？ · 2026-12-22
 
 给 Havel 的 16 点图中每个点接一片私有叶。只给叶预着色时，**恰好 4 种赋值不可延拓**，即 16 片叶全部同色。若前 15 片叶都取 1，最后一片叶只能取 2、3、4。既有两条抽象输入顺序轨迹都在第 16 次提交了 1。

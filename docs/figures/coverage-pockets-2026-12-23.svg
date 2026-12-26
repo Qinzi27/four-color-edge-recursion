@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="1410" viewBox="0 0 1460 1410" role="img" aria-labelledby="title desc">
+<title id="title">八面体核心与两种接口 / Two interfaces on an octahedral core</title>
+<desc id="desc">The 13th stroke in the truncation leaves two adjacent faces forced to color 4 if h is 1 and x is 3. Six of twelve retained pairs fail.</desc>
+<rect width="1460" height="1410" fill="white"/>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="60" y="59" font-size="37" fill="#142f46" font-weight="700" text-anchor="start">八面体核心的两种接口</text>
+<text x="485" y="57" font-size="27" fill="#455f73" font-weight="400" text-anchor="start">Two interfaces on an octahedral core</text>
+<text x="60" y="102" font-size="21" fill="#142f46" font-weight="400" text-anchor="start">底色标记面的位置，黑线表示原图实边。两图都固定外面 pᵣ = 1 和框内面 r = 2。</text>
+<text x="957" y="102" font-size="20" fill="#455f73" font-weight="400" text-anchor="start">Shading identifies faces, not colors.</text>
+<path d="M60,126 H1400 M60,759 H1400" stroke="#cbd9e0" stroke-width="2"/>
+<text x="60" y="169" font-size="26" fill="#142f46" font-weight="700" text-anchor="start">01   双口袋  /  Two pockets</text>
+<text x="690" y="216" font-size="19" fill="#455f73" font-weight="500" text-anchor="end">16 笔  ·  9 面  ·  17 对共边面  ·  96 个锚定解</text>
+<g transform="translate(60 226) scale(.70)">
+<text x="0" y="-13" font-size="26" fill="#455f73" font-weight="600" text-anchor="start">pᵣ = 1</text>
+<path d="M900,0 L0,0 L0,600 L900,600 L900,70 L740,70 L740,530 L160,530 L160,70 L740,70 L900,70 Z" fill-rule="evenodd" fill="#eef3f7"/>
+<path d="M740,70 L160,70 L320,190 L400,190 L450,150 L500,190 L580,190 Z" fill-rule="evenodd" fill="#fafcfd"/>
+<path d="M740,530 L740,70 L580,190 L580,250 L630,300 L580,350 L580,410 Z" fill-rule="evenodd" fill="#fafcfd"/>
+<path d="M160,530 L740,530 L580,410 L320,410 Z" fill-rule="evenodd" fill="#fafcfd"/>
+<path d="M160,70 L160,530 L320,410 L320,190 Z" fill-rule="evenodd" fill="#fafcfd"/>
+<path d="M400,190 L320,190 L320,410 L580,410 L580,350 L580,250 L580,190 L500,190 Z" fill-rule="evenodd" fill="#bfe5de"/>
+<path d="M400,190 L500,190 L450,150 Z" fill-rule="evenodd" fill="#ffbf69"/>
+<path d="M580,250 L580,350 L630,300 Z" fill-rule="evenodd" fill="#ffbf69"/>
+<path d="M0,0 L900,0" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M900,0 L900,70" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M900,70 L900,600" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M900,600 L0,600" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M0,600 L0,0" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M160,70 L740,70" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M740,70 L740,530" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M740,530 L160,530" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M160,530 L160,70" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M320,190 L400,190" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M400,190 L500,190" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M500,190 L580,190" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M580,190 L580,250" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M580,250 L580,350" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M580,350 L580,410" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M580,410 L320,410" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M320,410 L320,190" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M160,70 L320,190" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M740,70 L580,190" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M740,530 L580,410" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M160,530 L320,410" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M400,190 L450,150" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M450,150 L500,190" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M580,250 L630,300" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M630,300 L580,350" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<text x="78" y="312" font-size="28" fill="#142f46" font-weight="700" text-anchor="middle">r = 2</text>
+<text x="450" y="123" font-size="35" fill="#142f46" font-weight="700" text-anchor="middle">a</text>
+<text x="664" y="312" font-size="35" fill="#142f46" font-weight="700" text-anchor="middle">b</text>
+<text x="450" y="482" font-size="35" fill="#142f46" font-weight="700" text-anchor="middle">c</text>
+<text x="240" y="312" font-size="35" fill="#142f46" font-weight="700" text-anchor="middle">d</text>
+<text x="450" y="312" font-size="35" fill="#142f46" font-weight="700" text-anchor="middle">h</text>
+<text x="450" y="186" font-size="28" fill="#142f46" font-weight="700" text-anchor="middle">x</text>
+<text x="596" y="309" font-size="28" fill="#142f46" font-weight="700" text-anchor="middle">y</text>
+</g>
+<text x="60" y="689" font-size="24" fill="#086e65" font-weight="600" text-anchor="start">N(x) = {a, h}      N(y) = {b, h}</text>
+<text x="60" y="727" font-size="21" fill="#142f46" font-weight="400" text-anchor="start">补齐 {a, b, h} 后，外部树宽为 2。</text>
+<text x="770" y="169" font-size="26" fill="#142f46" font-weight="700" text-anchor="start">02   截角  /  Truncation</text>
+<text x="1400" y="216" font-size="19" fill="#455f73" font-weight="500" text-anchor="end">15 笔  ·  8 面  ·  16 对共边面  ·  24 个锚定解</text>
+<g transform="translate(770 226) scale(.70)">
+<text x="0" y="-13" font-size="26" fill="#455f73" font-weight="600" text-anchor="start">pᵣ = 1</text>
+<path d="M900,0 L0,0 L0,600 L900,600 L900,70 L740,70 L740,530 L160,530 L160,70 L740,70 L900,70 Z" fill-rule="evenodd" fill="#eef3f7"/>
+<path d="M740,70 L160,70 L320,190 L540,190 L620,160 Z" fill-rule="evenodd" fill="#fafcfd"/>
+<path d="M740,530 L740,70 L620,160 L580,230 L580,410 Z" fill-rule="evenodd" fill="#fafcfd"/>
+<path d="M160,530 L740,530 L580,410 L320,410 Z" fill-rule="evenodd" fill="#fafcfd"/>
+<path d="M160,70 L160,530 L320,410 L320,190 Z" fill-rule="evenodd" fill="#fafcfd"/>
+<path d="M540,190 L320,190 L320,410 L580,410 L580,230 Z" fill-rule="evenodd" fill="#bfe5de"/>
+<path d="M540,190 L580,230 L620,160 Z" fill-rule="evenodd" fill="#ffbf69"/>
+<path d="M0,0 L900,0" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M900,0 L900,70" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M900,70 L900,600" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M900,600 L0,600" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M0,600 L0,0" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M160,70 L740,70" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M740,70 L740,530" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M740,530 L160,530" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M160,530 L160,70" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M320,190 L540,190" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M540,190 L580,230" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M580,230 L580,410" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M580,410 L320,410" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M320,410 L320,190" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M540,190 L620,160" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M620,160 L580,230" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M160,70 L320,190" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M740,70 L620,160" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M740,530 L580,410" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M160,530 L320,410" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<text x="78" y="312" font-size="28" fill="#142f46" font-weight="700" text-anchor="middle">r = 2</text>
+<text x="450" y="123" font-size="35" fill="#142f46" font-weight="700" text-anchor="middle">a</text>
+<text x="664" y="312" font-size="35" fill="#142f46" font-weight="700" text-anchor="middle">b</text>
+<text x="450" y="482" font-size="35" fill="#142f46" font-weight="700" text-anchor="middle">c</text>
+<text x="240" y="312" font-size="35" fill="#142f46" font-weight="700" text-anchor="middle">d</text>
+<text x="450" y="312" font-size="35" fill="#142f46" font-weight="700" text-anchor="middle">h</text>
+<text x="580" y="200" font-size="28" fill="#142f46" font-weight="700" text-anchor="middle">x</text>
+</g>
+<text x="770" y="689" font-size="24" fill="#086e65" font-weight="600" text-anchor="start">N(x) = {a, b, h}</text>
+<text x="770" y="727" font-size="21" fill="#142f46" font-weight="400" text-anchor="start">外部含完全图 K₄，当前分法的树宽为 3。</text>
+<text x="60" y="801" font-size="26" fill="#142f46" font-weight="700" text-anchor="start">03   截角第 13 笔  /  First pair gap</text>
+<text x="690" y="848" font-size="19" fill="#455f73" font-weight="500" text-anchor="end">13 笔  ·  6 面  ·  9 对共边面  ·  12 个锚定解</text>
+<g transform="translate(60 858) scale(.70)">
+<text x="0" y="-13" font-size="26" fill="#455f73" font-weight="600" text-anchor="start">pᵣ = 1</text>
+<path d="M900,0 L0,0 L0,600 L900,600 L900,70 L740,70 L740,530 L160,530 L160,70 L740,70 L900,70 Z" fill-rule="evenodd" fill="#eef3f7"/>
+<path d="M740,70 L160,70 L320,190 L540,190 L620,160 Z" fill-rule="evenodd" fill="#fafcfd"/>
+<path d="M740,530 L740,70 L620,160 L580,230 L580,410 L320,410 L320,190 L160,70 L160,530 Z" fill-rule="evenodd" fill="#fafcfd"/>
+<path d="M540,190 L320,190 L320,410 L580,410 L580,230 Z" fill-rule="evenodd" fill="#bfe5de"/>
+<path d="M540,190 L580,230 L620,160 Z" fill-rule="evenodd" fill="#ffbf69"/>
+<path d="M0,0 L900,0" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M900,0 L900,70" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M900,70 L900,600" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M900,600 L0,600" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M0,600 L0,0" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M160,70 L740,70" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M740,70 L740,530" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M740,530 L160,530" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M160,530 L160,70" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M320,190 L540,190" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M540,190 L580,230" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M580,230 L580,410" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M580,410 L320,410" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M320,410 L320,190" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M540,190 L620,160" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M620,160 L580,230" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M160,70 L320,190" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M740,70 L620,160" stroke="#142f46" stroke-width="3.4" stroke-linecap="round"/>
+<text x="78" y="312" font-size="28" fill="#142f46" font-weight="700" text-anchor="middle">r = 2</text>
+<text x="450" y="123" font-size="35" fill="#142f46" font-weight="700" text-anchor="middle">S2</text>
+<text x="664" y="312" font-size="35" fill="#142f46" font-weight="700" text-anchor="middle">S3</text>
+<text x="450" y="312" font-size="35" fill="#142f46" font-weight="700" text-anchor="middle">h</text>
+<text x="580" y="200" font-size="28" fill="#142f46" font-weight="700" text-anchor="middle">x</text>
+</g>
+<text x="60" y="1321" font-size="24" fill="#086e65" font-weight="600" text-anchor="start">h = S4      x = S5      N(x) = {S2, S3, h}</text>
+<text x="60" y="1359" font-size="21" fill="#142f46" font-weight="400" text-anchor="start">S3 仍连成一面，包含内框的左、下、右三侧。</text>
+<text x="770" y="801" font-size="26" fill="#142f46" font-weight="700" text-anchor="start">04   有序颜色对  /  Ordered pairs (h, x)</text>
+<text x="770" y="848" font-size="21" fill="#142f46" font-weight="400" text-anchor="start">第 13 笔的初始关系表，行是 h，列是 x。</text>
+<text x="805" y="910" font-size="19" fill="#455f73" font-weight="600" text-anchor="middle">h  /  x</text>
+<text x="867" y="910" font-size="21" fill="#142f46" font-weight="600" text-anchor="middle">1</text>
+<text x="805" y="959" font-size="21" fill="#142f46" font-weight="600" text-anchor="middle">1</text>
+<rect x="840" y="923" width="54" height="54" rx="6" fill="#eef2f5"/>
+<text x="867" y="959" font-size="28" fill="#455f73" font-weight="700" text-anchor="middle">–</text>
+<rect x="898" y="923" width="54" height="54" rx="6" fill="#c2e8de"/>
+<text x="925" y="959" font-size="28" fill="#086e65" font-weight="700" text-anchor="middle">+</text>
+<rect x="956" y="923" width="54" height="54" rx="6" fill="#ffe0b9" stroke="#954108" stroke-width="3"/>
+<text x="983" y="959" font-size="28" fill="#954108" font-weight="700" text-anchor="middle">×</text>
+<rect x="1014" y="923" width="54" height="54" rx="6" fill="#ffe0b9"/>
+<text x="1041" y="959" font-size="28" fill="#954108" font-weight="700" text-anchor="middle">×</text>
+<text x="925" y="910" font-size="21" fill="#142f46" font-weight="600" text-anchor="middle">2</text>
+<text x="805" y="1017" font-size="21" fill="#142f46" font-weight="600" text-anchor="middle">2</text>
+<rect x="840" y="981" width="54" height="54" rx="6" fill="#c2e8de"/>
+<text x="867" y="1017" font-size="28" fill="#086e65" font-weight="700" text-anchor="middle">+</text>
+<rect x="898" y="981" width="54" height="54" rx="6" fill="#eef2f5"/>
+<text x="925" y="1017" font-size="28" fill="#455f73" font-weight="700" text-anchor="middle">–</text>
+<rect x="956" y="981" width="54" height="54" rx="6" fill="#c2e8de"/>
+<text x="983" y="1017" font-size="28" fill="#086e65" font-weight="700" text-anchor="middle">+</text>
+<rect x="1014" y="981" width="54" height="54" rx="6" fill="#c2e8de"/>
+<text x="1041" y="1017" font-size="28" fill="#086e65" font-weight="700" text-anchor="middle">+</text>
+<text x="983" y="910" font-size="21" fill="#142f46" font-weight="600" text-anchor="middle">3</text>
+<text x="805" y="1075" font-size="21" fill="#142f46" font-weight="600" text-anchor="middle">3</text>
+<rect x="840" y="1039" width="54" height="54" rx="6" fill="#ffe0b9"/>
+<text x="867" y="1075" font-size="28" fill="#954108" font-weight="700" text-anchor="middle">×</text>
+<rect x="898" y="1039" width="54" height="54" rx="6" fill="#c2e8de"/>
+<text x="925" y="1075" font-size="28" fill="#086e65" font-weight="700" text-anchor="middle">+</text>
+<rect x="956" y="1039" width="54" height="54" rx="6" fill="#eef2f5"/>
+<text x="983" y="1075" font-size="28" fill="#455f73" font-weight="700" text-anchor="middle">–</text>
+<rect x="1014" y="1039" width="54" height="54" rx="6" fill="#ffe0b9"/>
+<text x="1041" y="1075" font-size="28" fill="#954108" font-weight="700" text-anchor="middle">×</text>
+<text x="1041" y="910" font-size="21" fill="#142f46" font-weight="600" text-anchor="middle">4</text>
+<text x="805" y="1133" font-size="21" fill="#142f46" font-weight="600" text-anchor="middle">4</text>
+<rect x="840" y="1097" width="54" height="54" rx="6" fill="#ffe0b9"/>
+<text x="867" y="1133" font-size="28" fill="#954108" font-weight="700" text-anchor="middle">×</text>
+<rect x="898" y="1097" width="54" height="54" rx="6" fill="#c2e8de"/>
+<text x="925" y="1133" font-size="28" fill="#086e65" font-weight="700" text-anchor="middle">+</text>
+<rect x="956" y="1097" width="54" height="54" rx="6" fill="#ffe0b9"/>
+<text x="983" y="1133" font-size="28" fill="#954108" font-weight="700" text-anchor="middle">×</text>
+<rect x="1014" y="1097" width="54" height="54" rx="6" fill="#eef2f5"/>
+<text x="1041" y="1133" font-size="28" fill="#455f73" font-weight="700" text-anchor="middle">–</text>
+<text x="1107" y="953" font-size="20" fill="#086e65" font-weight="600" text-anchor="start">+   可延拓  /  Supported   6</text>
+<text x="1107" y="1011" font-size="20" fill="#954108" font-weight="600" text-anchor="start">×   多保留  /  Excess   6</text>
+<text x="1107" y="1069" font-size="20" fill="#455f73" font-weight="600" text-anchor="start">–   同色  /  Diagonal   4</text>
+<text x="770" y="1209" font-size="24" fill="#954108" font-weight="700" text-anchor="start">为什么 (1, 3) 不可延拓？</text>
+<text x="770" y="1251" font-size="21" fill="#142f46" font-weight="400" text-anchor="start">S2、S3 都与 r、h、x 共边。若三者依次取 2、1、3，</text>
+<text x="770" y="1287" font-size="21" fill="#142f46" font-weight="400" text-anchor="start">S2、S3 就只能同取 4，违反二者之间的共边异色约束。</text>
+<text x="770" y="1333" font-size="20" fill="#455f73" font-weight="400" text-anchor="start">Both S2 and S3 would be forced to 4, yet they share an edge.</text>
+<text x="770" y="1368" font-size="21" fill="#086e65" font-weight="600" text-anchor="start">因此，h 与 x 中必须恰有一个取 2。</text>
+</g></svg>
