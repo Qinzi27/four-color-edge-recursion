@@ -51,7 +51,7 @@ $$
 $36+34(q-1)+2[r=2]=34q+2+2[r=2]$。
 重复同一组指定不会增加用色种数。所有 $k\ge1$ 都包含三段各至少一次，色集与 $ADZ$ 完全一致。
 
-以下 25 块固定板处理短高度和全部例外。同行两列逐项对应。
+以下 25 项固定板任务处理短高度和全部例外。十八列三行的一块板同时适用于两种预算，共有 24 块不同棋盘。同行两列逐项对应。
 
 | $(n,j)$ | 高度 | 指定数 |
 |---|---|---|
@@ -91,7 +91,7 @@ $36+34(q-1)+2[r=2]=34q+2+2[r=2]$。
 2. 若下一个 $D$ 首行是 $G$，当前 $D$ 有上邻 $F$、下邻 $G$。两者都只是邻接条件。该段强制自己的首行也是 $G$。
 3. 从第 $k$ 块退到第一块。若 $k=1$，第二步不执行。此时 $A$ 的真上框和下邻 $G$ 导出空句。
 
-在 [Return.lean](../formal/Strip/Return.lean) 中，切口状态 $x$ 取已经读完的最后一行。因此上述返回条件在该状态上的含义是 $\forall i,\ x_i\ne G_i$。把它误作 $x_i=G_i$ 会把上下两行合为一行。固定 25 块用完整四边框逐块导出矛盾。
+在 [Return.lean](../formal/Strip/Return.lean) 中，切口状态 $x$ 取已经读完的最后一行。因此上述返回条件在该状态上的含义是 $\forall i,\ x_i\ne G_i$。把它误作 $x_i=G_i$ 会把上下两行合为一行。固定板档案的 25 项任务都在完整四边框下导出矛盾。
 
 任务总数为 $25+5\cdot3+5=45$。其中 $25+5+1=31$ 个空句任务，$6\cdot2+2=14$ 组强制色任务。独立核验器重建原始子句多重集，逐条核对 26,801 步推导。另有六种破坏性测试，覆盖归结引用、切口、指定点、框和接缝。
 
@@ -126,13 +126,13 @@ $$
 &146+162+194+276+276+280=1334.
 \end{aligned}
 $$
-固定板的 3,225 个释放另存，合计 $3225+1334=4559$ 份完整赋色。[验证器](../formal/witness/replay.py)检查所有真实水平边、竖直边、框边、指定点及 1,122 条整行接缝。还检查释放点改色，若保留原色将与第 3 节的无解性冲突。无限结论依赖接缝引理与分类覆盖。
+固定板按任务计的 3,225 个释放另存，合计 $3225+1334=4559$ 份完整赋色。[验证器](../formal/witness/replay.py)检查所有真实水平边、竖直边、框边、指定点及 1,122 条整行接缝。还检查释放点改色，若保留原色将与第 3 节的无解性冲突。无限结论依赖接缝引理与分类覆盖。
 
 ## 5　从证书到真实极值
 
 对任一合法高度选取第 2 节的板。颜色预算成立，第 3 节证明原板无解，第 4 节证明任意单点释放后有解。若删除不止一点，先取其中任意一点的释放见证，其他删除只会移除约束，同一赋色仍可用。这证明包含极小性。由极大值定义，$T_j\le H_j$。
 
-[Widths.lean](../formal/Strip/Widths.lean) 把 6 个模板与 25 个固定板作为 `Inputs`，再推出 `lower15` 和 `lower18`。[Verified.lean](../formal/Strip/Verified.lean)的四条固定列表定理分别对应上表四行。剩余的六个重复族仍为显式前提。
+[Widths.lean](../formal/Strip/Widths.lean) 把 6 个模板与 25 项固定板任务作为 `Inputs`，再推出 `lower15` 和 `lower18`。[Verified.lean](../formal/Strip/Verified.lean)的四条固定列表定理分别对应上表四行。剩余的六个重复族仍为显式前提。
 
 ### 5.1　把固定棋盘直接送入 Lean
 
@@ -149,7 +149,7 @@ $$
 
 **反证。** 假设存在从虚拟顶行至底框的路径，依次拆开每个实际行及其边条件。一个负文字来自边框禁色或相邻格已占用该色，一个正文字来自指定或其余三色都被排除。对四个编号逐项排除即得矛盾。翻译器只保留空句倒推所需的前驱，生成的每个中间等式或不等式都注明行、列、颜色及其推导依据。Python 生成器没有权限宣布结论为真。
 
-**补全。** 记 $T(x,w,s)$ 为从上一完整行 $x$ 开始，用整数表 $s$ 补全指定行序列 $w$ 的布尔检查。两列序列同时为空时，检查 $x$ 每列异于框色。只有一个为空时返回假。若都有首项，解出第一完整行 $y$，检查 $x$ 与 $y$ 的竖边、$y$ 的水平边、两侧边框和未释放的指定，再递归检验余下两列序列。每条水平边左端恰有一个后继，故遍历各列及其有效后继足以推出任意满足 $i+1=k$ 的两列异色。对 $w$ 的长度归纳，布尔值真给出真实路径及终点条件。
+**补全。** 记 $T(x,w,s)$ 为从上一完整行 $x$ 开始，用整数表 $s$ 补全指定行序列 $w$ 的布尔检查。两个序列同时为空时，检查 $x$ 每列异于框色。只有一个为空时返回假。若都有首项，解出第一完整行 $y$，检查 $x$ 与 $y$ 的竖边、$y$ 的水平边、两侧边框和未释放的指定，再递归检验余下两个序列。每条水平边左端恰有一个后继，故遍历各列及其有效后继足以推出任意满足 $i+1=k$ 的两列异色。对 $w$ 的长度归纳，布尔值真给出真实路径及终点条件。
 
 **释放覆盖。** 令 $S(u,w)$ 表示对 $w$ 内任一单点释放 $v$，$uv$ 可补全。若 $w$ 为空，根本没有释放位置。对 $w=at$，释放首行第 $i$ 列时，若该格为空，便不属于待证情况。否则用该列的证书证明 $T(e,u\,\mathrm{erase}_i(a)\,t,s_i)$，其中 $e$ 是虚拟顶框。释放发生在 $t$ 内时，改用 $S(ua,t)$，拼接结合律给出相同棋盘。反复应用即得 $S([],w)$。三行实例直接分三种释放行，结论相同。
 
@@ -160,6 +160,8 @@ $$
 ## 6　怎样接上两类上界
 
 [Upper.lean](../formal/Strip/Upper.lean) 把路径与真实棋盘分开，[Bridge.lean](../formal/Strip/Bridge.lean) 再代入本题常数。以下是界成立所需的具体条件。此处没有从实际搜索程序重建图、证明剪枝覆盖或验证全部有限表。
+
+**核验边界。** `TwoScan` 与 `ThreeScan` 对状态、转移或命中谓词作存在量化。它们没有绑定某一份程序或强制使用其实际可达状态图。例如，若先知道没有超过界的真实棋盘，二色表示条件中“超过界”这一前提永远不成立，空的扫描就足够。三色也可相应取常值映射和恒假命中谓词。这说明抽象蕴涵本身没有给出这些具体上界的独立证据。若要从程序获得证据，须独立构造状态和转移，建立每一步的覆盖性，逐条检查势函数或映射表，并证明下面的行号换算与程序语义一致。
 
 ### 6.1　二色势函数
 
@@ -223,4 +225,4 @@ $$
 - [Martín H, Minimal non-extensible precolorings and implicit-relations](https://arxiv.org/abs/1104.0510) 研究不可延拓预着色，摘要强调少量顶点构成障碍。本题的量词要求在所有包含极小障碍中再取最大值。[Cruz-Filipe 等, Efficient Certified RAT Verification](https://arxiv.org/abs/1612.02353) 展示借助附加提示和小型验证器复核不可满足性的已有方法。本项目只用单位归结，自己的文件格式没有声称兼容 LRAT。另见[文献比较](FORMAL-2026-12-28.md)。
 - 本轮增加检索 `minimal non-extensible precolorings`、`precoloring extension grids`、`minimal unsatisfiable subsets` 和 `unit propagation proof checking`。没有在所查材料中定位到相同框、预算及高度修正项的完整组合。此结果不能确立优先权。一般的单位归结、循环拼接和有限状态周期方法均有先例。
 
-**English summary.** The lower bounds are witnessed by 25 fixed boards and six repeatable families. Unit resolution checks 45 local claims. Explicit colourings after all single-pin releases extend by repeating a checked seam. The upper-bound arguments require separate coverage of actual minimal boards by the scans. Lean checks the implications, including the shift from post-row states to candidate terminal heights. The fixed-board proofs use direct Lean witnesses and a palette transfer. Python also replays the archives including the six families. The large upper scans have not been reimplemented in Lean.
+**English summary.** The 25 fixed obligations use 24 distinct boards. Six repeatable families cover the remaining heights. Unit resolution checks 45 local claims. Explicit colourings after all single-pin releases extend by repeating a checked seam. The upper-bound arguments require separate coverage of actual minimal boards by the scans. Lean checks the implications using the stated candidate heights. Relating post-row indices in the external program to those heights is a separate argument. The fixed-board proofs use direct Lean witnesses and a palette transfer. Python also replays the archives including the six families. The large upper scans have not been reimplemented in Lean.

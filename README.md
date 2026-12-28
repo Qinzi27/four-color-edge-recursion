@@ -6,11 +6,15 @@ A rectangular grid is surrounded by one frame of colour 2. At most $j$ colours m
 
 [Proof from the grid definition](docs/FORMAL-2026-12-28.md) · [Witnesses and upper-bound hypotheses](docs/WIDE_CERTIFICATES-2026-12-28.md) · [Offline proof explorer](docs/WideProof.html) · [Build history](https://github.com/Qinzi27/four-color-edge-recursion/actions/workflows/framed-strip-lean.yml?query=branch%3Aformal%2Flean422-framed-strip-20261228)
 
+[Successful proof build](https://github.com/Qinzi27/four-color-edge-recursion/actions/runs/52267448153) · [Machine-readable report](outputs/odd-formal-kernel-2026-12-28-r4.json)
+
+The report records proof commit [7cc5de2](https://github.com/Qinzi27/four-color-edge-recursion/commit/7cc5de27f4ff1a45ba1e42e991ae66b151dad083). Its 32 digests cover all Lean sources and the build files listed in the report. The hashes of the two finite archives appear separately in the replay plan.
+
 ## What the statements prove
 
 | Statement | Evidence and scope |
 |---|---|
-| Eventual affinity along each arithmetic progression | [Grid](formal/Strip/Grid.lean) and [Main](formal/Strip/Main.lean) start with the actual rectangular grid and quantify over all positive fixed widths and budgets. Different progressions may have different slopes. |
+| Eventual affinity on each residue class modulo some positive even stride | [Grid](formal/Strip/Grid.lean) and [Main](formal/Strip/Main.lean) start with the actual rectangular grid and quantify over all positive fixed widths and budgets. Different progressions may have different slopes. |
 | A single rational slope on odd heights | [Drift](formal/Strip/Drift.lean) and [Jump](formal/Strip/Jump.lean) give equivalent one-sided conditions. The existence of a common slope for a specific width needs a proof of the condition. |
 | Earliest start and least period | [Converse](formal/Strip/Converse.lean) and [Cycles](formal/Strip/Cycles.lean) classify the pairs once the scaled error is sublinear. |
 | 25 fixed lower-bound obligations | [Examples](formal/Strip/Examples.lean), [Short](formal/Strip/Short.lean), [Medium](formal/Strip/Medium.lean), [Tall](formal/Strip/Tall.lean), [Large](formal/Strip/Large.lean) and [Verified](formal/Strip/Verified.lean) use explicit contradictions, single-release completions and one budget transfer. |
