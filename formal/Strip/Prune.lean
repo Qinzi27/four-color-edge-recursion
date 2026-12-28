@@ -36,10 +36,10 @@ structure Good (w : List (Pins n)) (p : Cell n) (g : Cell n → Fin 4) : Prop wh
   edge : ∀ q r, Here w q → Here w r → Touch q r → g q ≠ g r
   border : ∀ q, Here w q → Border w q → g q ≠ 1
 
-private def Trace (j : Nat) (w : List (Pins n)) (f : Nat → Full n) : Prop :=
+def Trace (j : Nat) (w : List (Pins n)) (f : Nat → Full n) : Prop :=
   ∀ r a, w[r]? = some a → (rect n j).edge (f r) a (f (r+1))
 
-private theorem trace_iff (j : Nat) (w : List (Pins n)) (x z : Full n) :
+theorem trace_iff (j : Nat) (w : List (Pins n)) (x z : Full n) :
     (rect n j).walk x w z ↔ ∃ f : Nat → Full n, f 0 = x ∧ Trace j w f ∧ f w.length = z := by
   induction w generalizing x with
   | nil =>
@@ -184,7 +184,7 @@ set_option maxHeartbeats 4000000 in
 private theorem locked : ∀ c a b d x : Fin 4,
     c ≠ a → c ≠ b → c ≠ d → a ≠ b → a ≠ d → b ≠ d →
     x ≠ a → x ≠ b → x ≠ d → x = c := by
-  decide +kernel
+  intro c a b d x ca cb cd ab ad bd xa xb xd; omega
 
 variable {q r u : Cell n} {a b d : Fin 4}
 
