@@ -12,6 +12,9 @@ import Strip.Lower
 import Strip.Cells
 import Strip.Colouring
 import Strip.Degree
+import Strip.Grow
+import Strip.Cost
+import Strip.Sharp
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -157,6 +160,8 @@ import Strip.Degree
 #print axioms Strip.Lower.inputs
 #print axioms Strip.Lower.all15
 #print axioms Strip.Lower.all18
+#print axioms Strip.Lower.rate15
+#print axioms Strip.Lower.rate18
 #print axioms Strip.Lower.profile15
 #print axioms Strip.Lower.profile18
 #print axioms Strip.Cells.enumerate
@@ -166,3 +171,9 @@ import Strip.Degree
 #print axioms Strip.Degree.neighbors
 #print axioms Strip.Degree.omit_one
 #print axioms Strip.Degree.card_le
+#print axioms Strip.Grow.component
+#print axioms Strip.Cost.bound
+#print axioms Strip.Cost.upper
+#print axioms Strip.Sharp.thin18
+#print axioms Strip.Sharp.of15
+#print axioms Strip.Sharp.of18
