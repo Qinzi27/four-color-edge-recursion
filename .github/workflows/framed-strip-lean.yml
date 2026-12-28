@@ -16,6 +16,11 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             formal
+            outputs
+      - name: Replay finite witnesses and compare generated Lean statements
+        run: |
+          python3 -B -O formal/witness/replay.py
+          python3 -B -O formal/witness/three.py
       - name: Verify Lean 4.22.0 and check every module
         shell: bash
         run: |

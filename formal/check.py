@@ -37,7 +37,10 @@ DEPENDENCIES = {
     "Strip.Resolution": ["Std"],
     "Strip.Bridge": ["Strip.Profiles", "Strip.Upper"],
     "Strip.Drift": ["Strip.Converse"],
-    "Strip": ["Strip.Drift", "Strip.Bridge", "Strip.Resolution"],
+    "Strip.Jump": ["Strip.Drift"],
+    "Strip.ThreeRows": ["Strip.Grid"],
+    "Strip.Examples": ["Strip.ThreeRows"],
+    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples"],
 }
 PUBLIC = """Strip.Grid.rect_exact
 Strip.Grid.maximum_exists
@@ -99,7 +102,22 @@ Strip.Drift.same
 Strip.Drift.construct
 Strip.Drift.converse
 Strip.Drift.gap_criterion
-Strip.Drift.maximum_criterion""".split()
+Strip.Drift.maximum_criterion
+Strip.Jump.exchange
+Strip.Jump.stable_jump
+Strip.Jump.of_nonrise
+Strip.Jump.of_threshold
+Strip.Jump.criterion
+Strip.Jump.positive_ray
+Strip.Jump.gap_criterion
+Strip.Jump.maximum_criterion
+Strip.ThreeRows.fill
+Strip.ThreeRows.witness
+Strip.Examples.w15b2.realized
+Strip.Examples.w15b3.realized
+Strip.Examples.w18b2.realized
+Strip.Examples.both18
+Strip.Examples.lower""".split()
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 # This lexical guard is deliberately conservative. The transitive
 # dependency report emitted by Lean is the check of the proof terms.

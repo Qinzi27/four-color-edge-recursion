@@ -1,6 +1,7 @@
-import Strip.Drift
+import Strip.Jump
 import Strip.Bridge
 import Strip.Resolution
+import Strip.Examples
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -64,3 +65,18 @@ import Strip.Resolution
 #print axioms Strip.Drift.converse
 #print axioms Strip.Drift.gap_criterion
 #print axioms Strip.Drift.maximum_criterion
+#print axioms Strip.Jump.exchange
+#print axioms Strip.Jump.stable_jump
+#print axioms Strip.Jump.of_nonrise
+#print axioms Strip.Jump.of_threshold
+#print axioms Strip.Jump.criterion
+#print axioms Strip.Jump.positive_ray
+#print axioms Strip.Jump.gap_criterion
+#print axioms Strip.Jump.maximum_criterion
+#print axioms Strip.ThreeRows.fill
+#print axioms Strip.ThreeRows.witness
+#print axioms Strip.Examples.w15b2.realized
+#print axioms Strip.Examples.w15b3.realized
+#print axioms Strip.Examples.w18b2.realized
+#print axioms Strip.Examples.both18
+#print axioms Strip.Examples.lower
