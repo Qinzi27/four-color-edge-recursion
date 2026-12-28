@@ -8,6 +8,7 @@ No .olean files from the working tree are reused. All outputs are exclusive.
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -43,7 +44,10 @@ DEPENDENCIES = {
     "Strip.Fixed": ["Strip.ThreeRows"],
     "Strip.Short": ["Strip.Fixed"],
     "Strip.Medium": ["Strip.Fixed"],
-    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium"],
+    "Strip.Tall": ["Strip.Fixed"],
+    "Strip.Large": ["Strip.Fixed"],
+    "Strip.Verified": ["Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Bridge"],
+    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified"],
 }
 PUBLIC = """Strip.Grid.rect_exact
 Strip.Grid.maximum_exists
@@ -142,7 +146,17 @@ Strip.Medium.w18b3h15.realized
 Strip.Medium.w18b2h17.realized
 Strip.Medium.w15b2h19.realized
 Strip.Medium.w15b2h21.realized
-Strip.Medium.w18b2h23.realized""".split()
+Strip.Medium.w18b2h23.realized
+Strip.Tall.w15b2h35.realized
+Strip.Tall.w15b2h41.realized
+Strip.Large.w15b2h63.realized
+Strip.Verified.fixed15b2
+Strip.Verified.fixed15b3
+Strip.Verified.fixed18b2
+Strip.Verified.fixed18b3
+Strip.Verified.inputs
+Strip.Verified.profile15
+Strip.Verified.profile18""".split()
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 # This lexical guard is deliberately conservative. The transitive
 # dependency report emitted by Lean is the check of the proof terms.
@@ -245,22 +259,40 @@ def compile_all(compiler: str, sources: dict, report: dict) -> None:
         (base / "lean-toolchain").write_bytes((ROOT / "lean-toolchain").read_bytes())
         env["LEAN_PATH"] = str(base)
         failed = []
-        for name, (filename, data) in sources.items():
-            if any(dep != "Std" and dep not in report["built"] for dep in DEPENDENCIES[name]):
-                print(f"Skipping {name} because a dependency failed", flush=True)
-                continue
+
+        def build(name: str) -> tuple[bool, str]:
+            """Use separate output files, with the same time limit per process."""
+            filename, data = sources[name]
             (base / filename).write_bytes(data)
             output = filename[:-5] + ".olean"
-            proc = subprocess.run([exe, "-DwarningAsError=true", "-o", output, filename], cwd=base, env=env,
+            print(f"Building {name}", flush=True)
+            proc = subprocess.run([exe, "-DwarningAsError=true", "-s", "65536",
+                                   "-o", output, filename], cwd=base, env=env,
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                   text=True, timeout=600)
-            print(proc.stdout, end="", flush=True)
-            if proc.returncode != 0 or not (base / output).is_file() or "sorry" in proc.stdout:
-                failed.append(name)
+            ok = proc.returncode == 0 and (base / output).is_file() and "sorry" not in proc.stdout
+            return ok, proc.stdout
+
+        # The four independent collections have the same single import.
+        # Never load a module until every prerequisite has succeeded.
+        batch = ["Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large"]
+        require(all(DEPENDENCIES[k] == ["Strip.Fixed"] for k in batch), "batch dependencies")
+        for name in sources:
+            if name in batch[1:]:
                 continue
-            report["built"].append(name)
-            if name == "Strip":
-                report["axioms"] = read_axioms(proc.stdout)
+            group = batch if name == batch[0] else [name]
+            if any(dep != "Std" and dep not in report["built"] for dep in DEPENDENCIES[name]):
+                print(f"Skipping {group} because a dependency failed", flush=True)
+                continue
+            with ThreadPoolExecutor(max_workers=min(2, len(group))) as pool:
+                for key, (ok, out) in zip(group, pool.map(build, group), strict=True):
+                    print(out, end="", flush=True)
+                    if not ok:
+                        failed.append(key)
+                        continue
+                    report["built"].append(key)
+                    if key == "Strip":
+                        report["axioms"] = read_axioms(out)
         require(not failed, f"Lean failed for {failed}")
         require(report["built"] == list(DEPENDENCIES), "incomplete module build")
     require(snapshot()[1]["sha256"] == report["sha256"], "sources changed during build")

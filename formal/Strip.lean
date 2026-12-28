@@ -4,6 +4,9 @@ import Strip.Resolution
 import Strip.Examples
 import Strip.Short
 import Strip.Medium
+import Strip.Tall
+import Strip.Large
+import Strip.Verified
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -104,3 +107,13 @@ import Strip.Medium
 #print axioms Strip.Medium.w15b2h19.realized
 #print axioms Strip.Medium.w15b2h21.realized
 #print axioms Strip.Medium.w18b2h23.realized
+#print axioms Strip.Tall.w15b2h35.realized
+#print axioms Strip.Tall.w15b2h41.realized
+#print axioms Strip.Large.w15b2h63.realized
+#print axioms Strip.Verified.fixed15b2
+#print axioms Strip.Verified.fixed15b3
+#print axioms Strip.Verified.fixed18b2
+#print axioms Strip.Verified.fixed18b3
+#print axioms Strip.Verified.inputs
+#print axioms Strip.Verified.profile15
+#print axioms Strip.Verified.profile18
