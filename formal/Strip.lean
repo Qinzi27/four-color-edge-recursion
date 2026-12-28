@@ -35,6 +35,9 @@ import Strip.Structural
 import Strip.Rays
 import Strip.LoanBlock
 import Strip.Results
+import Strip.Chart
+import Strip.Angles
+import Strip.CombAccounts
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -293,3 +296,31 @@ import Strip.Results
 #print axioms Strip.Results.bounds18
 #print axioms Strip.Results.exact18
 #print axioms Strip.Results.tail18
+#print axioms Strip.Chart.obtainData
+#print axioms Strip.Chart.third
+#print axioms Strip.Chart.notFrame
+#print axioms Strip.Chart.inner
+#print axioms Strip.Chart.unique
+#print axioms Strip.Chart.pinConflict
+#print axioms Strip.Chart.square
+#print axioms Strip.Chart.parallel
+#print axioms Strip.Chart.forced
+#print axioms Strip.Chart.source
+#print axioms Strip.Chart.spare
+#print axioms Strip.Angles.mem_bends
+#print axioms Strip.Angles.arms
+#print axioms Strip.Angles.opposite
+#print axioms Strip.Angles.fromArms
+#print axioms Strip.Angles.pin
+#print axioms Strip.Angles.separated
+#print axioms Strip.Angles.spare
+#print axioms Strip.Angles.isolated
+#print axioms Strip.Angles.sum
+#print axioms Strip.Angles.cost
+#print axioms Strip.CombAccounts.account0
+#print axioms Strip.CombAccounts.account1
+#print axioms Strip.CombAccounts.account2
+#print axioms Strip.CombAccounts.certificate0
+#print axioms Strip.CombAccounts.certificate1
+#print axioms Strip.CombAccounts.certificate2
+#print axioms Strip.CombAccounts.tight0
