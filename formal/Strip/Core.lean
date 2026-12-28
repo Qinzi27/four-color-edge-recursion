@@ -30,7 +30,7 @@ theorem apart (h : Touch x y) : x ≠ y := by
   rcases h with (⟨a, _⟩ | ⟨_, a⟩) | (⟨a, _⟩ | ⟨_, a⟩) <;> omega
 
 /-- List operations used to remove a hole, independent of the board. -/
-theorem erase_info {α : Type} [DecidableEq α] {l : List α} {a : α}
+theorem erase_info {α : Type} [BEq α] [LawfulBEq α] {l : List α} {a : α}
     (nd : l.Nodup) (mem : a ∈ l) :
     (l.erase a).Nodup ∧ (l.erase a).length < l.length ∧
     ∀ b, b ∈ l.erase a ↔ b ∈ l ∧ b ≠ a := by
@@ -50,7 +50,11 @@ theorem erase_info {α : Type} [DecidableEq α] {l : List α} {a : α}
         exact (List.mem_cons.mp h).resolve_left ne
     · obtain ⟨nd', len, spec⟩ := ih tail ((List.mem_cons.mp mem).resolve_left (Ne.symm eq))
       have step : (c :: l).erase a = c :: l.erase a := by
-        simp [List.erase, eq, Ne.symm eq]
+        have neq : (c == a) = false := by
+          cases t : c == a with
+          | false => rfl
+          | true => exact False.elim (eq (eq_of_beq t))
+        simp only [List.erase, neq]
       rw [step]
       refine ⟨List.nodup_cons.mpr ⟨fun h => fresh ((spec c).mp h).1, nd'⟩, ?_, ?_⟩
       · simp only [List.length_cons]

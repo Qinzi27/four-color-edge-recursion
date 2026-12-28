@@ -20,6 +20,10 @@ import Strip.Core
 import Strip.TwoPalette
 import Strip.Tight
 import Strip.Ledger
+import Strip.Connected
+import Strip.Slide
+import Strip.Acyclic
+import Strip.Branches
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -215,3 +219,15 @@ import Strip.Ledger
 #print axioms Strip.Ledger.board
 #print axioms Strip.Ledger.upper18
 #print axioms Strip.Ledger.ceiling18
+#print axioms Strip.Connected.crossing
+#print axioms Strip.Connected.reachable
+#print axioms Strip.Connected.rows
+#print axioms Strip.Connected.cols
+#print axioms Strip.Slide.move
+#print axioms Strip.Slide.rotate
+#print axioms Strip.Acyclic.even
+#print axioms Strip.Acyclic.noRing
+#print axioms Strip.Acyclic.noCycle
+#print axioms Strip.Branches.simple
+#print axioms Strip.Branches.separate
+#print axioms Strip.Branches.branch
