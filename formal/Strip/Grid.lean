@@ -77,7 +77,7 @@ theorem arrow (ha : Covers α) (hb : Covers β) (b : β) : Covers (α → β) :=
       · intro x h
         by_cases e : x = z
         · simp [e]
-        · rw [if_neg e]
+        · simp only [if_neg e]
           exact hf x ((List.mem_cons.mp h).resolve_left e)
   obtain ⟨g, hg, he⟩ := aux xs
   have hgf : g = f := funext fun x => he x (hx x)

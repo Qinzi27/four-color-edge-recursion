@@ -126,8 +126,8 @@ theorem boundedConvex (g : Nat → Int) (B L : Nat)
 /-- Subtracting a line preserves the discrete second difference. -/
 theorem normalized_diff (f : Nat → Int) (c : Int) (L m : Nat) :
     diff (fun i => f i - c * (i : Int)) L m = diff f L m - c * (L : Int) := by
-  unfold diff
-  rw [Int.ofNat_add, Int.mul_add]
+  dsimp only [diff]
+  rw [Int.natCast_add, Int.mul_add]
   omega
 
 theorem ofLinearBound (f : Nat → Int) (c : Int) (B L : Nat)
@@ -182,7 +182,7 @@ theorem common {f g : Nat → Int} {A B L P : Nat}
   intro m hm
   have e := hf m (by omega)
   have d := hg m (by omega)
-  unfold diff at *
+  dsimp only [diff] at e d ⊢
   omega
 
 /-- An arbitrary scaled residual inherits affine behaviour. -/
@@ -214,12 +214,15 @@ theorem stable_bounded_odd {f : Nat → Int} {B L : Nat} (h : Stable f B L)
   have e := noRise f m L C (fun i => (bound _ (by omega) (valid i)).2)
     (fun i => Int.le_of_eq (h _ (by omega)).symm)
   have d := noRise (fun k => -f k) m L C
-    (fun i => by have hi := (bound _ (by omega) (valid i)).1; omega)
+    (fun i => by
+      have hi := (bound _ (by omega) (valid i)).1
+      change -f (m+L*i) ≤ C
+      omega)
     (fun i => by
       have eq := h (m+L*i) (by omega)
-      unfold diff at *
+      dsimp only [diff] at eq ⊢
       omega)
-  unfold diff at *
+  dsimp only [diff] at e d
   omega
 
 end Strip.Affine

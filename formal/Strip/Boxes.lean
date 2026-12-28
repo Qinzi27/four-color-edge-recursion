@@ -123,7 +123,8 @@ private theorem select_eq (d : Nat) (xs : List Nat) (q : Nat)
         exact ⟨d :: ys, .cons₂ _ sub, by
           rw [List.sum_cons, total, Nat.mul_succ, Nat.add_comm]⟩
     · have rest : q ≤ (xs.filter (fun x => x == d)).length := by
-        simpa [List.filter, eq] using many
+        have no : (x == d) = false := by simp [eq]
+        simpa [List.filter, no] using many
       obtain ⟨ys, sub, total⟩ := ih q rest
       exact ⟨ys, .cons _ sub, total⟩
 
