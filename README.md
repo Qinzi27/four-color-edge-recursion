@@ -10,13 +10,27 @@ A rectangular grid is surrounded by one frame of colour 2. At most $j$ colours m
 
 The linked report covers 40 modules, 160 declaration checks and 45 digests. For the larger-budget generalization and the gap criteria below, use the run matching the exact checkout in the build history. The reports refer to immutable commits.
 
-## Critical trees and the open geometric step
+## Width 18 on odd heights
 
-[Core](formal/Strip/Core.lean), [Tight](formal/Strip/Tight.lean), [Connected](formal/Strip/Connected.lean) and [Acyclic](formal/Strip/Acyclic.lean) extract a tree from any minimal conflict with at least three pins. [Uniqueness](formal/Strip/Uniqueness.lean) concerns the remaining tree and pins after deleting a tree vertex. [Matching](formal/Strip/Matching.lean) gives separate black and white counts for the boundary and interior under budget two.
+[The theorem statements](formal/Strip/Eighteen.lean) start from the grid optima. Write $\Delta(m)=H_3(m,18)-H_2(m,18)$. For odd $m\ge7$ the conclusions are
 
-[Incidence](formal/Strip/Incidence.lean) proves the exact cost identity and, when both dimensions are at least four, $3H_j+2\le 2mn$. [Results](formal/Strip/Results.lean) bounds both scaled gap errors from above. Either the error has a periodic odd tail or it drops by a fixed positive integer along an entire odd arithmetic progression.
+$$
+3H_2(m,18)\le34m+6,\qquad -36\le3\Delta(m)-2m\le53.
+$$
 
-At width 18, [Structural.charge_iff](formal/Strip/Structural.lean) identifies the missing inequality $C\ge 2m-4$ on critical layouts for odd $m\ge7$. [Ledger](formal/Strip/Ledger.lean) proves that compatible row accounts suffice. [LoanBlock](formal/Strip/LoanBlock.lean) checks a repeatable block. Constructing accounts for **every** relevant layout is open in Lean. The last three statements of Results require the cost inequality. [Combining.dvd18](formal/Strip/Combining.lean) shows that any positive even period of the proposed scaled error must be divisible by six. Period six itself still needs evidence.
+* For $m=3q$ in this range, $H_2(m,18)=34q+2$. For example, $H_2(9,18)=104$.
+* Both $3H_2(m,18)-34m$ and $3\Delta(m)-2m$ have periodic tails on odd heights.
+* For some positive integer $k$, every sufficiently large odd $m$ satisfies $\Delta(m+6k)=\Delta(m)+4k$. This establishes the slope $2/3$. Proving $k=1$ works, determining the first valid height and evaluating the other residue classes need more evidence.
+
+For an audit of this checkout use the run at its exact commit in [build history](https://github.com/Qinzi27/four-color-edge-recursion/actions/workflows/framed-strip-lean.yml?query=branch%3Aformal%2Flean422-framed-strip-20261228). The verification script checks each public declaration's transitive axiom dependencies.
+
+### Proof route
+
+1. [Core](formal/Strip/Core.lean), [Tight](formal/Strip/Tight.lean), [Connected](formal/Strip/Connected.lean) and [Acyclic](formal/Strip/Acyclic.lean) extract a critical tree from a minimal conflict with more than two pins. [Incidence](formal/Strip/Incidence.lean) proves $C=2mn+2-3p$ and $3H_j+2\le2mn$ when both dimensions are at least four.
+2. [Chart](formal/Strip/Chart.lean) reads colours from single-hole witnesses. [Shift](formal/Strip/Shift.lean) rules out a pair that would repeat two columns farther along a finite row. [Rigidity](formal/Strip/Rigidity.lean) propagates a straight column to both ends. [Spine](formal/Strip/Spine.lean) shows this forces even height.
+3. [Angles](formal/Strip/Angles.lean) splits repeated contacts into turns and unused contacts. [Allocation](formal/Strip/Allocation.lean) assigns them to row groups. [Segments](formal/Strip/Segments.lean), [Ends](formal/Strip/Ends.lean), [SideCount](formal/Strip/SideCount.lean) and [DryPay](formal/Strip/DryPay.lean) supply two distinct charges per group.
+4. [Total](formal/Strip/Total.lean) counts these disjoint payments. [Settlement.charge](formal/Strip/Settlement.lean) proves $C\ge2m-4$ at width 18. Combining with the six certified families and the fixed witnesses supplies the hypotheses of [Results](formal/Strip/Results.lean).
+5. [CombAccounts](formal/Strip/CombAccounts.lean) separately checks complete row accounts for all three repeating combs. The main proof charges the original tree directly and needs neither the general Ledger.Coverage hypothesis nor a frontier scan.
 
 ## What the statements prove
 
@@ -29,7 +43,7 @@ At width 18, [Structural.charge_iff](formal/Strip/Structural.lean) identifies th
 | Six repeating families | [Cuts](formal/Strip/Cuts.lean), [Splice](formal/Strip/Splice.lean), [Stairs](formal/Strip/Stairs.lean) and [Combs](formal/Strip/Combs.lean) supply all remaining certificates. [Lower](formal/Strip/Lower.lean) gives both lower bounds at every odd height from 3. |
 | Upper bound and sharp example | [Cost](formal/Strip/Cost.lean) proves $3p\le 2mn+2$ by combining release witnesses on free components. [Sharp](formal/Strip/Sharp.lean) gives $H_j(3,18)=36$ for $j\ge 2$. |
 | Rates for each fixed $j\ge3$ | At odd heights from 3, $-8\le H_j(m,15)-10m\le0$ and $-10\le H_j(m,18)-12m\le0$. Both errors have periodic tails. |
-| Gap slopes and periods | [Focus](formal/Strip/Focus.lean) and [Lower](formal/Strip/Lower.lean) reduce periodicity at the proposed slopes to upper bounds on $H_2(m,15)-9m$ and $3H_2(m,18)-34m$, respectively. |
+| Gap slopes and periods | [Focus](formal/Strip/Focus.lean) and [Lower](formal/Strip/Lower.lean) give equivalent one-sided criteria. Width 18 is settled above. The slope-one criterion at width 15 still needs an upper estimate on $H_2(m,15)-9m$. |
 | Full exact gap formulas | Lower.profile15 and Lower.profile18 still require [upper-bound evidence](formal/Strip/Bridge.lean), including short heights and coverage of the scans. [Prune](formal/Strip/Prune.lean) proves two local restrictions. |
 
 The four lists of fixed-height statements concern **attainable weights**. Two lower bounds alone do not determine the difference of two optima. This repository studies constrained extensions on a specified graph family. It makes no claim to prove the Four-Colour Theorem.

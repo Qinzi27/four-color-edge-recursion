@@ -24,11 +24,11 @@ private def rank (rev : Bool) (a : Fin 18) : Nat :=
   if rev then 17 - a.val else a.val
 
 private theorem lower (rev : Bool) (a b c : Fin 18)
-    (ab : Near a b) (ac : Near a c) (different : c ≠ b)
+    (ac : Near a c) (different : c ≠ b)
     (order : rank rev a + 1 = rank rev b) :
     rank rev c + 1 = rank rev a := by
   have ne : c.val ≠ b.val := fun eq => different (Fin.ext eq)
-  unfold Near Next at ab ac
+  unfold Near Next at ac
   cases rev with
   | false =>
     change a.val + 1 = b.val at order
@@ -51,7 +51,7 @@ private theorem endpoint (rev : Bool) (hi : (r,i) ∈ T) (hj : (r,j) ∈ T)
       intro a b atRank ha hb ab order
       by_cases more : ∃ c, (r,c) ∈ T ∧ Near a c ∧ c ≠ b
       · obtain ⟨c, hc, ac, ne⟩ := more
-        have step := lower rev a b c ab ac ne order
+        have step := lower rev a b c ac ne order
         obtain ⟨p, hp, small⟩ :=
           ih (rank rev c) (by omega) c a rfl hc ha (nearFlip ac) step
         exact ⟨p, hp, by omega⟩
