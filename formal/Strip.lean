@@ -16,6 +16,10 @@ import Strip.Grow
 import Strip.Cost
 import Strip.Sharp
 import Strip.Focus
+import Strip.Core
+import Strip.TwoPalette
+import Strip.Tight
+import Strip.Ledger
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -183,3 +187,31 @@ import Strip.Focus
 #print axioms Strip.Sharp.of18
 #print axioms Strip.Focus.reduce15
 #print axioms Strip.Focus.reduce18
+#print axioms Strip.Cost.here
+#print axioms Strip.Cost.outside
+#print axioms Strip.Cost.start
+#print axioms Strip.Core.flip
+#print axioms Strip.Core.apart
+#print axioms Strip.Core.erase_info
+#print axioms Strip.Core.other
+#print axioms Strip.Core.extract
+#print axioms Strip.Core.covered
+#print axioms Strip.TwoPalette.hit
+#print axioms Strip.TwoPalette.exactPair
+#print axioms Strip.TwoPalette.reduce
+#print axioms Strip.Tight.direction
+#print axioms Strip.Tight.slotUnique
+#print axioms Strip.Tight.saturated
+#print axioms Strip.Tight.closed
+#print axioms Strip.Tight.noCorner
+#print axioms Strip.Tight.distinct
+#print axioms Strip.Tight.pins
+#print axioms Strip.Tight.avoidsFrame
+#print axioms Strip.Tight.missing
+#print axioms Strip.Tight.interior
+#print axioms Strip.Ledger.middle_balance
+#print axioms Strip.Ledger.end_balance
+#print axioms Strip.Ledger.total
+#print axioms Strip.Ledger.board
+#print axioms Strip.Ledger.upper18
+#print axioms Strip.Ledger.ceiling18

@@ -17,20 +17,20 @@ open Grid Prune Cells
 
 variable {n j : Nat} {w : List (Pins n)} {P F : List (Cell n)}
 
-private def Inside (w : List (Pins n)) (S : List (Cell n)) (q : Cell n) : Prop :=
+def Inside (w : List (Pins n)) (S : List (Cell n)) (q : Cell n) : Prop :=
   Marked w q ∨ q ∈ S
 
-private structure Paint (w : List (Pins n)) (S : List (Cell n))
+structure Paint (w : List (Pins n)) (S : List (Cell n))
     (g : Cell n → Fin 4) : Prop where
   pin : ∀ q c, Placed w q c → g q = c
   edge : ∀ q r, Inside w S q → Inside w S r → Touch q r → g q ≠ g r
   border : ∀ q, Inside w S q → Border w q → g q ≠ 1
 
-private theorem here {q : Cell n} {c : Fin 4} (h : Placed w q c) : Here w q := by
+theorem here {q : Cell n} {c : Fin 4} (h : Placed w q c) : Here w q := by
   obtain ⟨a, row, _⟩ := h
   exact ⟨a, row⟩
 
-private theorem outside (nd : P.Nodup) (marks : ∀ q, q ∈ P ↔ Marked w q)
+theorem outside (nd : P.Nodup) (marks : ∀ q, q ∈ P ↔ Marked w q)
     (B : List (Cell n)) (small : B.length < P.length) :
     ∃ p c, Placed w p c ∧ p ∉ B := by
   by_cases ex : ∃ p c, Placed w p c ∧ p ∉ B
@@ -44,7 +44,7 @@ private theorem outside (nd : P.Nodup) (marks : ∀ q, q ∈ P ↔ Marked w q)
 
 /-- For every edge between two marked cells there is a third pin to release.
 For a boundary constraint a second pin suffices. -/
-private theorem start (h : (rect n j).minimal w) (nd : P.Nodup)
+theorem start (h : (rect n j).minimal w) (nd : P.Nodup)
     (marks : ∀ q, q ∈ P ↔ Marked w q) (many : 2 < P.length) :
     ∃ g, Paint w [] g := by
   let g : Cell n → Fin 4 := fun q => (w[q.1]?.bind fun a => a q.2).getD 0
