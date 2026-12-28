@@ -65,7 +65,7 @@ private theorem extendPin (D : Data w T) (xi : (x,i) ∈ T) (hx : Mid w x)
       unfold Next at zx
       unfold Mid at hx
       omega
-    exact diffRow (nextFlip zx) i j (Chart.unique D xi (Core.flip (col zx i))
+    exact diffRow zx i j (Chart.unique D xi (Core.flip (col zx i))
       (row x ij) old cell (colour.trans eq.symm))
   · exact pinConflict D xi (row x ij) cell (Core.flip (col zx j)) mark (diffCol x z ij) eq
 
@@ -121,18 +121,22 @@ theorem repeated (D : Data w T) (hn : 4 ≤ n) (dry : Dry w T y)
   -- The congruence proof is short and independent of connectivity here.
   by_cases mod3 : n%3 = 2
   case neg => exact SideCount.repeated hn mod3 D.core dry hi side lone only
-  have first : ∃ j k l : Fin n, Near i j ∧ Near j k ∧ Near k l ∧ k ≠ i ∧
-      l ≠ j ∧ l ≠ i ∧ ((i.val < k.val ∧ k.val < l.val) ∨
-        (l.val < k.val ∧ k.val < i.val)) := by
+  have first : ∃ j k l : Fin n,
+      (i.val = 0 ∧ j.val = 1 ∧ k.val = 2 ∧ l.val = 3) ∨
+      (i.val = n-1 ∧ j.val = n-2 ∧ k.val = n-3 ∧ l.val = n-4) := by
     unfold Centre at side
     by_cases left : i.val = 0
-    · refine ⟨⟨1, by omega⟩, ⟨2, by omega⟩, ⟨3, by omega⟩, ?_⟩
-      simp only [Near, Next]
-      omega
-    · refine ⟨⟨n-2, by omega⟩, ⟨n-3, by omega⟩, ⟨n-4, by omega⟩, ?_⟩
-      simp only [Near, Next]
-      omega
-  obtain ⟨j,k,l,ij,jk,kl,ki,lj,li,orient⟩ := first
+    · exact ⟨⟨1, by omega⟩, ⟨2, by omega⟩, ⟨3, by omega⟩, Or.inl ⟨left,rfl,rfl,rfl⟩⟩
+    · exact ⟨⟨n-2, by omega⟩, ⟨n-3, by omega⟩, ⟨n-4, by omega⟩,
+        Or.inr ⟨by omega,rfl,rfl,rfl⟩⟩
+  obtain ⟨j,k,l,order⟩ := first
+  have ij : Near i j := by unfold Near Next; omega
+  have jk : Near j k := by unfold Near Next; omega
+  have kl : Near k l := by unfold Near Next; omega
+  have ki : k ≠ i := by omega
+  have li : l ≠ i := by omega
+  have orient : (i.val < k.val ∧ k.val < l.val) ∨
+      (l.val < k.val ∧ k.val < i.val) := by omega
   by_cases tk : (y,k) ∈ T
   · exact SideCount.overlap D.core dry only i j k hi tk ij (nearFlip jk) ki
   have pk := (dry.fill k).resolve_right tk
