@@ -42,7 +42,8 @@ DEPENDENCIES = {
     "Strip.Examples": ["Strip.ThreeRows"],
     "Strip.Fixed": ["Strip.ThreeRows"],
     "Strip.Short": ["Strip.Fixed"],
-    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short"],
+    "Strip.Medium": ["Strip.Fixed"],
+    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium"],
 }
 PUBLIC = """Strip.Grid.rect_exact
 Strip.Grid.maximum_exists
@@ -134,7 +135,14 @@ Strip.Short.w18b2h7.realized
 Strip.Short.w18b3h7.realized
 Strip.Short.w15b2h9.realized
 Strip.Short.w15b3h9.realized
-Strip.Short.w18b3h9.realized""".split()
+Strip.Short.w18b3h9.realized
+Strip.Medium.w18b2h11.realized
+Strip.Medium.w15b2h13.realized
+Strip.Medium.w18b3h15.realized
+Strip.Medium.w18b2h17.realized
+Strip.Medium.w15b2h19.realized
+Strip.Medium.w15b2h21.realized
+Strip.Medium.w18b2h23.realized""".split()
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 # This lexical guard is deliberately conservative. The transitive
 # dependency report emitted by Lean is the check of the proof terms.

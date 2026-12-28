@@ -3,6 +3,7 @@ import Strip.Bridge
 import Strip.Resolution
 import Strip.Examples
 import Strip.Short
+import Strip.Medium
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -96,3 +97,10 @@ import Strip.Short
 #print axioms Strip.Short.w15b2h9.realized
 #print axioms Strip.Short.w15b3h9.realized
 #print axioms Strip.Short.w18b3h9.realized
+#print axioms Strip.Medium.w18b2h11.realized
+#print axioms Strip.Medium.w15b2h13.realized
+#print axioms Strip.Medium.w18b3h15.realized
+#print axioms Strip.Medium.w18b2h17.realized
+#print axioms Strip.Medium.w15b2h19.realized
+#print axioms Strip.Medium.w15b2h21.realized
+#print axioms Strip.Medium.w18b2h23.realized

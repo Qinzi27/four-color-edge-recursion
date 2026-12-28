@@ -41,7 +41,8 @@ theorem run {w : List (Pins n)} {s : List Nat} {x : Full n}
     cases s with
     | nil =>
       rw [test] at ok
-      exact ⟨x, rfl, of_decide_eq_true ok⟩
+      have bottom : ∀ i, x i ≠ 1 := of_decide_eq_true ok
+      exact ⟨x, rfl, bottom⟩
     | cons => simp [test] at ok
   | cons a w ih =>
     cases s with

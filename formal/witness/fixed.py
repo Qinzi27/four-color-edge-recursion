@@ -10,7 +10,7 @@ from time import process_time
 from replay import FIXED, board, pins, read, require, size
 from three import OUT, pack, proof
 
-GROUPS = {'Short': (5, 7, 9)}
+GROUPS = {'Short': (5, 7, 9), 'Medium': (11, 13, 15, 17, 19, 21, 23)}
 
 
 def instance(n, j, m, task, fills):
