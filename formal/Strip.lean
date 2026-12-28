@@ -9,6 +9,9 @@ import Strip.Large
 import Strip.Verified
 import Strip.Prune
 import Strip.Lower
+import Strip.Cells
+import Strip.Colouring
+import Strip.Degree
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -156,3 +159,10 @@ import Strip.Lower
 #print axioms Strip.Lower.all18
 #print axioms Strip.Lower.profile15
 #print axioms Strip.Lower.profile18
+#print axioms Strip.Cells.enumerate
+#print axioms Strip.Colouring.unique
+#print axioms Strip.Colouring.nonempty
+#print axioms Strip.Colouring.complete
+#print axioms Strip.Degree.neighbors
+#print axioms Strip.Degree.omit_one
+#print axioms Strip.Degree.card_le

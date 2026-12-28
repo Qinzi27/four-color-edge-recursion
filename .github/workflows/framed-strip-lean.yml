@@ -25,6 +25,7 @@ jobs:
           python3 -B -O formal/witness/fixed.py
           python3 -B -O formal/witness/repeats.py
           python3 -B -O formal/witness/cuts_lean.py
+          python3 -B -O formal/witness/prune_oracle.py
           python3 -B -O formal/witness/viewer.py
           node formal/wide/view-test.mjs
       - name: Verify Lean 4.22.0 and check every module

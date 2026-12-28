@@ -46,6 +46,9 @@ DEPENDENCIES = {
     "Strip.Cuts": ["Strip.Blocks", "Strip.Return"],
     "Strip.Splice": ["Strip.Fixed", "Strip.Seam"],
     "Strip.Prune": ["Strip.Grid"],
+    "Strip.Cells": ["Strip.Prune"],
+    "Strip.Colouring": ["Strip.Prune"],
+    "Strip.Degree": ["Strip.Prune"],
     "Strip.Stairs": ["Strip.Cuts", "Strip.Splice", "Strip.Widths"],
     "Strip.Combs": ["Strip.Cuts", "Strip.Splice", "Strip.Widths"],
     "Strip.Short": ["Strip.Fixed"],
@@ -54,7 +57,7 @@ DEPENDENCIES = {
     "Strip.Large": ["Strip.Fixed"],
     "Strip.Verified": ["Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Bridge"],
     "Strip.Lower": ["Strip.Stairs", "Strip.Combs", "Strip.Verified"],
-    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower"],
+    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower", "Strip.Cells", "Strip.Colouring", "Strip.Degree"],
 }
 PUBLIC = """Strip.Grid.rect_exact
 Strip.Grid.maximum_exists
@@ -200,7 +203,14 @@ Strip.Lower.inputs
 Strip.Lower.all15
 Strip.Lower.all18
 Strip.Lower.profile15
-Strip.Lower.profile18""".split()
+Strip.Lower.profile18
+Strip.Cells.enumerate
+Strip.Colouring.unique
+Strip.Colouring.nonempty
+Strip.Colouring.complete
+Strip.Degree.neighbors
+Strip.Degree.omit_one
+Strip.Degree.card_le""".split()
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 # This lexical guard is deliberately conservative. The transitive
 # dependency report emitted by Lean is the check of the proof terms.
@@ -324,7 +334,7 @@ def compile_all(compiler: str, sources: dict, report: dict) -> None:
         for name in sources:
             # Do not spend minutes on fixed instances after a failed
             # prerequisite for the joint statement. Never emit a pass.
-            if name == batch[0]:
+            if name in ["Strip.Stairs", batch[0]]:
                 require(not failed, f"Lean failed for {failed}")
             if name in batch[1:]:
                 continue
