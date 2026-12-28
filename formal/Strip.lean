@@ -1,4 +1,4 @@
-import Strip.Converse
+import Strip.Drift
 import Strip.Bridge
 import Strip.Resolution
 
@@ -58,3 +58,9 @@ import Strip.Resolution
 #print axioms Strip.Bridge.upper18
 #print axioms Strip.Bridge.from_scans15
 #print axioms Strip.Bridge.from_scans18
+#print axioms Strip.Drift.descending
+#print axioms Strip.Drift.same
+#print axioms Strip.Drift.construct
+#print axioms Strip.Drift.converse
+#print axioms Strip.Drift.gap_criterion
+#print axioms Strip.Drift.maximum_criterion

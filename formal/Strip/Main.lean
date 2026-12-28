@@ -88,7 +88,7 @@ theorem small_period {f : Nat → Int} {B L : Nat} (st : Affine.Stable f B L)
       (fun i => Int.le_of_eq (mono (m+L*i) (by omega)).symm)
     unfold Affine.diff at d
     dsimp [g, Affine.residual] at d
-    simp only [Int.natCast_add, Int.one_mul] at d
+    simp only [Int.one_mul] at d
     rw [Int.mul_sub]
     omega
   have a := estimate s (Or.inl rfl)

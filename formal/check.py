@@ -36,7 +36,8 @@ DEPENDENCIES = {
     "Strip.Upper": ["Strip.Grid"],
     "Strip.Resolution": ["Std"],
     "Strip.Bridge": ["Strip.Profiles", "Strip.Upper"],
-    "Strip": ["Strip.Converse", "Strip.Bridge", "Strip.Resolution"],
+    "Strip.Drift": ["Strip.Converse"],
+    "Strip": ["Strip.Drift", "Strip.Bridge", "Strip.Resolution"],
 }
 PUBLIC = """Strip.Grid.rect_exact
 Strip.Grid.maximum_exists
@@ -92,7 +93,13 @@ Strip.Bridge.threshold18
 Strip.Bridge.upper15
 Strip.Bridge.upper18
 Strip.Bridge.from_scans15
-Strip.Bridge.from_scans18""".split()
+Strip.Bridge.from_scans18
+Strip.Drift.descending
+Strip.Drift.same
+Strip.Drift.construct
+Strip.Drift.converse
+Strip.Drift.gap_criterion
+Strip.Drift.maximum_criterion""".split()
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 # This lexical guard is deliberately conservative. The transitive
 # dependency report emitted by Lean is the check of the proof terms.
@@ -201,7 +208,7 @@ def compile_all(compiler: str, sources: dict, report: dict) -> None:
                 continue
             (base / filename).write_bytes(data)
             output = filename[:-5] + ".olean"
-            proc = subprocess.run([exe, "-o", output, filename], cwd=base, env=env,
+            proc = subprocess.run([exe, "-DwarningAsError=true", "-o", output, filename], cwd=base, env=env,
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                   text=True, timeout=600)
             print(proc.stdout, end="", flush=True)
