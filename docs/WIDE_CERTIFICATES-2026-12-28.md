@@ -132,7 +132,7 @@ $$
 
 对任一合法高度选取第 2 节的板。颜色预算成立，第 3 节证明原板无解，第 4 节证明任意单点释放后有解。若删除不止一点，先取其中任意一点的释放见证，其他删除只会移除约束，同一赋色仍可用。这证明包含极小性。由极大值定义，$T_j\le H_j$。
 
-[Widths.lean](../formal/Strip/Widths.lean) 把 6 个模板与 25 项固定板任务作为 `Inputs`，再推出 `lower15` 和 `lower18`。[Verified.lean](../formal/Strip/Verified.lean)的四条固定列表定理分别对应上表四行。剩余的六个重复族仍为显式前提。
+[Widths.lean](../formal/Strip/Widths.lean) 把 6 个模板与 25 项固定板任务作为 `Inputs`，再推出 `lower15` 和 `lower18`。[Verified.lean](../formal/Strip/Verified.lean)的四条固定列表定理分别对应上表四行。六个重复族由第 5.2 节构造。
 
 ### 5.1　把固定棋盘直接送入 Lean
 
@@ -156,6 +156,16 @@ $$
 **计数及预算转移。** 直接实例共 $3+11+7+2+1=24$ 块。高度 3 的十八列二色见证有 36 个指定，放宽到三色仍满足同一补全和极小性条件，因此给出第 25 项。直接证明所用赋色数为 $79+698+1174+1238=3189$。加上档案中另列的 36 份，得到 $3225$。四份固定列表见 [Verified.lean](../formal/Strip/Verified.lean)。生成代码、输入报告和源码过滤都不能替代相应提交的全量内核检查。
 
 **两次错误对照。** [negative.py](../formal/witness/negative.py) 先编译首个基线。第一份副本释放首行第 2 格，把补全中首行第 1 格从 1 改成框色 2。第二份副本仅把定理中的指定总数从 16 改为 17。两处按自然语言习惯从 1 数起。仅在指定证明行的判定归约为假时才算拒绝成功。超时和语法错误均不计入。
+
+### 5.2　六族重复证书的具体构造
+
+[Blocks](../formal/Strip/Blocks.lean) 保存六组指定块。[Cuts](../formal/Strip/Cuts.lean) 在实际行约束上给出 20 个局部推导。十五列三色族从下往上读。十八列三色族还要沿反向传回禁色条件，跨行只需对应列异色，不能把上下两行直接认作相等。
+
+[Splice](../formal/Strip/Splice.lean) 逐行检查补全，证明每份通过检查的数据给出合法路径。对外块内释放和重复块内释放分开处理。后者在左右各有零块或正数块时分别选择见证。允许额外走一次过渡块，再回到同一完整行的回路。相同端点使回路可作归纳复制。单次释放不在复制段内，所以重复不会多释放指定格。39 个代表情形共 1,334 份完整赋色，检查 1,122 条接缝。详见[复核范围](../formal/witness/REPEAT_PLAN.md)。
+
+[Stairs](../formal/Strip/Stairs.lean) 和 [Combs](../formal/Strip/Combs.lean) 构造全部六份证书。重复次数 $k\ge1$ 时，阶梯和两组三色板都高 $9+2k$，指定数分别为 $74+18k,82+20k,98+24k$。三支横梳板高分别为 $3+3k,4+3k,5+3k$，指定数分别为 $36+34k,36+34k,38+34k$。代回第 2 节的次数，再合并固定板即可得到 [Lower.all15、Lower.all18](../formal/Strip/Lower.lean)。
+
+[边界计数](BOUNDARY-2026-12-28.md) 单独给出普适上界、三行十八列的等号、两种宽度的三色增长率以及差值余项的二色判据。下节讨论的是更强的逐高度精确式。
 
 ## 6　怎样接上两类上界
 
@@ -219,10 +229,10 @@ $$
 
 [离线查看器](WideProof.html)可以在两种模式间切换。在“无解与强制色”中选择任务，从结论点回各个前驱。在“单点释放与补全”中点击深框格，显示与该释放位置对应的完整赋色。模板的深框可选点只限当前代表情形覆盖的位置，虚框指定点请切换到含该点的代表。
 
-从仓库根目录执行[复核说明](../README.md)中的命令。[完整赋色档案](../outputs/odd-formal-wide-2026-12-28-r1.json.gz)和[归结档案](../outputs/odd-formal-resolution-2026-12-28-r1.json.gz)均可离线使用。两个 Python 翻译器会把生成的 Lean 源码与保存版本比较。查看器的数据由 [viewer.py](../formal/witness/viewer.py) 独立重建并比对。
+从仓库根目录执行[复核说明](../README.md)中的命令。[完整赋色档案](../outputs/odd-formal-wide-2026-12-28-r1.json.gz)和[归结档案](../outputs/odd-formal-resolution-2026-12-28-r1.json.gz)均可离线使用。各个 Python 翻译器会把生成的 Lean 源码与保存版本比较。查看器的数据由 [viewer.py](../formal/witness/viewer.py) 独立重建并比对。
 
-- [Verified.profile15 与 Verified.profile18](../formal/Strip/Verified.lean) 的证明依赖六族 Repeats 以及相应 Evidence15 或 Evidence18。依赖项仍是定理参数。
+- [Lower.profile15 与 Lower.profile18](../formal/Strip/Lower.lean) 已提供六族模板，定理前提分别为 Evidence15 和 Evidence18。
 - [Martín H, Minimal non-extensible precolorings and implicit-relations](https://arxiv.org/abs/1104.0510) 研究不可延拓预着色，摘要强调少量顶点构成障碍。本题的量词要求在所有包含极小障碍中再取最大值。[Cruz-Filipe 等, Efficient Certified RAT Verification](https://arxiv.org/abs/1612.02353) 展示借助附加提示和小型验证器复核不可满足性的已有方法。本项目只用单位归结，自己的文件格式没有声称兼容 LRAT。另见[文献比较](FORMAL-2026-12-28.md)。
 - 本轮增加检索 `minimal non-extensible precolorings`、`precoloring extension grids`、`minimal unsatisfiable subsets` 和 `unit propagation proof checking`。没有在所查材料中定位到相同框、预算及高度修正项的完整组合。此结果不能确立优先权。一般的单位归结、循环拼接和有限状态周期方法均有先例。
 
-**English summary.** The 25 fixed obligations use 24 distinct boards. Six repeatable families cover the remaining heights. Unit resolution checks 45 local claims. Explicit colourings after all single-pin releases extend by repeating a checked seam. The upper-bound arguments require separate coverage of actual minimal boards by the scans. Lean checks the implications using the stated candidate heights. Relating post-row indices in the external program to those heights is a separate argument. The fixed-board proofs use direct Lean witnesses and a palette transfer. Python also replays the archives including the six families. The large upper scans have not been reimplemented in Lean.
+**English summary.** The 25 fixed obligations use 24 distinct boards. Six repeatable families cover the remaining heights. Unit resolution checks 45 local claims. Explicit colourings after all single-pin releases extend by repeating a checked seam. The upper-bound arguments require separate coverage of actual minimal boards by the scans. Lean checks the implications using the stated candidate heights. Relating post-row indices in the external program to those heights is a separate argument. The fixed-board proofs use direct Lean witnesses and a palette transfer. Lean constructs all six template certificates. Python independently replays the archives. The large upper scans have not been reimplemented in Lean.
