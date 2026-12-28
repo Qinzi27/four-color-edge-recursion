@@ -30,6 +30,8 @@ import Strip.TreeCount
 import Strip.Corners
 import Strip.Incidence
 import Strip.Combining
+import Strip.Uniqueness
+import Strip.Structural
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -266,3 +268,9 @@ import Strip.Combining
 #print axioms Strip.Combining.exact18
 #print axioms Strip.Combining.tail18
 #print axioms Strip.Combining.dvd18
+#print axioms Strip.Uniqueness.rigid
+#print axioms Strip.Uniqueness.unique
+#print axioms Strip.Uniqueness.canonical
+#print axioms Strip.Structural.charge_iff
+#print axioms Strip.Structural.fromLedger
+#print axioms Strip.Structural.strips

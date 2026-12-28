@@ -160,7 +160,7 @@ private theorem single (nd : S.Nodup) (hr : r ∈ S) :
     by_cases e : a = r
     · subst a
       have z := agree s (fun v => if v = r then 1 else 0) (fun _ => 0)
-        (fun v hv => if_neg (fun eq => fresh (eq ▸ hv)))
+        (fun v hv => if_neg (show v ≠ r from fun eq => fresh (eq ▸ hv)))
       rw [if_pos rfl, z, zero]
     · rw [if_neg e, ih tail ((List.mem_cons.mp hr).resolve_left (Ne.symm e))]
 
@@ -225,6 +225,7 @@ theorem twice (K : Critical w T) (ne : T ≠ []) : edges T + 2 = 2 * T.length :=
     · obtain ⟨y, hy, adj, path⟩ :=
         enter (S := T) K hx (Ne.symm eq) (fun _ h => h) (reachable K hr hx)
       have row := agree T (f x) (fun v => if v = y then 1 else 0) (fun v _ => by
+        change f x v = if v = y then 1 else 0
         by_cases same : v = y
         · subst v
           rw [if_pos rfl]
@@ -253,6 +254,7 @@ theorem twice (K : Critical w T) (ne : T ≠ []) : edges T + 2 = 2 * T.length :=
       rw [if_neg notAdj, show f x y = 0 from if_neg no, show f y x = 0 from if_neg rev]
   have rows := agree T (degree T)
     (fun x => total T (f x) + total T (fun y => f y x)) (fun x hx => by
+      change degree T x = total T (f x) + total T (fun y => f y x)
       rw [degree, filtered, ← add]
       exact agree T _ _ (fun y hy => splitEdge x y hx hy))
   have mass := agree T (fun x => total T (f x) + (if x = r then 1 else 0)) (fun _ => 1) out

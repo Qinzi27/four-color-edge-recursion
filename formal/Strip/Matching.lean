@@ -159,7 +159,8 @@ theorem census (h : (rect n 2).minimal w) (many : 2 < countWord w) (K : Critical
   have whole := balance K.nd allPairs
   have mid := balance (distinctFilter (fun x => !onSide w x) K.nd) innerPairs
   have bw := whole.1
-  have iw := mid.1
+  have iw : ((interior w T).filter black).length =
+      ((interior w T).filter white).length := mid.1
   have bb := splitShade w T black
   have ww := splitShade w T white
   have total : ((boundary w T).filter black).length +
