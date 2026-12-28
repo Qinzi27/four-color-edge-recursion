@@ -52,6 +52,7 @@ DEPENDENCIES = {
     "Strip.Grow": ["Strip.Degree"],
     "Strip.Cost": ["Strip.Cells", "Strip.Colouring", "Strip.Grow"],
     "Strip.Sharp": ["Strip.Cost", "Strip.Examples", "Strip.Widths", "Strip.Converse"],
+    "Strip.Focus": ["Strip.Sharp"],
     "Strip.Stairs": ["Strip.Cuts", "Strip.Splice", "Strip.Widths"],
     "Strip.Combs": ["Strip.Cuts", "Strip.Splice", "Strip.Widths"],
     "Strip.Short": ["Strip.Fixed"],
@@ -59,8 +60,8 @@ DEPENDENCIES = {
     "Strip.Tall": ["Strip.Fixed"],
     "Strip.Large": ["Strip.Fixed"],
     "Strip.Verified": ["Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Bridge"],
-    "Strip.Lower": ["Strip.Stairs", "Strip.Combs", "Strip.Verified", "Strip.Sharp"],
-    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower", "Strip.Cells", "Strip.Colouring", "Strip.Degree", "Strip.Grow", "Strip.Cost", "Strip.Sharp"],
+    "Strip.Lower": ["Strip.Stairs", "Strip.Combs", "Strip.Verified", "Strip.Sharp", "Strip.Focus"],
+    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower", "Strip.Cells", "Strip.Colouring", "Strip.Degree", "Strip.Grow", "Strip.Cost", "Strip.Sharp", "Strip.Focus"],
 }
 PUBLIC = """Strip.Grid.rect_exact
 Strip.Grid.maximum_exists
@@ -207,6 +208,8 @@ Strip.Lower.all15
 Strip.Lower.all18
 Strip.Lower.rate15
 Strip.Lower.rate18
+Strip.Lower.criterion15
+Strip.Lower.criterion18
 Strip.Lower.profile15
 Strip.Lower.profile18
 Strip.Cells.enumerate
@@ -220,8 +223,11 @@ Strip.Grow.component
 Strip.Cost.bound
 Strip.Cost.upper
 Strip.Sharp.thin18
+Strip.Sharp.any18
 Strip.Sharp.of15
-Strip.Sharp.of18""".split()
+Strip.Sharp.of18
+Strip.Focus.reduce15
+Strip.Focus.reduce18""".split()
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 # This lexical guard is deliberately conservative. The transitive
 # dependency report emitted by Lean is the check of the proof terms.
