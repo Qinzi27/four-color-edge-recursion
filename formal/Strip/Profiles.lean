@@ -25,11 +25,11 @@ private theorem subtract15 (m : Nat) (ge : 3 ≤ m) :
   · subst m
     decide
   have left : (three15 m : Int) = ((10*m-8 : Nat) : Int) + (if m = 9 then 2 else 0 : Int) := by
-    rw [three15, if_neg e, if_neg f, Int.ofNat_add, cast_choice] <;> rfl
+    rw [three15, if_neg e, if_neg f, Int.natCast_add, cast_choice] <;> rfl
   have right : (two15 m : Int) = ((9*m-7 : Nat) : Int) +
       (if m = 7 ∨ m = 21 ∨ m = 35 ∨ m = 63 then 2 else
        if m = 13 ∨ m = 41 then 4 else if m = 19 then 6 else 0 : Int) := by
-    rw [two15, if_neg e, if_neg f, Int.ofNat_add, extra15]
+    rw [two15, if_neg e, if_neg f, Int.natCast_add, extra15]
     simp only [cast_choice] <;> rfl
   rw [left, right, Concrete.gap15, if_neg e, if_neg f]
   omega
@@ -44,12 +44,12 @@ private theorem subtract18 (m : Nat) (ge : 3 ≤ m) :
     decide
   have left : (three18 m : Int) = ((12*m-10 : Nat) : Int) +
       (if m = 7 then 1 else if m = 9 then 6 else if m = 15 then 2 else 0 : Int) := by
-    rw [three18, if_neg e, if_neg f, Int.ofNat_add, bonus18]
+    rw [three18, if_neg e, if_neg f, Int.natCast_add, bonus18]
     simp only [cast_choice] <;> rfl
   have right : (two18 m : Int) = ((34*(m/3)+2 : Nat) : Int) +
       (if m%3 = 2 then 2 else 0 : Int) +
       (if m = 11 then 6 else if m = 17 then 4 else if m = 23 then 2 else 0 : Int) := by
-    rw [two18, if_neg e, if_neg f, Int.ofNat_add, Int.ofNat_add, extra18]
+    rw [two18, if_neg e, if_neg f, Int.natCast_add, Int.natCast_add, extra18]
     simp only [cast_choice] <;> rfl
   rw [left, right, Concrete.gap18, if_neg e, if_neg f]
   omega

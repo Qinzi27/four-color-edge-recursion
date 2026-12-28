@@ -122,7 +122,7 @@ theorem board_lower {n j : Nat} {a d z : List (Pins n)}
     (h : Certificate (rect n j) a d z) (k : Nat) :
     countWord a + countWord d*(k+1) + countWord z ≤
       optimum n j (a.length + d.length*(k+1) + z.length) := by
-  have pos := Nat.mul_pos hd (Nat.succ_pos k)
+  have pos : 0 < d.length * (k+1) := Nat.mul_pos hd (Nat.succ_pos k)
   have hm : 0 < a.length + d.length*(k+1) + z.length := by omega
   apply (optimum_spec n j _ hn hj hm).2
   refine ⟨a ++ copies d (k+1) ++ z, ?_, all_minimal h k, ?_⟩

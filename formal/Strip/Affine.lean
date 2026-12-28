@@ -193,11 +193,11 @@ theorem residual_stable {f : Nat → Int} {B L : Nat} (h : Stable f B L)
   intro m hm
   have eq : diff (residual f a b) L (m+L) = b * diff f L (m+L) - a * (L : Int) := by
     unfold diff residual
-    rw [Int.ofNat_add (m+L) L, Int.mul_add a, Int.mul_sub b]
+    rw [Int.natCast_add (m+L) L, Int.mul_add a, Int.mul_sub b]
     omega
   have other : diff (residual f a b) L m = b * diff f L m - a * (L : Int) := by
     unfold diff residual
-    rw [Int.ofNat_add m L, Int.mul_add a, Int.mul_sub b]
+    rw [Int.natCast_add m L, Int.mul_add a, Int.mul_sub b]
     omega
   rw [eq, other, h m hm]
 

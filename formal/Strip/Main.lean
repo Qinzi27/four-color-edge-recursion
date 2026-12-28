@@ -27,7 +27,7 @@ theorem eventual_affine (n j : Nat) (hn : 0 < n) (hj : 0 < j) :
     have h := Grid.countWord_le w
     rw [len, e] at h
     have cast := Int.ofNat_le.mpr h
-    rw [Int.ofNat_mul] at cast
+    rw [Int.natCast_mul] at cast
     exact cast
   have convex (m : Nat) (hm : B+1 ≤ m) :
       Affine.diff (heightMax n j) L m ≤ Affine.diff (heightMax n j) L (m+L) := by
@@ -88,7 +88,7 @@ theorem small_period {f : Nat → Int} {B L : Nat} (st : Affine.Stable f B L)
       (fun i => Int.le_of_eq (mono (m+L*i) (by omega)).symm)
     unfold Affine.diff at d
     dsimp [g, Affine.residual] at d
-    rw [Int.ofNat_add m L, Int.one_mul, Int.one_mul] at d
+    simp only [Int.natCast_add, Int.one_mul] at d
     rw [Int.mul_sub]
     omega
   have a := estimate s (Or.inl rfl)

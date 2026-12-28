@@ -291,7 +291,7 @@ theorem gap_period_dvd (t : Nat) (gap : Nat → Int) (B T : Nat)
   have odd : j % 2 = 1 := by dsimp [j]; omega
   have step := period j hj odd
   unfold widthError at step
-  rw [Int.ofNat_add j T, Int.mul_add (14*(t : Int)+9) (j : Int) (T : Int)] at step
+  rw [Int.natCast_add j T, Int.mul_add (14*(t : Int)+9) (j : Int) (T : Int)] at step
   apply width_dvd (t : Int) (T : Int) (gap (j+T)-gap j)
   · rw [Int.mul_sub]
     omega

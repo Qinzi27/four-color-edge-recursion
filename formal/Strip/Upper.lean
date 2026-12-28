@@ -47,7 +47,7 @@ def score (a b : Int) (m p : Nat) : Int := b * (p : Int) - a * (m : Int)
 theorem score_step (a b : Int) (h p c : Nat) :
     score a b (h+1) (p+c) = score a b h p + score a b 1 c := by
   unfold score
-  rw [Int.ofNat_add p c, Int.ofNat_add h 1, Int.mul_add b, Int.mul_add a]
+  rw [Int.natCast_add p c, Int.natCast_add h 1, Int.mul_add b, Int.mul_add a]
   omega
 
 /-- Only entries marked live have finite potentials. Closure ensures a

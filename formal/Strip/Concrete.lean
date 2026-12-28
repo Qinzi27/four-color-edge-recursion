@@ -63,7 +63,7 @@ theorem certify {f : Nat → Int} {a b M P G : Nat}
   have base : PeriodFrom f a b M P := by
     intro m hm ho
     unfold errorNum
-    rw [step m hm ho, Int.ofNat_add, Int.mul_add, Int.mul_add, rate]
+    rw [step m hm ho, Int.natCast_add, Int.mul_add, Int.mul_add, rate]
     omega
   refine ⟨legal, rate, step, ?_⟩
   intro B t hB oB ht et
