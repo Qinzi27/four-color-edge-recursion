@@ -10,6 +10,16 @@ A rectangular grid is surrounded by one frame of colour 2. At most $j$ colours m
 
 The linked report covers 40 modules, 160 declaration checks and 45 digests. For the larger-budget generalization and the gap criteria below, use the run matching the exact checkout in the build history. The reports refer to immutable commits.
 
+## Odd-height bound at every width
+
+[Settlement.uniform](formal/Strip/Settlement.lean) proves that for **every** width $n\ge4$ and every odd height $m\ge5$,
+$$
+3H_2(m,n)\le 2(n-1)m+6.
+$$
+At width 15 this gives $3H_2(m,15)\le28m+6$. It still leaves a gap to the coefficient $27$ needed in this normalization.
+
+A row with a single tree cell at one of its two ends needs special care. [SideCount](formal/Strip/SideCount.lean) uses a three-column step at widths zero and one modulo three. For the other widths, [ReachSide](formal/Strip/ReachSide.lean) uses a cut in the critical tree to force two successive vertical edges on the same side. [Single](formal/Strip/Single.lean) then forces a turn either towards a known pin or away from the occupied side. [Outward](formal/Strip/Outward.lean) excludes both directions.
+
 ## Width 18 on odd heights
 
 [The theorem statements](formal/Strip/Eighteen.lean) start from the grid optima. Write $\Delta(m)=H_3(m,18)-H_2(m,18)$. For odd $m\ge7$ the conclusions are
@@ -23,6 +33,15 @@ $$
 * For some positive integer $k$, every sufficiently large odd $m$ satisfies $\Delta(m+6k)=\Delta(m)+4k$. This establishes the slope $2/3$. Proving $k=1$ works, determining the first valid height and evaluating the other residue classes need more evidence.
 
 For an audit of this checkout use the run at its exact commit in [build history](https://github.com/Qinzi27/four-color-edge-recursion/actions/workflows/framed-strip-lean.yml?query=branch%3Aformal%2Flean422-framed-strip-20261228). The verification script checks each public declaration's transitive axiom dependencies.
+
+### Exact onset and gap tests at width 18
+
+Write $d_j=H_j-L_j$ for the signed difference between the maximum and the certified lower witness of budget $j$, and $D=d_3-d_2$. [Offsets](formal/Strip/Offsets.lean) proves the exact decomposition and a periodic tail for $D$. The proposed formula holds at a given odd height if and only if the two deficits agree there. [Endpoint.offsets](formal/Strip/Endpoint.lean) shows that the least positive even period is 6 with earliest odd start 25 if and only if both of the following hold.
+
+* $D$ is separately constant on the three progressions starting at 25, 27 and 29 with step six.
+* $D(23)\ne D(29)+2$.
+
+These are equivalent criteria. Their right-hand conditions remain to be proved. A combined upper bound of 577 on $H_3(23,18)+H_2(29,18)$ would suffice for the second test.
 
 ### Proof route
 
