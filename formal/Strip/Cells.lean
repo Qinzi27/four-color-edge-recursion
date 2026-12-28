@@ -51,7 +51,7 @@ private theorem columns (n : Nat) :
     have hi : i.val < (List.finRange n).length := by rw [len]; exact i.isLt
     exact List.mem_iff_getElem.mpr ⟨i.val, hi, Fin.ext (atIndex i.val hi)⟩
 
-private theorem filtered {α : Type} (test : α → Bool) (xs : List α)
+theorem filtered {α : Type} (test : α → Bool) (xs : List α)
     (nd : xs.Nodup) : (xs.filter test).Nodup := by
   induction xs with
   | nil => simp
@@ -67,7 +67,7 @@ private theorem filtered {α : Type} (test : α → Bool) (xs : List α)
       rw [List.filter_cons, if_pos e]
       exact List.nodup_cons.mpr ⟨missing, later⟩
 
-private theorem partition_length {α : Type} (test : α → Bool) (xs : List α) :
+theorem partition_length {α : Type} (test : α → Bool) (xs : List α) :
     (xs.filter test).length + (xs.filter (fun i => !test i)).length = xs.length := by
   induction xs with
   | nil => rfl

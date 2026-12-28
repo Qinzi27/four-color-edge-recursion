@@ -24,6 +24,12 @@ import Strip.Connected
 import Strip.Slide
 import Strip.Acyclic
 import Strip.Branches
+import Strip.Label
+import Strip.Matching
+import Strip.TreeCount
+import Strip.Corners
+import Strip.Incidence
+import Strip.Combining
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -231,3 +237,32 @@ import Strip.Branches
 #print axioms Strip.Branches.simple
 #print axioms Strip.Branches.separate
 #print axioms Strip.Branches.branch
+#print axioms Strip.Cells.filtered
+#print axioms Strip.Cells.partition_length
+#print axioms Strip.Label.forced
+#print axioms Strip.Label.reverse
+#print axioms Strip.Label.labels
+#print axioms Strip.Label.partners
+#print axioms Strip.Matching.balance
+#print axioms Strip.Matching.full
+#print axioms Strip.Matching.inner
+#print axioms Strip.Matching.two
+#print axioms Strip.Matching.census
+#print axioms Strip.TreeCount.adjacent_iff
+#print axioms Strip.TreeCount.orientation
+#print axioms Strip.TreeCount.exchange
+#print axioms Strip.TreeCount.twice
+#print axioms Strip.Corners.rim_iff
+#print axioms Strip.Corners.four
+#print axioms Strip.Incidence.localCount
+#print axioms Strip.Incidence.directions
+#print axioms Strip.Incidence.contacts
+#print axioms Strip.Incidence.layout
+#print axioms Strip.Incidence.identity
+#print axioms Strip.Incidence.boundary
+#print axioms Strip.Incidence.sharpen
+#print axioms Strip.Incidence.upper
+#print axioms Strip.Combining.bounds18
+#print axioms Strip.Combining.exact18
+#print axioms Strip.Combining.tail18
+#print axioms Strip.Combining.dvd18
