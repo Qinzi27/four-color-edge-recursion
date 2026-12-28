@@ -38,6 +38,9 @@ import Strip.Results
 import Strip.Chart
 import Strip.Angles
 import Strip.CombAccounts
+import Strip.Spine
+import Strip.Band
+import Strip.Shift
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -324,3 +327,22 @@ import Strip.CombAccounts
 #print axioms Strip.CombAccounts.certificate1
 #print axioms Strip.CombAccounts.certificate2
 #print axioms Strip.CombAccounts.tight0
+#print axioms Strip.Spine.alternating
+#print axioms Strip.Spine.even
+#print axioms Strip.Band.nextFlip
+#print axioms Strip.Band.nearFlip
+#print axioms Strip.Band.row
+#print axioms Strip.Band.col
+#print axioms Strip.Band.splitTouch
+#print axioms Strip.Band.diffRow
+#print axioms Strip.Band.diffCol
+#print axioms Strip.Band.existsCell
+#print axioms Strip.Band.insideCell
+#print axioms Strip.Band.beyond
+#print axioms Strip.Band.pinNext
+#print axioms Strip.Band.liftCentre
+#print axioms Strip.Band.otherPin
+#print axioms Strip.Shift.turn
+#print axioms Strip.Shift.advance
+#print axioms Strip.Shift.noRun
+#print axioms Strip.Shift.noLink

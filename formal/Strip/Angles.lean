@@ -53,7 +53,8 @@ theorem arms (h : x ∈ bends T z) :
   · exact i.elim (fun e => Or.inl (Or.inl ⟨e, rfl⟩)) (fun e => Or.inr (Or.inl ⟨e, rfl⟩))
   · exact j.elim (fun e => Or.inl (Or.inr ⟨rfl, e⟩)) (fun e => Or.inr (Or.inr ⟨rfl, e⟩))
   · intro eq
-    have same : z.1 = x.1 := congrArg Prod.fst eq
+    have same := congrArg Prod.fst eq
+    change z.1 = x.1 at same
     omega
 
 /-- Every right angle in T has an actual pin in the opposite corner.
@@ -67,7 +68,8 @@ theorem opposite (K : Critical w T) (h : x ∈ bends T z) : Marked w z := by
   have here : Here w z := (K.sub _ a).1
   have away : z ≠ x := by
     intro eq
-    have same : z.1 = x.1 := congrArg Prod.fst eq
+    have same := congrArg Prod.fst eq
+    change z.1 = x.1 at same
     omega
   apply Classical.byContradiction
   intro free
@@ -210,7 +212,8 @@ theorem separated (K : Critical w T) (f : Cell n → Bool)
     exact keep
   have left : (B.filter g).length + 1 ≤ (A.filter f).length :=
     half u hu zu (fun b => b) yes
-  have right := half v hv zv (fun b => !b) (by simp [no])
+  have right : (B.filter (fun p => !g p)).length + 1 ≤ (A.filter (fun p => !f p)).length :=
+    half v hv zv (fun b => !b) (by simp [no])
   have ca := pieces f A
   have cb := pieces g B
   change B.length + 2 ≤ A.length
