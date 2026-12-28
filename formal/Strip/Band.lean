@@ -83,10 +83,10 @@ theorem insideCell (hy : Mid w y) (ci : Centre i) : ¬ Border w (y,i) := by
   simp only [Border]
   omega
 
-theorem beyond (hy : Next y z) (hz : Mid w z) :
+theorem beyond (y : Nat) (hz : Mid w z) :
     ∃ t, Next z t ∧ t ≠ y ∧ t < w.length := by
   unfold Mid at hz
-  unfold Next at hy ⊢
+  unfold Next
   by_cases h : y+1 = z
   · exact ⟨z+1, Or.inl rfl, by omega, by omega⟩
   · exact ⟨z-1, Or.inr (by omega), by omega, by omega⟩

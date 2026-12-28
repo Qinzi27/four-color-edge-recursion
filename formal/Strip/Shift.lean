@@ -36,7 +36,7 @@ theorem turn (D : Data w T) (R : Pair w T y z) (E : Link T y z i j)
     (yes : Pal D (D.L (z,i) (z,j))) :
     ∃ k, Near i k ∧ k ≠ j ∧ Run D y z i k := by
   have ci := R.guard i j E.base E.near E.toTree
-  obtain ⟨t, zt, ty, ht⟩ := beyond R.step R.mid
+  obtain ⟨t, zt, ty, ht⟩ := beyond y R.mid
   obtain ⟨c, pin⟩ := pinNext R.dry E.base E.near
   have down : D.L (z,j) (y,j) = c := (D.paint _ E.toTree).pin _ _ pin
   have left : Pal D (D.L (z,j) (z,i)) := by
@@ -102,7 +102,7 @@ private theorem across (D : Data w T) (R : Pair w T y z)
 step horizontally to a centre. Turning there gives a new run. -/
 theorem advance (D : Data w T) (R : Pair w T y z) (E : Run D y z i j) :
     ∃ k l, Near j k ∧ k ≠ i ∧ Near k l ∧ l ≠ j ∧ Run D y z k l := by
-  obtain ⟨t, zt, ty, ht⟩ := beyond R.step R.mid
+  obtain ⟨t, zt, ty, ht⟩ := beyond y R.mid
   obtain ⟨c, pin⟩ := pinNext R.dry E.1.base E.1.near
   obtain ⟨d, hd, cd⟩ := altColour D (D.pins _ _ pin)
   have ip := across D R E zt ty pin hd cd

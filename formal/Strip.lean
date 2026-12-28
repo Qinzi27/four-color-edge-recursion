@@ -41,6 +41,7 @@ import Strip.CombAccounts
 import Strip.Spine
 import Strip.Band
 import Strip.Shift
+import Strip.Allocation
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -346,3 +347,4 @@ import Strip.Shift
 #print axioms Strip.Shift.advance
 #print axioms Strip.Shift.noRun
 #print axioms Strip.Shift.noLink
+#print axioms Strip.Allocation.own
