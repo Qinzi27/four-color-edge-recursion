@@ -17,10 +17,14 @@ jobs:
           sparse-checkout: |
             formal
             outputs
+            docs
       - name: Replay finite witnesses and compare generated Lean statements
         run: |
           python3 -B -O formal/witness/replay.py
           python3 -B -O formal/witness/three.py
+          python3 -B -O formal/witness/fixed.py
+          python3 -B -O formal/witness/viewer.py
+          node formal/wide/view-test.mjs
       - name: Verify Lean 4.22.0 and check every module
         shell: bash
         run: |
@@ -31,3 +35,6 @@ jobs:
           echo "85097a4d659fe388193a5efb0c413b880e101f1290cc41d00eb60847b18f064e  $archive" | sha256sum --check
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           python3 -B formal/check.py --lean "$RUNNER_TEMP/lean-4.22.0-linux/bin/lean"
+      - name: Check that a false filling and false pin count both fail in Lean
+        if: success() || failure()
+        run: python3 -B formal/witness/negative.py --lean "$RUNNER_TEMP/lean-4.22.0-linux/bin/lean"

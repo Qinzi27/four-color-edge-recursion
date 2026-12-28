@@ -22,7 +22,7 @@ def pack(row, base):
 
 def dependencies(steps):
     """Prune unit deductions not used by the terminal contradiction."""
-    require(0 < len(steps) <= 3000 and steps[-1][0] == 0, 'missing final step')
+    require(0 < len(steps) <= 4000 and steps[-1][0] == 0, 'missing final step')
     active = {len(steps)-1}
     for i in reversed(range(len(steps))):
         if i in active:
@@ -31,14 +31,14 @@ def dependencies(steps):
     return sorted(active)
 
 
-def forbidden(n, y, x):
+def forbidden(n, y, x, height):
     """Recover a boundary inequality at the indicated cell."""
     if y == 0:
         return f'(init {x}) ▸ Ne.symm (e0.1 {x})'
-    if y == 2:
+    if y == height-1:
         return f'stop {x}'
     require(x in (0, n-1), 'not a boundary')
-    return f'e1.2.2.1 {x} (by decide)'
+    return f'e{y}.2.2.1 {x} (by decide)'
 
 
 def neighbour(y, x, r, t):
@@ -53,19 +53,22 @@ def neighbour(y, x, r, t):
 
 def proof(n, task):
     """Type each intermediate fact with its literal's cell and colour."""
+    height = len(task['input']['rows'])
     steps = task['steps']
+    if height == 3:
+        require(len(steps) <= 3000, 'three-row step limit')
     for i in dependencies(steps):
         v, ci, refs = steps[i]
         clause = task['clauses'][ci]
         y,x = divmod((abs(v or clause[0])-1)//4, n)
         c = (abs(v)-1)%4
-        cell = f'{"xyz"[y]} {x}'
+        cell = f'{"xyz"[y]} {x}' if height == 3 else f'r{y} {x}'
         args = ' '.join(f'h{k}' for k in refs)
         if v == 0:
             yield f'  exact empty ({cell}) {args}'
             continue
         if len(clause) == 1:
-            term = f'e{y}.2.2.2 {x} {c} rfl' if v > 0 else forbidden(n,y,x)
+            term = f'e{y}.2.2.2 {x} {c} rfl' if v > 0 else forbidden(n,y,x,height)
         elif len(clause) == 2:
             r,t = divmod((steps[refs[0]][0]-1)//4, n)
             term = f'exclude {neighbour(y,x,r,t)} {args}'

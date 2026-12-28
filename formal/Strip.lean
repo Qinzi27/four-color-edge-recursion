@@ -2,6 +2,7 @@ import Strip.Jump
 import Strip.Bridge
 import Strip.Resolution
 import Strip.Examples
+import Strip.Short
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -80,3 +81,18 @@ import Strip.Examples
 #print axioms Strip.Examples.w18b2.realized
 #print axioms Strip.Examples.both18
 #print axioms Strip.Examples.lower
+#print axioms Strip.Fixed.actual
+#print axioms Strip.Fixed.run
+#print axioms Strip.Fixed.step
+#print axioms Strip.Fixed.witness
+#print axioms Strip.Short.w15b2h5.realized
+#print axioms Strip.Short.w15b3h5.realized
+#print axioms Strip.Short.w18b2h5.realized
+#print axioms Strip.Short.w18b3h5.realized
+#print axioms Strip.Short.w15b2h7.realized
+#print axioms Strip.Short.w15b3h7.realized
+#print axioms Strip.Short.w18b2h7.realized
+#print axioms Strip.Short.w18b3h7.realized
+#print axioms Strip.Short.w15b2h9.realized
+#print axioms Strip.Short.w15b3h9.realized
+#print axioms Strip.Short.w18b3h9.realized
