@@ -14,17 +14,17 @@ namespace Strip.Total
 
 open Grid Prune Cells Allocation
 
-variable {w : Board} {T P F : List Point}
+variable {n : Nat} {w : Board n} {T P F : List (Point n)}
 
 /-- Charges attributable to a single pin. We use at most one spare. -/
-def perPin (T : List Point) (z : Point) : List Token :=
+def perPin (T : List (Point n)) (z : Point n) : List (Token n) :=
   ((Angles.bends T z).map (Token.bend z)) ++
     (if 1 ≤ Angles.extra T z then [Token.extra z] else [])
 
-def outside (T F : List Point) : List Point :=
+def outside (T F : List (Point n)) : List (Point n) :=
   F.filter (fun x => !(decide (x ∈ T)))
 
-def tokens (w : Board) (T P F : List Point) : List Token :=
+def tokens (w : Board n) (T P F : List (Point n)) : List (Token n) :=
   (T.filter (Corners.rim w)).map Token.rim ++
     (P.flatMap (perPin T) ++
       ((outside T F).map (fun x => Token.loose x false) ++
@@ -32,7 +32,7 @@ def tokens (w : Board) (T P F : List Point) : List Token :=
 
 /-- Membership is sufficient. No assumption about the order of any
 of the lists or a particular choice of a payment is made here. -/
-theorem covers (L : Incidence.Layout w T P F) {a : Token} (ok : Valid w T a) :
+theorem covers (L : Incidence.Layout w T P F) {a : Token n} (ok : Valid w T a) :
     a ∈ tokens w T P F := by
   unfold tokens
   cases a with
@@ -77,7 +77,7 @@ theorem covers (L : Incidence.Layout w T P F) {a : Token} (ok : Valid w T a) :
     | false => exact Or.inl (List.mem_map.mpr ⟨x, mem, rfl⟩)
     | true => exact Or.inr (List.mem_map.mpr ⟨x, mem, rfl⟩)
 
-private theorem pin_length (T : List Point) (z : Point) :
+private theorem pin_length (T : List (Point n)) (z : Point n) :
     (perPin T z).length ≤ (Angles.bends T z).length + Angles.extra T z := by
   unfold perPin
   rw [List.length_append, List.length_map]
@@ -89,7 +89,7 @@ private theorem pin_length (T : List Point) (z : Point) :
     change (Angles.bends T z).length + 0 ≤ (Angles.bends T z).length + Angles.extra T z
     omega
 
-private theorem pin_total (T P : List Point) :
+private theorem pin_total (T P : List (Point n)) :
     (P.flatMap (perPin T)).length ≤
       (P.map (fun z => (Angles.bends T z).length)).sum + (P.map (Angles.extra T)).sum := by
   induction P with
@@ -121,9 +121,9 @@ theorem size (L : Incidence.Layout w T P F) :
 
 /-- The hypothesis supplies two distinct tokens of each index from
 one through k. Remove the final index and apply induction to the rest. -/
-private theorem by_index (g : Token → Nat) (k : Nat) (s : List Token)
+private theorem by_index (g : Token n → Nat) (k : Nat) (s : List (Token n))
     (pay : ∀ r : Nat, 0 < r → r ≤ k →
-      ∃ a b : Token, a ≠ b ∧ a ∈ s ∧ b ∈ s ∧ g a = r ∧ g b = r) :
+      ∃ a b : Token n, a ≠ b ∧ a ∈ s ∧ b ∈ s ∧ g a = r ∧ g b = r) :
     2*k ≤ s.length := by
   induction k generalizing s with
   | zero => exact Nat.zero_le _
@@ -131,7 +131,7 @@ private theorem by_index (g : Token → Nat) (k : Nat) (s : List Token)
     let test := fun a => decide (g a = k+1)
     obtain ⟨a, b, ne, ha, hb, ea, eb⟩ := pay (k+1) (by omega) (by omega)
     have nd : [a,b].Nodup := by simp [ne]
-    have sub (x : Token) (mem : x ∈ [a,b]) : x ∈ s.filter test := by
+    have sub (x : Token n) (mem : x ∈ [a,b]) : x ∈ s.filter test := by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at mem
       rcases mem with rfl | rfl
       · exact List.mem_filter.mpr ⟨ha, by simp [test, ea]⟩
@@ -149,7 +149,7 @@ private theorem by_index (g : Token → Nat) (k : Nat) (s : List Token)
 
 /-- There are m - 2 row groups. Rows 0 and 1 share index 1,
 and the last two rows share index m - 2. -/
-theorem bound (L : Incidence.Layout w T P F) (hm : 7 ≤ w.length)
+theorem bound (L : Incidence.Layout w T P F) (hm : 5 ≤ w.length)
     (paid : ∀ r : Nat, 0 < r → r+1 < w.length → Pays w T r) :
     2*w.length ≤ Incidence.cost w T P F + 4 := by
   let g := fun t => zone w (owner w T t)

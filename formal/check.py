@@ -95,7 +95,9 @@ DEPENDENCIES = {
     "Strip.Lower": ["Strip.Stairs", "Strip.Combs", "Strip.Verified", "Strip.Sharp", "Strip.Focus"],
     "Strip.Results": ["Strip.Rays", "Strip.Lower"],
     "Strip.Eighteen": ["Strip.Results", "Strip.Settlement"],
-    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower", "Strip.Cells", "Strip.Colouring", "Strip.Degree", "Strip.Grow", "Strip.Cost", "Strip.Sharp", "Strip.Focus", "Strip.Core", "Strip.TwoPalette", "Strip.Tight", "Strip.Ledger", "Strip.Connected", "Strip.Slide", "Strip.Acyclic", "Strip.Branches", "Strip.Label", "Strip.Matching", "Strip.TreeCount", "Strip.Corners", "Strip.Incidence", "Strip.Combining", "Strip.Uniqueness", "Strip.Structural", "Strip.Rays", "Strip.LoanBlock", "Strip.Results", "Strip.Chart", "Strip.Angles", "Strip.CombAccounts", "Strip.Spine", "Strip.Band", "Strip.Shift", "Strip.Allocation", "Strip.Rigidity", "Strip.Ends", "Strip.SideCount", "Strip.Total", "Strip.DryPay", "Strip.Segments", "Strip.Settlement", "Strip.Eighteen"],
+    "Strip.Offsets": ["Strip.Eighteen"],
+    "Strip.Endpoint": ["Strip.Offsets"],
+    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower", "Strip.Cells", "Strip.Colouring", "Strip.Degree", "Strip.Grow", "Strip.Cost", "Strip.Sharp", "Strip.Focus", "Strip.Core", "Strip.TwoPalette", "Strip.Tight", "Strip.Ledger", "Strip.Connected", "Strip.Slide", "Strip.Acyclic", "Strip.Branches", "Strip.Label", "Strip.Matching", "Strip.TreeCount", "Strip.Corners", "Strip.Incidence", "Strip.Combining", "Strip.Uniqueness", "Strip.Structural", "Strip.Rays", "Strip.LoanBlock", "Strip.Results", "Strip.Chart", "Strip.Angles", "Strip.CombAccounts", "Strip.Spine", "Strip.Band", "Strip.Shift", "Strip.Allocation", "Strip.Rigidity", "Strip.Ends", "Strip.SideCount", "Strip.Total", "Strip.DryPay", "Strip.Segments", "Strip.Settlement", "Strip.Eighteen", "Strip.Offsets", "Strip.Endpoint"],
 }
 PUBLIC = """Strip.Grid.rect_exact
 Strip.Grid.maximum_exists
@@ -430,7 +432,27 @@ Strip.Eighteen.twoError
 Strip.Eighteen.twoPeriodic
 Strip.Eighteen.gapError
 Strip.Eighteen.gapPeriodic
-Strip.Eighteen.recurrence""".split()
+Strip.Eighteen.recurrence
+Strip.Widths.subtract15
+Strip.Widths.subtract18
+Strip.Settlement.grouped
+Strip.Settlement.uniform
+Strip.Settlement.fifteen
+Strip.Offsets.twoBounds
+Strip.Offsets.threeBounds
+Strip.Offsets.diffBounds
+Strip.Offsets.decompose
+Strip.Offsets.exact_iff
+Strip.Offsets.multiples_iff
+Strip.Offsets.shift_iff
+Strip.Offsets.step_iff
+Strip.Offsets.six_iff
+Strip.Offsets.periodic
+Strip.Endpoint.criterion
+Strip.Endpoint.opposite
+Strip.Endpoint.jump
+Strip.Endpoint.sufficient
+Strip.Endpoint.offsets""".split()
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 # This lexical guard is deliberately conservative. The transitive
 # dependency report emitted by Lean is the check of the proof terms.

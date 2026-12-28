@@ -6,21 +6,21 @@ import Strip.Allocation
 Every pin in the row must be covered horizontally. If no pin has a
 spare contact, two tree cells cannot be two columns apart. A tree
 cell then forces another one three columns farther along. Starting
-at either end of eighteen columns, five steps leave an uncovered
-pin at the other end. All column arithmetic below is zero-based.
+at either end, this forces the distance to the other side to
+be one modulo three. All column arithmetic below is zero-based.
 -/
 
 namespace Strip.SideCount
 
 open Grid Prune Cells Cost Band Allocation
 
-variable {w : Board} {T : List Point} {r : Nat} {i : Fin 18}
+variable {n : Nat} {w : Board n} {T : List (Point n)} {r : Nat} {i : Fin n}
 
 /-- Without vertical contacts, a pin between two tree cells has no
 bend that can consume its second contact. -/
 private theorem overlap (K : Strip.Core.Critical w T) (dry : Dry w T r)
     (only : ∀ j, Marked w (r,j) → ∀ z : Nat, Next r z → (z,j) ∉ T)
-    (a b c : Fin 18) (ha : (r,a) ∈ T) (hc : (r,c) ∈ T)
+    (a b c : Fin n) (ha : (r,a) ∈ T) (hc : (r,c) ∈ T)
     (ab : Near a b) (cb : Near c b) (ne : c ≠ a) :
     ∃ j, Marked w (r,j) ∧ 1 ≤ Angles.extra T (r,j) := by
   have pin := pinNext dry ha ab
@@ -32,28 +32,28 @@ private theorem overlap (K : Strip.Core.Critical w T) (dry : Dry w T r)
   exact False.elim (only b pin z (nextFlip step) arm)
 
 set_option maxHeartbeats 2000000 in
-/-- A horizontally covered dry row of width eighteen with exactly one
+/-- A horizontally covered dry row with width not two modulo three with exactly one
 side tree has a spare contact at some actual pin in that row. -/
-theorem repeated (K : Strip.Core.Critical w T) (dry : Band.Dry w T r)
+theorem repeated (hn : 4 ≤ n) (modulus : n%3 ≠ 2) (K : Strip.Core.Critical w T) (dry : Band.Dry w T r)
     (hi : (r,i) ∈ T) (side : ¬ Band.Centre i)
     (uniqueSide : ∀ j, (r,j) ∈ T → ¬ Band.Centre j → j = i)
     (only : ∀ j, Cells.Marked w (r,j) → ∀ z : Nat, Band.Next r z → (z,j) ∉ T) :
     ∃ j, Cells.Marked w (r,j) ∧ 1 ≤ Angles.extra T (r,j) := by
   apply Classical.byContradiction
   intro none
-  have cover (c : Fin 18) (hc : (r,c) ∉ T) :
-      ∃ k : Fin 18, Near c k ∧ (r,k) ∈ T := by
+  have cover (c : Fin n) (hc : (r,c) ∉ T) :
+      ∃ k : Fin n, Near c k ∧ (r,k) ∈ T := by
     have pin := (dry.fill c).resolve_right hc
     obtain ⟨p, hp, adj⟩ := K.dominates _ pin
     rcases splitTouch adj with ⟨z, step, rfl⟩ | ⟨k, near, rfl⟩
     · exact False.elim (only c pin z step hp)
     · exact ⟨k, near, hp⟩
-  have move (a d : Fin 18) (ha : (r,a) ∈ T)
+  have move (a d : Fin n) (ha : (r,a) ∈ T)
       (dist : a.val + 3 = d.val ∨ d.val + 3 = a.val) : (r,d) ∈ T := by
     -- The weighted averages are the two intermediate columns,
     -- in order from a to d for either orientation.
-    let b : Fin 18 := ⟨(2*a.val+d.val)/3, by omega⟩
-    let c : Fin 18 := ⟨(a.val+2*d.val)/3, by omega⟩
+    let b : Fin n := ⟨(2*a.val+d.val)/3, by omega⟩
+    let c : Fin n := ⟨(a.val+2*d.val)/3, by omega⟩
     have ab : Near a b := by unfold Near Next; dsimp [b]; omega
     have cb : Near c b := by unfold Near Next; dsimp [c,b]; omega
     have ne : c ≠ a := by
@@ -71,36 +71,45 @@ theorem repeated (K : Strip.Core.Critical w T) (dry : Band.Dry w T r)
       omega
     subst k
     exact hk
-  have trapped (a c : Fin 18) (ha : (r,a) ∈ T)
-      (last : (i.val = 0 ∧ a.val = 15 ∧ c.val = 17) ∨
-              (i.val = 17 ∧ a.val = 2 ∧ c.val = 0)) : False := by
-    have hc : (r,c) ∉ T := by
-      intro h
-      have eq := uniqueSide c h (by unfold Centre; omega)
-      have same := congrArg Fin.val eq
-      omega
-    obtain ⟨k, near, hk⟩ := cover c hc
-    have ak : Near a k := by unfold Near Next at near ⊢; omega
-    exact dry.sep a k ha ak hk
-  have ends : i = 0 ∨ i = 17 := by
+  -- The opposite endpoint is not a tree cell. The distance from
+  -- any tree cell to that endpoint is therefore one modulo three.
+  have distance (b : Fin n) (endCol : b.val = 0 ∨ b.val+1 = n)
+      (free : (r,b) ∉ T) (d : Nat) :
+      ∀ a : Fin n, (a.val + d = b.val ∨ b.val + d = a.val) →
+        (r,a) ∈ T → d%3 = 1 := by
+    induction d using Nat.strongRecOn with
+    | ind d ih =>
+      intro a sep tree
+      by_cases nearEnd : d ≤ 2
+      · have ne : a.val ≠ b.val := by
+          intro eq
+          have same : a = b := Fin.ext eq
+          subst a
+          exact free tree
+        obtain ⟨k, near, hk⟩ := cover b free
+        have avoid : ¬ Near a k := fun h => dry.sep a k tree h hk
+        unfold Near Next at near avoid
+        omega
+      · let v := if a.val < b.val then a.val + 3 else a.val - 3
+        have bounds : v < n ∧ (a.val+3 = v ∨ v+3 = a.val) ∧
+            (v + (d-3) = b.val ∨ b.val + (d-3) = v) := by
+          unfold v
+          split <;> omega
+        let c : Fin n := ⟨v, bounds.1⟩
+        have step3 := move a c tree bounds.2.1
+        have rem := ih (d-3) (by omega) c bounds.2.2 step3
+        omega
+  let b : Fin n := ⟨if i.val = 0 then n-1 else 0, by split <;> omega⟩
+  have ends : (b.val = 0 ∨ b.val+1 = n) ∧ b.val ≠ i.val ∧
+      (i.val + (n-1) = b.val ∨ b.val + (n-1) = i.val) := by
     unfold Centre at side
-    by_cases left : i.val = 0
-    · exact Or.inl (Fin.ext left)
-    · exact Or.inr (Fin.ext (show i.val = 17 by omega))
-  rcases ends with e | e
-  · subst i
-    have h3 := move 0 3 hi (by decide)
-    have h6 := move 3 6 h3 (by decide)
-    have h9 := move 6 9 h6 (by decide)
-    have h12 := move 9 12 h9 (by decide)
-    have h15 := move 12 15 h12 (by decide)
-    exact trapped 15 17 h15 (by decide)
-  · subst i
-    have h14 := move 17 14 hi (by decide)
-    have h11 := move 14 11 h14 (by decide)
-    have h8 := move 11 8 h11 (by decide)
-    have h5 := move 8 5 h8 (by decide)
-    have h2 := move 5 2 h5 (by decide)
-    exact trapped 2 0 h2 (by decide)
+    dsimp [b]
+    split <;> omega
+  have free : (r,b) ∉ T := by
+    intro hit
+    have eq := uniqueSide b hit (by unfold Centre; omega)
+    exact ends.2.1 (congrArg Fin.val eq)
+  have rem := distance b ends.1 free (n-1) i ends.2.2 hi
+  omega
 
 end Strip.SideCount

@@ -5,9 +5,9 @@ import Strip.Segments
 import Strip.Structural
 
 /-!
-# The width-eighteen cost inequality on arbitrary minimal boards
+# A uniform odd-height cost inequality and its width-eighteen application
 
-Only the original two-colour budget and odd height are needed. We count
+The uniform argument here treats widths zero or one modulo three. We count
 the actual charges directly. No row-account coverage or scan is assumed.
 -/
 
@@ -15,40 +15,69 @@ namespace Strip.Settlement
 
 open Grid Prune Cells Cost Band Allocation Widths Affine
 
-variable {w : Board} {T : List Point}
+variable {n : Nat} {w : Board n} {T : List (Point n)}
 
-theorem middle (D : Chart.Data w T) (odd : w.length % 2 = 1)
+theorem middle (hn : 4 ≤ n) (modulus : n%3 ≠ 2) (D : Chart.Data w T) (odd : w.length % 2 = 1)
     {r : Nat} (low : 2 ≤ r) (high : r+2 < w.length) : Pays w T r := by
   by_cases extra : ∃ i, Loose w T (r,i)
-  · exact Ends.loose extra
-  have fill (i : Fin 18) : Inside w T (r,i) := by
+  · exact Ends.loose hn extra
+  have fill (i : Fin n) : Inside w T (r,i) := by
     by_cases pin : Marked w (r,i)
     · exact Or.inl pin
     apply Or.inr
     exact Classical.byContradiction (fun no =>
       extra ⟨i, ⟨existsCell (by omega) i, pin⟩, no⟩)
   have mid : Mid w r := ⟨by omega, by omega⟩
-  by_cases edge : ∃ i j : Fin 18, (r,i) ∈ T ∧ (r,j) ∈ T ∧ Near i j
+  by_cases edge : ∃ i j : Fin n, (r,i) ∈ T ∧ (r,j) ∈ T ∧ Near i j
   · exact Segments.pays D mid edge
   by_cases tree : ∃ i, (r,i) ∈ T
-  · have sep (i j : Fin 18) (ti : (r,i) ∈ T) (ij : Near i j) (tj : (r,j) ∈ T) :
+  · have sep (i j : Fin n) (ti : (r,i) ∈ T) (ij : Near i j) (tj : (r,j) ∈ T) :
         False := edge ⟨i,j,ti,tj,ij⟩
-    exact DryPay.pays D ⟨mid,fill,sep,tree⟩ ⟨low,high⟩ odd
-  · exact Ends.allPins D.core low high
+    exact DryPay.pays hn modulus D ⟨mid,fill,sep,tree⟩ ⟨low,high⟩ odd
+  · exact Ends.allPins hn D.core low high
       (fun i => (fill i).resolve_right (fun hit => tree ⟨i,hit⟩))
 
-theorem charge : Structural.Charge := by
-  intro w T P F hm odd h many L
+theorem grouped (hn : 4 ≤ n) (modulus : n%3 ≠ 2)
+    (hm : 5 ≤ w.length) (odd : w.length%2 = 1)
+    (h : (rect n 2).minimal w) (many : 2 < countWord w)
+    {P F : List (Point n)} (L : Incidence.Layout w T P F) :
+    2*w.length ≤ Incidence.cost w T P F + 4 := by
   obtain ⟨D⟩ := Chart.obtainData h many L.core
   apply Total.bound L hm
   intro r lo hi
   by_cases top : r = 1
   · subst r
-    exact Ends.top L.core hm
+    exact Ends.top hn L.core hm
   by_cases bot : r = w.length-2
   · subst r
-    exact Ends.bottom L.core hm
-  exact middle D odd (by omega) (by omega)
+    exact Ends.bottom hn L.core hm
+  exact middle hn modulus D odd (by omega) (by omega)
+
+/-- No hypothesis on scans, row accounts or witness families. -/
+theorem uniform (n m : Nat) (hn : 4 ≤ n) (modulus : n%3 ≠ 2)
+    (hm : 5 ≤ m) (odd : m%2 = 1) :
+    3*optimum n 2 m ≤ 2*((n-1)*m)+6 := by
+  obtain ⟨w, len, h, count⟩ := (optimum_spec n 2 m (by omega) (by decide) (by omega)).1
+  by_cases many : 2 < countWord w
+  · obtain ⟨T, P, F, L⟩ := Incidence.layout h many
+    have eq := Incidence.identity L
+    have fee := grouped hn modulus (by omega) (by omega) h many L
+    have area : w.length*n = (n-1)*m + m := by
+      rw [len, Nat.mul_comm m n]
+      have succ : (n-1).succ = n := by omega
+      exact (congrArg (fun a => a*m) succ.symm).trans (Nat.succ_mul (n-1) m)
+    rw [area] at eq
+    omega
+  · omega
+
+theorem fifteen (m : Nat) (hm : 5 ≤ m) (odd : m%2 = 1) :
+    3*optimum 15 2 m ≤ 28*m+6 := by
+  have h := uniform 15 m (by decide) (by decide) hm odd
+  omega
+
+theorem charge : Structural.Charge := by
+  intro w T P F hm odd h many L
+  exact grouped (by decide) (by decide) (by omega) odd h many L
 
 theorem upper (m : Nat) (hm : 7 ≤ m) (odd : m%2 = 1) :
     3*optimum 18 2 m ≤ 34*m+6 :=

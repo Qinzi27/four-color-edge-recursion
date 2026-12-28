@@ -50,6 +50,8 @@ import Strip.DryPay
 import Strip.Segments
 import Strip.Settlement
 import Strip.Eighteen
+import Strip.Offsets
+import Strip.Endpoint
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -386,3 +388,23 @@ import Strip.Eighteen
 #print axioms Strip.Eighteen.gapError
 #print axioms Strip.Eighteen.gapPeriodic
 #print axioms Strip.Eighteen.recurrence
+#print axioms Strip.Widths.subtract15
+#print axioms Strip.Widths.subtract18
+#print axioms Strip.Settlement.grouped
+#print axioms Strip.Settlement.uniform
+#print axioms Strip.Settlement.fifteen
+#print axioms Strip.Offsets.twoBounds
+#print axioms Strip.Offsets.threeBounds
+#print axioms Strip.Offsets.diffBounds
+#print axioms Strip.Offsets.decompose
+#print axioms Strip.Offsets.exact_iff
+#print axioms Strip.Offsets.multiples_iff
+#print axioms Strip.Offsets.shift_iff
+#print axioms Strip.Offsets.step_iff
+#print axioms Strip.Offsets.six_iff
+#print axioms Strip.Offsets.periodic
+#print axioms Strip.Endpoint.criterion
+#print axioms Strip.Endpoint.opposite
+#print axioms Strip.Endpoint.jump
+#print axioms Strip.Endpoint.sufficient
+#print axioms Strip.Endpoint.offsets

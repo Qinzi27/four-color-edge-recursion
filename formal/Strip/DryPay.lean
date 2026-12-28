@@ -14,7 +14,7 @@ namespace Strip.DryPay
 
 open Grid Prune Cells Cost Strip.Core Chart Band Allocation
 
-variable {w : Board} {T : List Point} {r z : Nat} {i j : Fin 18}
+variable {n : Nat} {w : Board n} {T : List (Point n)} {r z : Nat} {i j : Fin n}
 
 private theorem rim (hi : (r,i) ∈ T) (side : ¬ Centre i) :
     Valid w T (.rim (r,i)) := by
@@ -54,12 +54,12 @@ theorem beside (D : Data w T) (dry : Dry w T r) (hi : (r,i) ∈ T)
     unfold Near Next at ij
     omega
 
-theorem pays (D : Data w T) (dry : Dry w T r) (deep : Rigidity.Deep w r)
+theorem pays (hn : 4 ≤ n) (modulus : n%3 ≠ 2) (D : Data w T) (dry : Dry w T r) (deep : Rigidity.Deep w r)
     (odd : w.length%2 = 1) : Pays w T r := by
   obtain ⟨a, ha, side⟩ := Rigidity.sideTree D dry deep odd
   apply Classical.byContradiction
   intro no
-  have lone (b : Fin 18) (hb : (r,b) ∈ T) (sb : ¬ Centre b) : b = a := by
+  have lone (b : Fin n) (hb : (r,b) ∈ T) (sb : ¬ Centre b) : b = a := by
     apply Classical.byContradiction
     intro ne
     apply no
@@ -69,10 +69,10 @@ theorem pays (D : Data w T) (dry : Dry w T r) (deep : Rigidity.Deep w r)
   have guarded (s : Nat) (rs : Next r s) : Guard T r s := by
     intro p q hp pq sq
     exact Classical.byContradiction (fun sp => no (beside D dry hp sp pq rs sq))
-  have only (b : Fin 18) (pin : Marked w (r,b)) (s : Nat) (rs : Next r s)
+  have only (b : Fin n) (pin : Marked w (r,b)) (s : Nat) (rs : Next r s)
       (hit : (s,b) ∈ T) : False :=
     Rigidity.noFill D ⟨dry, rs, Rigidity.beside deep rs, guarded s rs⟩ pin hit
-  obtain ⟨b, pin, fee⟩ := SideCount.repeated D.core dry ha side lone only
+  obtain ⟨b, pin, fee⟩ := SideCount.repeated hn modulus D.core dry ha side lone only
   exact no (plusExtra ha side pin fee)
 
 end Strip.DryPay

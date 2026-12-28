@@ -14,16 +14,16 @@ namespace Strip.Segments
 
 open Grid Prune Band Allocation
 
-variable {w : Board} {T : List Point} {r : Nat} {i j : Fin 18}
+variable {n : Nat} {w : Board n} {T : List (Point n)} {r : Nat} {i j : Fin n}
 
-private def EndAt (T : List Point) (r : Nat) (i : Fin 18) : Prop :=
+private def EndAt (T : List (Point n)) (r : Nat) (i : Fin n) : Prop :=
   (r,i) ∈ T ∧ ∃ j, (r,j) ∈ T ∧ Near i j ∧
     ∀ k, (r,k) ∈ T → Near i k → k = j
 
-private def rank (rev : Bool) (a : Fin 18) : Nat :=
-  if rev then 17 - a.val else a.val
+private def rank (rev : Bool) (a : Fin n) : Nat :=
+  if rev then n-1 - a.val else a.val
 
-private theorem lower (rev : Bool) (a b c : Fin 18)
+private theorem lower (rev : Bool) (a b c : Fin n)
     (ac : Near a c) (different : c ≠ b)
     (order : rank rev a + 1 = rank rev b) :
     rank rev c + 1 = rank rev a := by
@@ -35,15 +35,15 @@ private theorem lower (rev : Bool) (a b c : Fin 18)
     change c.val + 1 = a.val
     omega
   | true =>
-    change 17 - a.val + 1 = 17 - b.val at order
-    change 17 - c.val + 1 = 17 - a.val
+    change n-1 - a.val + 1 = n-1 - b.val at order
+    change n-1 - c.val + 1 = n-1 - a.val
     omega
 
 /-- Walk away from j, measuring distance to the chosen side. -/
 private theorem endpoint (rev : Bool) (hi : (r,i) ∈ T) (hj : (r,j) ∈ T)
     (ij : Near i j) (dir : rank rev i + 1 = rank rev j) :
     ∃ a, EndAt T r a ∧ rank rev a ≤ rank rev i := by
-  have walk (d : Nat) : ∀ a b : Fin 18, rank rev a = d →
+  have walk (d : Nat) : ∀ a b : Fin n, rank rev a = d →
       (r,a) ∈ T → (r,b) ∈ T → Near a b → rank rev a + 1 = rank rev b →
       ∃ p, EndAt T r p ∧ rank rev p ≤ d := by
     induction d using Nat.strongRecOn with
@@ -60,14 +60,14 @@ private theorem endpoint (rev : Bool) (hi : (r,i) ∈ T) (hj : (r,j) ∈ T)
         exact Classical.byContradiction (fun ne => more ⟨c, hc, ac, ne⟩)
   exact walk (rank rev i) i j rfl hi hj ij dir
 
-private def position : Token → Fin 18
+private def position : Token n → Fin n
   | .rim x => x.2
   | .bend _ x => x.2
   | .extra x => x.2
   | .loose x _ => x.2
 
 private theorem charge (D : Chart.Data w T) (mid : Mid w r) (atEnd : EndAt T r i) :
-    ∃ t : Token, Valid w T t ∧ owner w T t = r ∧ position t = i := by
+    ∃ t : Token n, Valid w T t ∧ owner w T t = r ∧ position t = i := by
   obtain ⟨hi, j, hj, ij, only⟩ := atEnd
   by_cases ci : Centre i
   · obtain ⟨p, hp, adj, _, avoid⟩ :=
@@ -91,11 +91,11 @@ private theorem forward (D : Chart.Data w T) (mid : Mid w r)
   have near : Near i j := Or.inl ij
   obtain ⟨a, ha, left⟩ := endpoint false hi hj near ij
   have rev : rank true j + 1 = rank true i := by
-    change 17 - j.val + 1 = 17 - i.val
+    change n-1 - j.val + 1 = n-1 - i.val
     omega
   obtain ⟨b, hb, right⟩ := endpoint true hj hi (nearFlip near) rev
   change a.val ≤ i.val at left
-  change 17 - b.val ≤ 17 - j.val at right
+  change n-1 - b.val ≤ n-1 - j.val at right
   have ne : a ≠ b := by
     intro eq
     have same := congrArg Fin.val eq
@@ -107,7 +107,7 @@ private theorem forward (D : Chart.Data w T) (mid : Mid w r)
   exact ne (px.symm.trans ((congrArg position eq).trans py))
 
 theorem pays (D : Chart.Data w T) (mid : Band.Mid w r)
-    (edge : ∃ i j : Fin 18, (r,i) ∈ T ∧ (r,j) ∈ T ∧ Band.Near i j) :
+    (edge : ∃ i j : Fin n, (r,i) ∈ T ∧ (r,j) ∈ T ∧ Band.Near i j) :
     Pays w T r := by
   obtain ⟨a, b, ha, hb, ab⟩ := edge
   exact ab.elim (forward D mid ha hb) (forward D mid hb ha)

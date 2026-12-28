@@ -16,7 +16,7 @@ private theorem cast_choice (p : Prop) [Decidable p] (u v : Nat) :
     ((if p then u else v : Nat) : Int) = if p then (u : Int) else (v : Int) := by
   by_cases t : p <;> simp [t]
 
-private theorem subtract15 (m : Nat) (ge : 3 ≤ m) :
+theorem subtract15 (m : Nat) (ge : 3 ≤ m) :
     (three15 m : Int) - two15 m = Concrete.gap15 m := by
   by_cases e : m = 3
   · subst m
@@ -34,7 +34,7 @@ private theorem subtract15 (m : Nat) (ge : 3 ≤ m) :
   rw [left, right, Concrete.gap15, if_neg e, if_neg f]
   omega
 
-private theorem subtract18 (m : Nat) (ge : 3 ≤ m) :
+theorem subtract18 (m : Nat) (ge : 3 ≤ m) :
     (three18 m : Int) - two18 m = Concrete.gap18 m := by
   by_cases e : m = 3
   · subst m
