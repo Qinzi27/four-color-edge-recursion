@@ -46,6 +46,10 @@ import Strip.Rigidity
 import Strip.Ends
 import Strip.SideCount
 import Strip.Total
+import Strip.DryPay
+import Strip.Segments
+import Strip.Settlement
+import Strip.Eighteen
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -366,3 +370,19 @@ import Strip.Total
 #print axioms Strip.Total.covers
 #print axioms Strip.Total.size
 #print axioms Strip.Total.bound
+#print axioms Strip.DryPay.beside
+#print axioms Strip.DryPay.pays
+#print axioms Strip.Segments.pays
+#print axioms Strip.Settlement.middle
+#print axioms Strip.Settlement.charge
+#print axioms Strip.Settlement.upper
+#print axioms Strip.Settlement.twoBounds
+#print axioms Strip.Settlement.twoTail
+#print axioms Strip.Settlement.gain
+#print axioms Strip.Eighteen.ceiling
+#print axioms Strip.Eighteen.exactMultiples
+#print axioms Strip.Eighteen.twoError
+#print axioms Strip.Eighteen.twoPeriodic
+#print axioms Strip.Eighteen.gapError
+#print axioms Strip.Eighteen.gapPeriodic
+#print axioms Strip.Eighteen.recurrence

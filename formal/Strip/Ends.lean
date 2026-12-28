@@ -20,10 +20,9 @@ private theorem twins {x : Point} (h : Loose w T x)
   own (a := .loose x false) (b := .loose x true) (by simp) h h (pay false) (pay true)
 
 /-- A nonempty loose part pays at least two units on its own row.
-The critical board and row bounds are kept for a uniform row interface. -/
-theorem loose {r : Nat} (K : Core.Critical w T) (hr : r < w.length)
+On a wholly loose row, column two is always retained. -/
+theorem loose {r : Nat}
     (existsU : ∃ i, Loose w T (r,i)) : Pays w T r := by
-  clear K hr
   by_cases empty : EmptyRow w T r
   · apply twins (empty ⟨2, by decide⟩)
     intro b
@@ -116,7 +115,7 @@ private theorem boundary (K : Core.Critical w T) (hm : 7 ≤ w.length)
     (endRow : r = 0 ∨ r+1 = w.length) : Pays w T r := by
   have hr : r < w.length := by omega
   by_cases has : ∃ i, Loose w T (r,i)
-  · exact loose K hr has
+  · exact loose has
   have corner (i : Fin 18) (side : i.val = 0 ∨ i.val+1 = 18) : Marked w (r,i) := by
     apply Classical.byContradiction
     intro free
