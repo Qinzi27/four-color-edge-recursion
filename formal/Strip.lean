@@ -32,6 +32,9 @@ import Strip.Incidence
 import Strip.Combining
 import Strip.Uniqueness
 import Strip.Structural
+import Strip.Rays
+import Strip.LoanBlock
+import Strip.Results
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -274,3 +277,19 @@ import Strip.Structural
 #print axioms Strip.Structural.charge_iff
 #print axioms Strip.Structural.fromLedger
 #print axioms Strip.Structural.strips
+#print axioms Strip.Rays.alternative
+#print axioms Strip.Rays.upper15
+#print axioms Strip.Rays.upper18
+#print axioms Strip.Rays.of15
+#print axioms Strip.Rays.of18
+#print axioms Strip.LoanBlock.balances
+#print axioms Strip.LoanBlock.prepend
+#print axioms Strip.LoanBlock.block
+#print axioms Strip.LoanBlock.iterate
+#print axioms Strip.Results.upper15
+#print axioms Strip.Results.upper18
+#print axioms Strip.Results.alternative15
+#print axioms Strip.Results.alternative18
+#print axioms Strip.Results.bounds18
+#print axioms Strip.Results.exact18
+#print axioms Strip.Results.tail18

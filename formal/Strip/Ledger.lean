@@ -75,13 +75,15 @@ structure Fits (x : Row) : Prop where
 bend on a side edge, separate from the bends used for endpoints. The
 other rows can lend two per neighbour when entirely loose, one per
 neighbour with two loose cells, or a single unit with one loose cell
-and a spare frame contact. -/
+and a spare frame contact. In that last case a duplicate contact
+can pay a second loan when both neighbours ask on the same side. -/
 def Lends (x : Row) : Prop :=
   (0 < x.runs ∧ 2*x.runs = x.endFrame + x.endTurn ∧ x.endFrame ≤ x.frame ∧
     x.endTurn + x.tip ≤ x.top.bendUp + x.bot.bendDown ∧ x.paid ≤ x.tip + 2*x.loose) ∨
   (x.loose = 18 ∧ x.top.giveUp ≤ 2 ∧ x.bot.giveDown ≤ 2) ∨
   (2 ≤ x.loose ∧ x.top.giveUp ≤ 1 ∧ x.bot.giveDown ≤ 1) ∨
-  (x.loose = 1 ∧ (x.paid = 0 ∨ (0 < x.frame ∧ x.paid ≤ 1))) ∨
+  (x.loose = 1 ∧ (x.paid = 0 ∨ (0 < x.frame ∧ x.paid ≤ 1) ∨
+    (0 < x.frame ∧ 0 < x.extra ∧ x.paid ≤ 2))) ∨
   (x.runs = 0 ∧ x.loose = 0 ∧ x.paid = 0)
 
 /-- In the one-sided case, there is a spare contact, an incoming loan,

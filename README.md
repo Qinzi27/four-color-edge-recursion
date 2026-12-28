@@ -10,6 +10,14 @@ A rectangular grid is surrounded by one frame of colour 2. At most $j$ colours m
 
 The linked report covers 40 modules, 160 declaration checks and 45 digests. For the larger-budget generalization and the gap criteria below, use the run matching the exact checkout in the build history. The reports refer to immutable commits.
 
+## Critical trees and the open geometric step
+
+[Core](formal/Strip/Core.lean), [Tight](formal/Strip/Tight.lean), [Connected](formal/Strip/Connected.lean) and [Acyclic](formal/Strip/Acyclic.lean) extract a tree from any minimal conflict with at least three pins. [Uniqueness](formal/Strip/Uniqueness.lean) concerns the remaining tree and pins after deleting a tree vertex. [Matching](formal/Strip/Matching.lean) gives separate black and white counts for the boundary and interior under budget two.
+
+[Incidence](formal/Strip/Incidence.lean) proves the exact cost identity and, when both dimensions are at least four, $3H_j+2\le 2mn$. [Results](formal/Strip/Results.lean) bounds both scaled gap errors from above. Either the error has a periodic odd tail or it drops by a fixed positive integer along an entire odd arithmetic progression.
+
+At width 18, [Structural.charge_iff](formal/Strip/Structural.lean) identifies the missing inequality $C\ge 2m-4$ on critical layouts for odd $m\ge7$. [Ledger](formal/Strip/Ledger.lean) proves that compatible row accounts suffice. [LoanBlock](formal/Strip/LoanBlock.lean) checks a repeatable block. Constructing accounts for **every** relevant layout is open in Lean. The last three statements of Results require the cost inequality. [Combining.dvd18](formal/Strip/Combining.lean) shows that any positive even period of the proposed scaled error must be divisible by six. Period six itself still needs evidence.
+
 ## What the statements prove
 
 | Statement | Evidence and scope |
