@@ -1,0 +1,151 @@
+import Strip.ThreeRows
+
+/-! The shared, unflipped pin words used in cuts and completions. -/
+namespace Strip.Blocks
+open Grid ThreeRows
+
+namespace stairs15
+def a : List (Pins 15) := [
+  -- 3X1X31X31X31X3.
+  pins 1661101715523]
+def d : List (Pins 15) := [
+  -- 1X3X13X13X13X1.
+  pins 576651890881,
+  -- 3X1X31X31X31X3.
+  pins 1661101715523]
+def z : List (Pins 15) := [
+  -- 1X3X13X13X13XX1
+  pins 4424942588097,
+  -- 3X1X31X31X3.1X3
+  pins 13266103349315,
+  -- 1X3X13X13XX13X1
+  pins 4612847407297,
+  -- 3X1X31X3.1X31X3
+  pins 13288769368131,
+  -- 1X3X13XX13X13X1
+  pins 4613214408897,
+  -- 3X1X3.1X31X31X3
+  pins 13288813637699,
+  -- 1XXXX13X13X13X1
+  pins 4613215125505,
+  -- .3X1XXXXXXXXXX3
+  pins 13194139533848]
+end stairs15
+
+namespace three15
+def a : List (Pins 15) := [
+  -- .13131313131313
+  pins 13962052416200,
+  -- 3XXXXXXXXXXXXXX
+  pins 3,
+  -- .2131313131313X
+  pins 1745256552016,
+  -- .321313231212XX
+  pins 148365947544,
+  -- 1XXXXXXXXXXXXX3
+  pins 13194139533313,
+  -- 3X12X32X13X23X1
+  pins 4621804864579,
+  -- 1X31X21X32X31X3
+  pins 13288947909313,
+  -- 3X12X13X13X23X1
+  pins 4621805061187]
+def d : List (Pins 15) := [
+  -- 1X31X31X32X31X3
+  pins 13288947942081,
+  -- 3X13X13X13X23X1
+  pins 4621805061699]
+def z : List (Pins 15) := [
+  -- 1X31X31X31X31X3
+  pins 13288813724353]
+end three15
+
+namespace three18
+def a : List (Pins 18) := [
+  -- .31XX313131313131.
+  pins 393171396034648,
+  -- 1X23XXXXXXXXXXXXX3
+  pins 6755399441057409,
+  -- 3X12X1313131313121
+  pins 2863896191599683,
+  -- 1X31X212132313123X
+  pins 920938048979649,
+  -- 3X13XXXXXXXXXXXXXX
+  pins 1603,
+  -- 1X31X32X31X23X21X3
+  pins 6799603429638849,
+  -- 3X12X13X12X12X13X1
+  pins 2361897291383875,
+  -- 1X31X21X31X21X21X3
+  pins 6799465990390465]
+def d : List (Pins 18) := [
+  -- 3X12X13X12X13X13X1
+  pins 2361966010860611,
+  -- 1X31X21X31X21X31X3
+  pins 6803864036901569]
+def z : List (Pins 18) := [
+  -- 3XXXX13X13X13X13X1
+  pins 2361966145077251]
+end three18
+
+namespace comb18r0
+def a : List (Pins 18) := [
+  -- 313131313131313131
+  pins 3145371168322251]
+def d : List (Pins 18) := [
+  -- XXXXXXXXXXXXXXXXXX
+  pins 0,
+  -- 13131313131313131X
+  pins 393171396040281,
+  -- 31313131313131313X
+  pins 893571354637003]
+def z : List (Pins 18) := [
+  -- XXXXXXXXXXXXXXXXXX
+  pins 0,
+  -- 131313131313131313
+  pins 7148570837096025]
+end comb18r0
+
+namespace comb18r1
+def a : List (Pins 18) := [
+  -- 313131313131313131
+  pins 3145371168322251]
+def d : List (Pins 18) := [
+  -- XXXXXXXXXXXXXXXXXX
+  pins 0,
+  -- 13131313131313131X
+  pins 393171396040281,
+  -- 31313131313131313X
+  pins 893571354637003]
+def z : List (Pins 18) := [
+  -- XXXXXXXXXXXXXXXXXX
+  pins 0,
+  -- 131313131313131313
+  pins 7148570837096025,
+  -- ..................
+  pins 0]
+end comb18r1
+
+namespace comb18r2
+def a : List (Pins 18) := [
+  -- 1................3
+  pins 6755399441055745,
+  -- X3..............1X
+  pins 281474976710680,
+  -- X1313131313131313X
+  pins 893571354637000]
+def d : List (Pins 18) := [
+  -- XXXXXXXXXXXXXXXXXX
+  pins 0,
+  -- 13131313131313131X
+  pins 393171396040281,
+  -- 31313131313131313X
+  pins 893571354637003]
+def z : List (Pins 18) := [
+  -- XXXXXXXXXXXXXXXXXX
+  pins 0,
+  -- 131313131313131313
+  pins 7148570837096025]
+end comb18r2
+
+end Strip.Blocks

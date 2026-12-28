@@ -42,12 +42,19 @@ DEPENDENCIES = {
     "Strip.ThreeRows": ["Strip.Grid"],
     "Strip.Examples": ["Strip.ThreeRows"],
     "Strip.Fixed": ["Strip.ThreeRows"],
+    "Strip.Blocks": ["Strip.ThreeRows"],
+    "Strip.Cuts": ["Strip.Blocks", "Strip.Return"],
+    "Strip.Splice": ["Strip.Fixed", "Strip.Seam"],
+    "Strip.Prune": ["Strip.Grid"],
+    "Strip.Stairs": ["Strip.Cuts", "Strip.Splice", "Strip.Widths"],
+    "Strip.Combs": ["Strip.Cuts", "Strip.Splice", "Strip.Widths"],
     "Strip.Short": ["Strip.Fixed"],
     "Strip.Medium": ["Strip.Fixed"],
     "Strip.Tall": ["Strip.Fixed"],
     "Strip.Large": ["Strip.Fixed"],
     "Strip.Verified": ["Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Bridge"],
-    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified"],
+    "Strip.Lower": ["Strip.Stairs", "Strip.Combs", "Strip.Verified"],
+    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower"],
 }
 PUBLIC = """Strip.Grid.rect_exact
 Strip.Grid.maximum_exists
@@ -156,7 +163,44 @@ Strip.Verified.fixed18b2
 Strip.Verified.fixed18b3
 Strip.Verified.inputs
 Strip.Verified.profile15
-Strip.Verified.profile18""".split()
+Strip.Verified.profile18
+Strip.Cuts.stairs15.cut
+Strip.Cuts.three15.cut
+Strip.Cuts.three18.cut
+Strip.Cuts.comb18r0.cut
+Strip.Cuts.comb18r1.cut
+Strip.Cuts.comb18r2.cut
+Strip.Splice.sound
+Strip.Splice.start_sound
+Strip.Splice.pre_sound
+Strip.Splice.link_sound
+Strip.Splice.ready_sound
+Strip.Splice.pos_sound
+Strip.Splice.any_sound
+Strip.Splice.outer_sound
+Strip.Splice.middle_sound
+Strip.Splice.step
+Strip.Prune.changed
+Strip.Prune.frame
+Strip.Prune.hole
+Strip.Stairs.stairs15.certificate
+Strip.Stairs.stairs15.template
+Strip.Stairs.three15.certificate
+Strip.Stairs.three15.template
+Strip.Stairs.three18.certificate
+Strip.Stairs.three18.template
+Strip.Combs.comb18r0.certificate
+Strip.Combs.comb18r0.template
+Strip.Combs.comb18r1.certificate
+Strip.Combs.comb18r1.template
+Strip.Combs.comb18r2.certificate
+Strip.Combs.comb18r2.template
+Strip.Lower.repeats
+Strip.Lower.inputs
+Strip.Lower.all15
+Strip.Lower.all18
+Strip.Lower.profile15
+Strip.Lower.profile18""".split()
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 # This lexical guard is deliberately conservative. The transitive
 # dependency report emitted by Lean is the check of the proof terms.
@@ -278,6 +322,10 @@ def compile_all(compiler: str, sources: dict, report: dict) -> None:
         batch = ["Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large"]
         require(all(DEPENDENCIES[k] == ["Strip.Fixed"] for k in batch), "batch dependencies")
         for name in sources:
+            # Do not spend minutes on fixed instances after a failed
+            # prerequisite for the joint statement. Never emit a pass.
+            if name == batch[0]:
+                require(not failed, f"Lean failed for {failed}")
             if name in batch[1:]:
                 continue
             group = batch if name == batch[0] else [name]
@@ -286,7 +334,7 @@ def compile_all(compiler: str, sources: dict, report: dict) -> None:
                 continue
             with ThreadPoolExecutor(max_workers=min(2, len(group))) as pool:
                 for key, (ok, out) in zip(group, pool.map(build, group), strict=True):
-                    print(out, end="", flush=True)
+                    print(out if ok else out[:12000], end="", flush=True)
                     if not ok:
                         failed.append(key)
                         continue

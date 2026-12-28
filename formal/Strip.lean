@@ -7,6 +7,8 @@ import Strip.Medium
 import Strip.Tall
 import Strip.Large
 import Strip.Verified
+import Strip.Prune
+import Strip.Lower
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -117,3 +119,40 @@ import Strip.Verified
 #print axioms Strip.Verified.inputs
 #print axioms Strip.Verified.profile15
 #print axioms Strip.Verified.profile18
+#print axioms Strip.Cuts.stairs15.cut
+#print axioms Strip.Cuts.three15.cut
+#print axioms Strip.Cuts.three18.cut
+#print axioms Strip.Cuts.comb18r0.cut
+#print axioms Strip.Cuts.comb18r1.cut
+#print axioms Strip.Cuts.comb18r2.cut
+#print axioms Strip.Splice.sound
+#print axioms Strip.Splice.start_sound
+#print axioms Strip.Splice.pre_sound
+#print axioms Strip.Splice.link_sound
+#print axioms Strip.Splice.ready_sound
+#print axioms Strip.Splice.pos_sound
+#print axioms Strip.Splice.any_sound
+#print axioms Strip.Splice.outer_sound
+#print axioms Strip.Splice.middle_sound
+#print axioms Strip.Splice.step
+#print axioms Strip.Prune.changed
+#print axioms Strip.Prune.frame
+#print axioms Strip.Prune.hole
+#print axioms Strip.Stairs.stairs15.certificate
+#print axioms Strip.Stairs.stairs15.template
+#print axioms Strip.Stairs.three15.certificate
+#print axioms Strip.Stairs.three15.template
+#print axioms Strip.Stairs.three18.certificate
+#print axioms Strip.Stairs.three18.template
+#print axioms Strip.Combs.comb18r0.certificate
+#print axioms Strip.Combs.comb18r0.template
+#print axioms Strip.Combs.comb18r1.certificate
+#print axioms Strip.Combs.comb18r1.template
+#print axioms Strip.Combs.comb18r2.certificate
+#print axioms Strip.Combs.comb18r2.template
+#print axioms Strip.Lower.repeats
+#print axioms Strip.Lower.inputs
+#print axioms Strip.Lower.all15
+#print axioms Strip.Lower.all18
+#print axioms Strip.Lower.profile15
+#print axioms Strip.Lower.profile18
