@@ -1,0 +1,60 @@
+import Strip.Converse
+import Strip.Bridge
+import Strip.Resolution
+
+/- Public results audited by check.py, including transitive dependencies. -/
+#print axioms Strip.Grid.rect_exact
+#print axioms Strip.Grid.maximum_exists
+#print axioms Strip.Grid.optimum_accept
+#print axioms Strip.Grid.optimum_mono
+#print axioms Strip.Boxes.choose
+#print axioms Strip.Pump.uniform
+#print axioms Strip.Pump.convex
+#print axioms Strip.Affine.ofLinearBound
+#print axioms Strip.Affine.increment
+#print axioms Strip.eventual_affine
+#print axioms Strip.gap_affine
+#print axioms Strip.gap_progressions
+#print axioms Strip.small_period
+#print axioms Strip.Cycles.canonical_odd
+#print axioms Strip.grid_periodic
+#print axioms Strip.grid_bounded
+#print axioms Strip.Cycles.gap_period_dvd
+#print axioms Strip.grid_no_common_period
+#print axioms Strip.Concrete.allProfiles
+#print axioms Strip.Concrete.width14_two
+#print axioms Strip.Concrete.width16_two
+#print axioms Strip.Concrete.width14_dvd
+#print axioms Strip.concrete_transfer
+#print axioms Strip.grid_iff
+#print axioms Strip.grid_unique
+#print axioms Strip.Return.blocked
+#print axioms Strip.Return.Cut.forward
+#print axioms Strip.Return.Cut.backward
+#print axioms Strip.Return.cut_iff
+#print axioms Strip.Seam.grid_loop
+#print axioms Strip.Seam.outside
+#print axioms Strip.Seam.inside
+#print axioms Strip.Wide.release_append
+#print axioms Strip.Wide.release_copies
+#print axioms Strip.Wide.all_minimal
+#print axioms Strip.Wide.board_lower
+#print axioms Strip.Widths.template_lower
+#print axioms Strip.Widths.lower15
+#print axioms Strip.Widths.lower18
+#print axioms Strip.Widths.exact15
+#print axioms Strip.Widths.exact18
+#print axioms Strip.Widths.profile15
+#print axioms Strip.Widths.profile18
+#print axioms Strip.Upper.terminal_bound
+#print axioms Strip.Upper.board_potential
+#print axioms Strip.Upper.reject_tail
+#print axioms Strip.Upper.board_cost
+#print axioms Strip.Resolution.sound
+#print axioms Strip.Resolution.refute
+#print axioms Strip.Resolution.forced
+#print axioms Strip.Bridge.threshold18
+#print axioms Strip.Bridge.upper15
+#print axioms Strip.Bridge.upper18
+#print axioms Strip.Bridge.from_scans15
+#print axioms Strip.Bridge.from_scans18

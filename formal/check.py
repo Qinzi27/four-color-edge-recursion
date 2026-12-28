@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Rebuild every module, then read Lean's transitive axiom reports.
+
+Requires Python 3.10+ and the pinned Lean compiler. A separate --audit-only
+mode performs a source screen and *never* marks the kernel check successful.
+No .olean files from the working tree are reused. All outputs are exclusive.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parent
+VERSION = "4.22.0"
+DEPENDENCIES = {
+    "Strip.Grid": ["Std"],
+    "Strip.Cycles": ["Std"],
+    "Strip.Boxes": ["Std"],
+    "Strip.Concrete": ["Std"],
+    "Strip.Pump": ["Strip.Grid", "Strip.Cycles", "Strip.Boxes"],
+    "Strip.Affine": ["Strip.Cycles"],
+    "Strip.Main": ["Strip.Pump", "Strip.Affine", "Strip.Concrete"],
+    "Strip.Converse": ["Strip.Main"],
+    "Strip.Return": ["Strip.Grid"],
+    "Strip.Seam": ["Strip.Return"],
+    "Strip.Wide": ["Strip.Seam", "Strip.Pump"],
+    "Strip.Widths": ["Strip.Wide", "Strip.Main"],
+    "Strip.Profiles": ["Strip.Widths"],
+    "Strip.Upper": ["Strip.Grid"],
+    "Strip.Resolution": ["Std"],
+    "Strip.Bridge": ["Strip.Profiles", "Strip.Upper"],
+    "Strip": ["Strip.Converse", "Strip.Bridge", "Strip.Resolution"],
+}
+PUBLIC = """Strip.Grid.rect_exact
+Strip.Grid.maximum_exists
+Strip.Grid.optimum_accept
+Strip.Grid.optimum_mono
+Strip.Boxes.choose
+Strip.Pump.uniform
+Strip.Pump.convex
+Strip.Affine.ofLinearBound
+Strip.Affine.increment
+Strip.eventual_affine
+Strip.gap_affine
+Strip.gap_progressions
+Strip.small_period
+Strip.Cycles.canonical_odd
+Strip.grid_periodic
+Strip.grid_bounded
+Strip.Cycles.gap_period_dvd
+Strip.grid_no_common_period
+Strip.Concrete.allProfiles
+Strip.Concrete.width14_two
+Strip.Concrete.width16_two
+Strip.Concrete.width14_dvd
+Strip.concrete_transfer
+Strip.grid_iff
+Strip.grid_unique
+Strip.Return.blocked
+Strip.Return.Cut.forward
+Strip.Return.Cut.backward
+Strip.Return.cut_iff
+Strip.Seam.grid_loop
+Strip.Seam.outside
+Strip.Seam.inside
+Strip.Wide.release_append
+Strip.Wide.release_copies
+Strip.Wide.all_minimal
+Strip.Wide.board_lower
+Strip.Widths.template_lower
+Strip.Widths.lower15
+Strip.Widths.lower18
+Strip.Widths.exact15
+Strip.Widths.exact18
+Strip.Widths.profile15
+Strip.Widths.profile18
+Strip.Upper.terminal_bound
+Strip.Upper.board_potential
+Strip.Upper.reject_tail
+Strip.Upper.board_cost
+Strip.Resolution.sound
+Strip.Resolution.refute
+Strip.Resolution.forced
+Strip.Bridge.threshold18
+Strip.Bridge.upper15
+Strip.Bridge.upper18
+Strip.Bridge.from_scans15
+Strip.Bridge.from_scans18""".split()
+STANDARD = {"propext", "Classical.choice", "Quot.sound"}
+# This lexical guard is deliberately conservative. The transitive
+# dependency report emitted by Lean is the check of the proof terms.
+FORBIDDEN = re.compile(
+    r"\b(sorry|admit|axiom|axioms(?!\s+Strip\.)|native_decide|sorryAx|"
+    r"unsafe|extern|opaque|implemented_by|run_tac|run_cmd|elab|macro|"
+    r"trustCompiler|ofReduceBool|ofReduceNat)\b|#eval|#reduce"
+)
+
+
+def require(ok: bool, message: str) -> None:
+    """Raise even when Python assertion optimization is enabled."""
+    if not ok:
+        raise ValueError(message)
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def screen(name: str, source: str) -> None:
+    """Check declared imports, prohibited constructs and audit queries."""
+    match = FORBIDDEN.search(source)
+    if match:
+        raise ValueError(f"{name} contains {match.group()}")
+    imports = re.findall(r"(?m)^import (.*)$", source)
+    require(imports == DEPENDENCIES[name], f"unexpected imports in {name}")
+    queries = re.findall(r"(?m)^#print axioms (\S+)$", source)
+    require(queries == (PUBLIC if name == "Strip" else []), "unexpected audit queries")
+
+
+def snapshot() -> tuple[dict, dict]:
+    """Freeze the source bytes before compiling, including the checker."""
+    sources, hashes = {}, {}
+    declared = {name.replace(".", "/") + ".lean" for name in DEPENDENCIES}
+    actual = {path.relative_to(ROOT).as_posix()
+              for path in [*ROOT.glob("*.lean"), *(ROOT / "Strip").rglob("*.lean")]}
+    require(declared == actual, f"incorrect source inventory: {declared ^ actual}")
+    for name, imports in DEPENDENCIES.items():
+        require(all(dep == "Std" or dep in sources for dep in imports),
+                f"dependency missing or out of order in {name}")
+        path = name.replace(".", "/") + ".lean"
+        data = (ROOT / path).read_bytes()
+        screen(name, data.decode("utf-8"))
+        sources[name] = (path, data)
+        hashes[path] = digest(data)
+    for path in ["lean-toolchain", "lakefile.toml", "check.py", "verify-mac.sh", "PLAN.md"]:
+        hashes[path] = digest((ROOT / path).read_bytes())
+    require((ROOT / "lean-toolchain").read_text().strip() ==
+            f"leanprover/lean4:v{VERSION}", "unexpected toolchain")
+    rejected = []
+    for text in ["theorem hole : False := by sorry", "axiom cheat : False",
+                 "example : True := by native_decide"]:
+        try:
+            screen("Strip", sources["Strip"][1].decode() + "\n" + text)
+        except ValueError:
+            rejected.append(text.split()[-1])
+    require(len(rejected) == 3, "source guard failed a negative control")
+    return sources, {"sha256": hashes, "rejected_negative_controls": len(rejected),
+                     "audit_queries": len(PUBLIC), "source_screen": "pass",
+                     "lean_version_requested": VERSION, "kernel": "not_run"}
+
+
+def read_axioms(stdout: str) -> dict:
+    """Reject absent declarations, unexpected dependencies and placeholders."""
+    result = {}
+    for name in PUBLIC:
+        key = re.escape("'" + name + "'")
+        dep = re.search(key + r" depends on axioms:\s*\[([^\]]*)\]", stdout)
+        if dep:
+            used = {x.strip() for x in dep.group(1).split(",") if x.strip()}
+        else:
+            require(bool(re.search(key + r" does not depend on any axioms", stdout)),
+                    f"missing axiom output for {name}")
+            used = set()
+        require(used <= STANDARD, f"unexpected axiom for {name}: {used - STANDARD}")
+        result[name] = sorted(used)
+    return result
+
+
+def compile_all(compiler: str, sources: dict, report: dict) -> None:
+    """Use an empty module directory and rebuild the full local dependency DAG."""
+    exe = shutil.which(compiler)
+    if not exe:
+        raise RuntimeError(f"Lean {VERSION} is required for kernel validation")
+    # Resolve the elan shim in the directory containing the pinned toolchain.
+    exe = os.path.abspath(exe)
+    env = dict(os.environ)
+    env.pop("LEAN_PATH", None)
+    env.pop("LEAN_SRC_PATH", None)
+    version = subprocess.check_output([exe, "--version"], cwd=ROOT, env=env,
+                                      text=True, timeout=600).strip()
+    require(bool(re.search(r"\bversion " + re.escape(VERSION) + r"(?=[,\s)]|$)",
+                           version)), "unexpected Lean version " + version)
+    report["compiler"] = version
+    report["built"] = []
+    with tempfile.TemporaryDirectory(prefix="framed-strip-") as tmp:
+        base = Path(tmp).resolve()
+        (base / "Strip").mkdir()
+        (base / "lean-toolchain").write_bytes((ROOT / "lean-toolchain").read_bytes())
+        env["LEAN_PATH"] = str(base)
+        failed = []
+        for name, (filename, data) in sources.items():
+            if any(dep != "Std" and dep not in report["built"] for dep in DEPENDENCIES[name]):
+                print(f"Skipping {name} because a dependency failed", flush=True)
+                continue
+            (base / filename).write_bytes(data)
+            output = filename[:-5] + ".olean"
+            proc = subprocess.run([exe, "-o", output, filename], cwd=base, env=env,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                  text=True, timeout=600)
+            print(proc.stdout, end="", flush=True)
+            if proc.returncode != 0 or not (base / output).is_file() or "sorry" in proc.stdout:
+                failed.append(name)
+                continue
+            report["built"].append(name)
+            if name == "Strip":
+                report["axioms"] = read_axioms(proc.stdout)
+        require(not failed, f"Lean failed for {failed}")
+        require(report["built"] == list(DEPENDENCIES), "incomplete module build")
+    require(snapshot()[1]["sha256"] == report["sha256"], "sources changed during build")
+    report["kernel"] = "pass"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lean", default="lean")
+    parser.add_argument("--audit-only", action="store_true")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if args.output and args.output.exists():
+        parser.error("refusing to overwrite a frozen report")
+    sources, report = snapshot()
+    if not args.audit_only:
+        compile_all(args.lean, sources, report)
+    payload = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    if args.output:
+        with args.output.open("x", encoding="utf-8") as out:
+            out.write(payload)
+    print(payload, end="")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
