@@ -32,10 +32,10 @@ private theorem noUpPair (D : Data w T) (E : Link T y z i j)
 /-- If the edge has a palette colour then its pin-side end sees
 both palette colours, forcing a tree above it. A square is impossible,
 so the centre sends its other absent colour along the opposite edge. -/
-theorem turn (D : Data w T) (R : Pair w T y z) (E : Link T y z i j)
+theorem turnAt (D : Data w T) (R : WeakPair w T y z) (E : Link T y z i j)
+    (ci : Centre i)
     (yes : Pal D (D.L (z,i) (z,j))) :
     ∃ k, Near i k ∧ k ≠ j ∧ Run D y z i k := by
-  have ci := R.guard i j E.base E.near E.toTree
   obtain ⟨t, zt, ty, ht⟩ := beyond y R.mid
   obtain ⟨c, pin⟩ := pinNext R.dry E.base E.near
   have down : D.L (z,j) (y,j) = c := (D.paint _ E.toTree).pin _ _ pin
@@ -67,6 +67,11 @@ theorem turn (D : Data w T) (R : Pair w T y z) (E : Link T y z i j)
   · have kj : k ≠ j := by intro eq; subst k; exact off yes
     exact ⟨k, ik, kj, ⟨ik, E.base, E.fromTree, tq⟩, off⟩
 
+theorem turn (D : Data w T) (R : Pair w T y z) (E : Link T y z i j)
+    (yes : Pal D (D.L (z,i) (z,j))) :
+    ∃ k, Near i k ∧ k ≠ j ∧ Run D y z i k :=
+  turnAt D ⟨R.dry, R.step, R.mid⟩ E (R.guard _ _ E.base E.near E.toTree) yes
+
 private theorem altColour (D : Data w T) {c : Fin 4} (hc : Pal D c) :
     ∃ d, Pal D d ∧ c ≠ d := by
   rcases hc with rfl | rfl
@@ -75,11 +80,10 @@ private theorem altColour (D : Data w T) {c : Fin 4} (hc : Pal D c) :
 
 /-- In a run the centre must see the other pin colour vertically,
 on the side opposite the dry row. -/
-private theorem across (D : Data w T) (R : Pair w T y z)
+private theorem across (D : Data w T) (R : WeakPair w T y z) (ci : Centre i)
     (E : Run D y z i j) (zt : Next z t) (ty : t ≠ y)
     {c d : Fin 4} (pin : Placed w (y,j) c) (hd : Pal D d) (cd : c ≠ d) :
     D.L (z,i) (t,i) = d := by
-  have ci := R.guard i j E.1.base E.1.near E.1.toTree
   have back := (liftCentre D R.dry E.1.base ci R.step).2
   obtain ⟨q, adj, hq, eq⟩ := source D E.1.fromTree hd
   rcases splitTouch adj with ⟨r, zr, rfl⟩ | ⟨k, ik, rfl⟩
@@ -100,12 +104,13 @@ private theorem across (D : Data w T) (R : Pair w T y z)
 
 /-- The pin-side tree now needs that same colour elsewhere. It must
 step horizontally to a centre. Turning there gives a new run. -/
-theorem advance (D : Data w T) (R : Pair w T y z) (E : Run D y z i j) :
-    ∃ k l, Near j k ∧ k ≠ i ∧ Near k l ∧ l ≠ j ∧ Run D y z k l := by
+theorem forwardBase (D : Data w T) (R : WeakPair w T y z) (E : Run D y z i j)
+    (ci : Centre i) :
+    ∃ k, Near j k ∧ k ≠ i ∧ (y,k) ∈ T ∧ Pal D (D.L (z,j) (z,k)) := by
   obtain ⟨t, zt, ty, ht⟩ := beyond y R.mid
   obtain ⟨c, pin⟩ := pinNext R.dry E.1.base E.1.near
   obtain ⟨d, hd, cd⟩ := altColour D (D.pins _ _ pin)
-  have ip := across D R E zt ty pin hd cd
+  have ip := across D R ci E zt ty pin hd cd
   have stop := Chart.parallel D E.1.fromTree E.1.toTree (row z E.1.near)
     (col zt i) (col zt j) (row t E.1.near) (existsCell ht i) (existsCell ht j)
     (diffRow zt i j) (diffRow zt j i)
@@ -135,13 +140,19 @@ theorem advance (D : Data w T) (R : Pair w T y z) (E : Run D y z i j) :
         exact False.elim (pinConflict D E.1.toTree adj hq (Core.flip (col R.step k))
           mark (diffCol z y jk) eq)
       · exact hit
-    have ck := R.guard k j tk (nearFlip jk) E.1.toTree
-    have zk := (liftCentre D R.dry tk ck R.step).1
-    have yes : Pal D (D.L (z,k) (z,j)) := by
-      rw [D.rev _ _ zk E.1.toTree (Core.flip adj), eq]
-      exact hd
-    obtain ⟨l, kl, lj, run⟩ := turn D R ⟨nearFlip jk, tk, zk, E.1.toTree⟩ yes
-    exact ⟨k, l, jk, ki, kl, lj, run⟩
+    exact ⟨k, jk, ki, tk, eq.symm ▸ hd⟩
+
+theorem advance (D : Data w T) (R : Pair w T y z) (E : Run D y z i j) :
+    ∃ k l, Near j k ∧ k ≠ i ∧ Near k l ∧ l ≠ j ∧ Run D y z k l := by
+  have ci := R.guard i j E.1.base E.1.near E.1.toTree
+  obtain ⟨k, jk, ki, tk, pal⟩ := forwardBase D ⟨R.dry, R.step, R.mid⟩ E ci
+  have ck := R.guard k j tk (nearFlip jk) E.1.toTree
+  have zk := (liftCentre D R.dry tk ck R.step).1
+  have yes : Pal D (D.L (z,k) (z,j)) := by
+    rw [D.rev _ _ zk E.1.toTree (Core.flip (row z jk))]
+    exact pal
+  obtain ⟨l, kl, lj, run⟩ := turn D R ⟨nearFlip jk, tk, zk, E.1.toTree⟩ yes
+  exact ⟨k, l, jk, ki, kl, lj, run⟩
 
 private def room (i j : Fin n) : Nat :=
   if i.val < j.val then n-j.val else j.val

@@ -82,7 +82,10 @@ DEPENDENCIES = {
     "Strip.Ends": ["Strip.Allocation"],
     "Strip.SideCount": ["Strip.Allocation"],
     "Strip.Total": ["Strip.Allocation"],
-    "Strip.DryPay": ["Strip.Rigidity", "Strip.SideCount"],
+    "Strip.ReachSide": ["Strip.Rigidity"],
+    "Strip.Outward": ["Strip.Shift"],
+    "Strip.Single": ["Strip.ReachSide", "Strip.Outward", "Strip.SideCount"],
+    "Strip.DryPay": ["Strip.Rigidity", "Strip.Single"],
     "Strip.Segments": ["Strip.Allocation"],
     "Strip.Settlement": ["Strip.DryPay", "Strip.Ends", "Strip.Total", "Strip.Segments", "Strip.Structural"],
     "Strip.Stairs": ["Strip.Cuts", "Strip.Splice", "Strip.Widths"],
@@ -97,7 +100,7 @@ DEPENDENCIES = {
     "Strip.Eighteen": ["Strip.Results", "Strip.Settlement"],
     "Strip.Offsets": ["Strip.Eighteen"],
     "Strip.Endpoint": ["Strip.Offsets"],
-    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower", "Strip.Cells", "Strip.Colouring", "Strip.Degree", "Strip.Grow", "Strip.Cost", "Strip.Sharp", "Strip.Focus", "Strip.Core", "Strip.TwoPalette", "Strip.Tight", "Strip.Ledger", "Strip.Connected", "Strip.Slide", "Strip.Acyclic", "Strip.Branches", "Strip.Label", "Strip.Matching", "Strip.TreeCount", "Strip.Corners", "Strip.Incidence", "Strip.Combining", "Strip.Uniqueness", "Strip.Structural", "Strip.Rays", "Strip.LoanBlock", "Strip.Results", "Strip.Chart", "Strip.Angles", "Strip.CombAccounts", "Strip.Spine", "Strip.Band", "Strip.Shift", "Strip.Allocation", "Strip.Rigidity", "Strip.Ends", "Strip.SideCount", "Strip.Total", "Strip.DryPay", "Strip.Segments", "Strip.Settlement", "Strip.Eighteen", "Strip.Offsets", "Strip.Endpoint"],
+    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower", "Strip.Cells", "Strip.Colouring", "Strip.Degree", "Strip.Grow", "Strip.Cost", "Strip.Sharp", "Strip.Focus", "Strip.Core", "Strip.TwoPalette", "Strip.Tight", "Strip.Ledger", "Strip.Connected", "Strip.Slide", "Strip.Acyclic", "Strip.Branches", "Strip.Label", "Strip.Matching", "Strip.TreeCount", "Strip.Corners", "Strip.Incidence", "Strip.Combining", "Strip.Uniqueness", "Strip.Structural", "Strip.Rays", "Strip.LoanBlock", "Strip.Results", "Strip.Chart", "Strip.Angles", "Strip.CombAccounts", "Strip.Spine", "Strip.Band", "Strip.Shift", "Strip.Allocation", "Strip.Rigidity", "Strip.Ends", "Strip.SideCount", "Strip.Total", "Strip.ReachSide", "Strip.Outward", "Strip.Single", "Strip.DryPay", "Strip.Segments", "Strip.Settlement", "Strip.Eighteen", "Strip.Offsets", "Strip.Endpoint"],
 }
 PUBLIC = """Strip.Grid.rect_exact
 Strip.Grid.maximum_exists
@@ -452,7 +455,13 @@ Strip.Endpoint.criterion
 Strip.Endpoint.opposite
 Strip.Endpoint.jump
 Strip.Endpoint.sufficient
-Strip.Endpoint.offsets""".split()
+Strip.Endpoint.offsets
+Strip.Shift.turnAt
+Strip.Shift.forwardBase
+Strip.SideCount.overlap
+Strip.Outward.block
+Strip.ReachSide.extend
+Strip.Single.repeated""".split()
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 # This lexical guard is deliberately conservative. The transitive
 # dependency report emitted by Lean is the check of the proof terms.

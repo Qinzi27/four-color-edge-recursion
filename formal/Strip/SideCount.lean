@@ -18,7 +18,7 @@ variable {n : Nat} {w : Board n} {T : List (Point n)} {r : Nat} {i : Fin n}
 
 /-- Without vertical contacts, a pin between two tree cells has no
 bend that can consume its second contact. -/
-private theorem overlap (K : Strip.Core.Critical w T) (dry : Dry w T r)
+theorem overlap (K : Strip.Core.Critical w T) (dry : Dry w T r)
     (only : ∀ j, Marked w (r,j) → ∀ z : Nat, Next r z → (z,j) ∉ T)
     (a b c : Fin n) (ha : (r,a) ∈ T) (hc : (r,c) ∈ T)
     (ab : Near a b) (cb : Near c b) (ne : c ≠ a) :

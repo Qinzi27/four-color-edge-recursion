@@ -1,5 +1,5 @@
 import Strip.Rigidity
-import Strip.SideCount
+import Strip.Single
 
 /-!
 # Paying for a dry middle row
@@ -54,7 +54,7 @@ theorem beside (D : Data w T) (dry : Dry w T r) (hi : (r,i) ∈ T)
     unfold Near Next at ij
     omega
 
-theorem pays (hn : 4 ≤ n) (modulus : n%3 ≠ 2) (D : Data w T) (dry : Dry w T r) (deep : Rigidity.Deep w r)
+theorem pays (hn : 4 ≤ n) (D : Data w T) (dry : Dry w T r) (deep : Rigidity.Deep w r)
     (odd : w.length%2 = 1) : Pays w T r := by
   obtain ⟨a, ha, side⟩ := Rigidity.sideTree D dry deep odd
   apply Classical.byContradiction
@@ -72,7 +72,7 @@ theorem pays (hn : 4 ≤ n) (modulus : n%3 ≠ 2) (D : Data w T) (dry : Dry w T 
   have only (b : Fin n) (pin : Marked w (r,b)) (s : Nat) (rs : Next r s)
       (hit : (s,b) ∈ T) : False :=
     Rigidity.noFill D ⟨dry, rs, Rigidity.beside deep rs, guarded s rs⟩ pin hit
-  obtain ⟨b, pin, fee⟩ := SideCount.repeated hn modulus D.core dry ha side lone only
+  obtain ⟨b, pin, fee⟩ := Single.repeated D hn dry deep ha side lone only
   exact no (plusExtra ha side pin fee)
 
 end Strip.DryPay

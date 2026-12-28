@@ -46,6 +46,9 @@ import Strip.Rigidity
 import Strip.Ends
 import Strip.SideCount
 import Strip.Total
+import Strip.ReachSide
+import Strip.Outward
+import Strip.Single
 import Strip.DryPay
 import Strip.Segments
 import Strip.Settlement
@@ -408,3 +411,9 @@ import Strip.Endpoint
 #print axioms Strip.Endpoint.jump
 #print axioms Strip.Endpoint.sufficient
 #print axioms Strip.Endpoint.offsets
+#print axioms Strip.Shift.turnAt
+#print axioms Strip.Shift.forwardBase
+#print axioms Strip.SideCount.overlap
+#print axioms Strip.Outward.block
+#print axioms Strip.ReachSide.extend
+#print axioms Strip.Single.repeated

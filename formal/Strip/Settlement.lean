@@ -7,7 +7,7 @@ import Strip.Structural
 /-!
 # A uniform odd-height cost inequality and its width-eighteen application
 
-The uniform argument here treats widths zero or one modulo three. We count
+The uniform argument covers every width at least four. We count
 the actual charges directly. No row-account coverage or scan is assumed.
 -/
 
@@ -17,7 +17,7 @@ open Grid Prune Cells Cost Band Allocation Widths Affine
 
 variable {n : Nat} {w : Board n} {T : List (Point n)}
 
-theorem middle (hn : 4 ≤ n) (modulus : n%3 ≠ 2) (D : Chart.Data w T) (odd : w.length % 2 = 1)
+theorem middle (hn : 4 ≤ n) (D : Chart.Data w T) (odd : w.length % 2 = 1)
     {r : Nat} (low : 2 ≤ r) (high : r+2 < w.length) : Pays w T r := by
   by_cases extra : ∃ i, Loose w T (r,i)
   · exact Ends.loose hn extra
@@ -33,11 +33,11 @@ theorem middle (hn : 4 ≤ n) (modulus : n%3 ≠ 2) (D : Chart.Data w T) (odd : 
   by_cases tree : ∃ i, (r,i) ∈ T
   · have sep (i j : Fin n) (ti : (r,i) ∈ T) (ij : Near i j) (tj : (r,j) ∈ T) :
         False := edge ⟨i,j,ti,tj,ij⟩
-    exact DryPay.pays hn modulus D ⟨mid,fill,sep,tree⟩ ⟨low,high⟩ odd
+    exact DryPay.pays hn D ⟨mid,fill,sep,tree⟩ ⟨low,high⟩ odd
   · exact Ends.allPins hn D.core low high
       (fun i => (fill i).resolve_right (fun hit => tree ⟨i,hit⟩))
 
-theorem grouped (hn : 4 ≤ n) (modulus : n%3 ≠ 2)
+theorem grouped (hn : 4 ≤ n)
     (hm : 5 ≤ w.length) (odd : w.length%2 = 1)
     (h : (rect n 2).minimal w) (many : 2 < countWord w)
     {P F : List (Point n)} (L : Incidence.Layout w T P F) :
@@ -51,17 +51,17 @@ theorem grouped (hn : 4 ≤ n) (modulus : n%3 ≠ 2)
   by_cases bot : r = w.length-2
   · subst r
     exact Ends.bottom hn L.core hm
-  exact middle hn modulus D odd (by omega) (by omega)
+  exact middle hn D odd (by omega) (by omega)
 
 /-- No hypothesis on scans, row accounts or witness families. -/
-theorem uniform (n m : Nat) (hn : 4 ≤ n) (modulus : n%3 ≠ 2)
+theorem uniform (n m : Nat) (hn : 4 ≤ n)
     (hm : 5 ≤ m) (odd : m%2 = 1) :
     3*optimum n 2 m ≤ 2*((n-1)*m)+6 := by
   obtain ⟨w, len, h, count⟩ := (optimum_spec n 2 m (by omega) (by decide) (by omega)).1
   by_cases many : 2 < countWord w
   · obtain ⟨T, P, F, L⟩ := Incidence.layout h many
     have eq := Incidence.identity L
-    have fee := grouped hn modulus (by omega) (by omega) h many L
+    have fee := grouped hn (by omega) (by omega) h many L
     have area : w.length*n = (n-1)*m + m := by
       rw [len, Nat.mul_comm m n]
       have succ : (n-1).succ = n := by omega
@@ -72,12 +72,12 @@ theorem uniform (n m : Nat) (hn : 4 ≤ n) (modulus : n%3 ≠ 2)
 
 theorem fifteen (m : Nat) (hm : 5 ≤ m) (odd : m%2 = 1) :
     3*optimum 15 2 m ≤ 28*m+6 := by
-  have h := uniform 15 m (by decide) (by decide) hm odd
+  have h := uniform 15 m (by decide) hm odd
   omega
 
 theorem charge : Structural.Charge := by
   intro w T P F hm odd h many L
-  exact grouped (by decide) (by decide) (by omega) odd h many L
+  exact grouped (by decide) (by omega) odd h many L
 
 theorem upper (m : Nat) (hm : 7 ≤ m) (odd : m%2 = 1) :
     3*optimum 18 2 m ≤ 34*m+6 :=

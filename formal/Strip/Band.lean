@@ -31,6 +31,12 @@ structure Dry (w : List (Pins n)) (T : List (Cell n)) (y : Nat) : Prop where
 def Guard (T : List (Cell n)) (y z : Nat) : Prop :=
   ∀ i j, (y,i) ∈ T → Near i j → (z,j) ∈ T → Centre i
 
+/-- Geometry of a pair before a guard has been imposed at either side. -/
+structure WeakPair (w : List (Pins n)) (T : List (Cell n)) (y z : Nat) : Prop where
+  dry : Dry w T y
+  step : Next y z
+  mid : Mid w z
+
 structure Pair (w : List (Pins n)) (T : List (Cell n)) (y z : Nat) : Prop where
   dry : Dry w T y
   step : Next y z
