@@ -42,6 +42,10 @@ import Strip.Spine
 import Strip.Band
 import Strip.Shift
 import Strip.Allocation
+import Strip.Rigidity
+import Strip.Ends
+import Strip.SideCount
+import Strip.Total
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -348,3 +352,17 @@ import Strip.Allocation
 #print axioms Strip.Shift.noRun
 #print axioms Strip.Shift.noLink
 #print axioms Strip.Allocation.own
+#print axioms Strip.Rigidity.noFill
+#print axioms Strip.Rigidity.beside
+#print axioms Strip.Rigidity.horizontal
+#print axioms Strip.Rigidity.propagate
+#print axioms Strip.Rigidity.even
+#print axioms Strip.Rigidity.sideTree
+#print axioms Strip.Ends.loose
+#print axioms Strip.Ends.allPins
+#print axioms Strip.Ends.top
+#print axioms Strip.Ends.bottom
+#print axioms Strip.SideCount.repeated
+#print axioms Strip.Total.covers
+#print axioms Strip.Total.size
+#print axioms Strip.Total.bound
