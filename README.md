@@ -53,7 +53,20 @@ $$
 
 For an audit of this checkout use the run at its exact commit in [build history](https://github.com/Qinzi27/four-color-edge-recursion/actions/workflows/framed-strip-lean.yml?query=branch%3Aformal%2Flean422-framed-strip-20261228). The verification script checks each public declaration's transitive axiom dependencies.
 
-### Width 18 · four counts excluded at each of 38 heights
+### Width 18 · a recurrence from 81 and twenty remaining counts
+
+[Proof with calculations · 中英对照](formal/shapes/MIDDLE.md) · [Updated Lean audit](outputs/odd-formal-shapes-2026-12-29-r2.json) · [Index checks](formal/witness/middle.py)
+
+[LongStrip.step and stable](formal/shapes/Strip/LongStrip.lean) prove that the three-colour excess is nondecreasing on odd heights from 49 and constant from 81. Both thresholds are sufficient. The constant is still unknown. [TwentyChecks.original](formal/shapes/Strip/TwentyChecks.lean) proves that the original 38 tests are equivalent to twenty single-count exclusions at fourteen of the original heights.
+
+| Counts to exclude | Heights |
+|---|---|
+| $12m-8$ | 23, 25, 27, 29, 31, 81 |
+| $12m-9$ | Odd heights 23 through 47, and 81 |
+
+[Nineteen.profile](formal/shapes/Strip/Nineteen.lean) allows omission of $(23,267)$ when only the gap profile is required. The other nineteen three-colour exclusions and the two-colour upper bounds remain open. The external colour search described below supports the first row. The Lean proof does not import those results.
+
+#### Earlier reductions and limits of the external search
 
 [Proof and audit boundaries · 中英对照](formal/PLATEAU18.md) · [Theorems](formal/Strip/Plateau.lean) · [Executable reference test](formal/Strip/BoardCheck.lean)
 
@@ -69,7 +82,7 @@ The [earlier reductions](formal/ANCHOR_TESTS18.md) use insertion and contraction
 
 [EndShapeTests.compact](formal/shapes/Strip/EndShapeTests.lean) splits the 43 pairs into 24 counts at charge 29 and 19 at charge 26. The latter require one of [two types of end pattern](formal/shapes/README.md). An exhaustive external search rejects both. Its coverage and colour encoding remain outside the kernel. The [Lean report](outputs/odd-formal-shapes-2026-12-29-r1.json) and the [external report](outputs/odd-e2-shapes-2026-12-29-r1.json) have different scopes.
 
-The main CI job checks the reduction through height 127 and the separate large-$M$ route. A second job builds the contraction, corner and end-pattern proofs and then runs the finite search separately. The gap transfer has its own local target below.
+The main CI job checks the reduction through height 127 and the separate large-$M$ route. A second job builds the contraction, corner, end-pattern and middle-interval proofs, including the gap transfer from 81, then runs the finite search separately.
 
 ### Exact onset and gap tests at width 18
 
@@ -152,6 +165,7 @@ python3 -B formal/witness/board_check.py --lean /path/to/lean
 python3 -B formal/extra/check_full.py --lean /path/to/lean
 python3 -B formal/witness/two_small.py --lean /path/to/lean
 python3 -B -O formal/witness/upper_pairs.py --json
+python3 -B -O formal/witness/middle.py --json
 python3 -B formal/track/check_track.py --lean /path/to/lean
 python3 -B formal/rim/check_rim.py --lean /path/to/lean
 python3 -B formal/corner/check_corner.py --ends --lean /path/to/lean
@@ -167,7 +181,9 @@ The [archive hashes](formal/witness/PLAN.md) and all finite inputs needed for re
 
 25 项固定目标和六族重复板给出全部奇数高度下界。[边界计数和增长率](docs/BOUNDARY-2026-12-28.md)从逐点释放出发，得到通用上界、三行十八列精确值、两种宽度的三色增长率，以及差值周期与二色上界的等价条件。十五列的新证明已从原始格图推出奇高 $m\ge7$ 时 $H_2\le9m+2$，以及差值斜率为一、余项最终周期。十八列现已证明[两个余项的峰值可以在有限范围内取得](formal/FINITE18.md)，并给出直接基于原始棋盘的检验条件。最小正偶周期 6 和最早奇起点 25 的推论仍需通过这两组检验，或提交等价的两张局部势表。独立分支只含核验材料，须按具体提交查看构建结果。
 
-[十八列证明](formal/PLATEAU18.md)从实际棋盘推出八行和十七行净段。三色超额从奇高 77 起单调不减。[删行补证](formal/CONTRACTION18.md)进一步证明它从奇高 121 起恒定。原 38 项、中间的 28 项及最后的 [24 项](formal/ANCHOR_TESTS18.md)各自都与全部奇高 $m\ge23$ 的三色公式等价。这些等价证明都已消去几何假设。[角部与接缝证明](formal/CORNER18.md)进一步给出所有正预算、所有 $m\ge23$ 的上界 $12m-8$。原清单每个高度六档中已排除四档，三色经增删行归约后仍须验证 24 个高度共 43 组。二色还有两条局部条件和 15 个高度共 117 组待证。[差值的直接判据](formal/TRACK18.md)可绕开两个完整闭式。最小正偶周期 6、最早奇起点 25 目前仍是条件结论。
+[最新证明](formal/shapes/MIDDLE.md)直接对真实棋盘计费，证明三色超额从奇高 49 起单调不减，从 81 起恒定。原 38 个高度的上界合取与 14 个高度共 20 项检验等价。若只求周期和起点，可省略第 23 行的 267 枚检验，仍需其余 19 项及二色上界。已有外部计算与内核中尚缺的证明在文中分开列出。
+
+以下保留中间归约，便于复核推导次序。[十八列证明](formal/PLATEAU18.md)从实际棋盘推出八行和十七行净段。三色超额从奇高 77 起单调不减。[删行补证](formal/CONTRACTION18.md)进一步证明它从奇高 121 起恒定。原 38 项、中间的 28 项及最后的 [24 项](formal/ANCHOR_TESTS18.md)各自都与全部奇高 $m\ge23$ 的三色公式等价。这些等价证明都已消去几何假设。[角部与接缝证明](formal/CORNER18.md)进一步给出所有正预算、所有 $m\ge23$ 的上界 $12m-8$。原清单每个高度六档中已排除四档，三色经增删行归约后仍须验证 24 个高度共 43 组。二色还有两条局部条件和 15 个高度共 117 组待证。[差值的直接判据](formal/TRACK18.md)可绕开两个完整闭式。最小正偶周期 6、最早奇起点 25 目前仍是条件结论。
 
 [端部检验](formal/shapes/README.md)将 43 组精确拆为两类。24 组指定数为 $12m-9$。另 19 组为 $12m-8$，若成立须出现两类端部例外之一。外部程序排除了这些例外，内核已经证明归约及逐格费用和配色必要条件。几何枚举的完备性和配色排除过程仍须接入 Lean。
 

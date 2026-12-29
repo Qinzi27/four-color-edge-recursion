@@ -28,6 +28,7 @@ jobs:
           python3 -B -O formal/witness/prune_oracle.py
           python3 -B -O formal/witness/anchor_counts.py
           python3 -B -O formal/witness/upper_pairs.py
+          python3 -B -O formal/witness/middle.py
           python3 -B -O formal/witness/viewer.py
           node formal/wide/view-test.mjs
       - name: Verify Lean 4.22.0 and check the main proof target

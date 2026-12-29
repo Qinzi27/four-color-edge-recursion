@@ -1,4 +1,4 @@
-"""Check the charge-26 disjunction on real grids and its 19 finite instances."""
+"""Check the end reductions and the 20-count and 19-count criteria at width 18."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -18,6 +18,10 @@ from corner import check_corner
 
 NAMES = ["CapEndCost", "CapRectangle", "HeavyCut", "SixCuts",
          "EndPatterns", "LocalNine", "EndShapeTests"]
+MIDDLE = ["FreeRows", "QuietRows", "MiddleCharge", "LightRows", "LastStrip",
+          "SharpMiddle", "LongQuiet", "LongLight", "LongCharge", "LongStrip",
+          "TwentyChecks", "Nineteen"]
+NAMES += MIDDLE
 QUERIES = ["Strip."+name for name in (
     "CapEndCost.floorCap", "CapEndCost.totalCap", "CapRectangle.exclude",
     "HeavyCut.force", "HeavyCut.Shape.half", "HeavyCut.Half.masks",
@@ -45,7 +49,7 @@ def extend(paths, hashes):
         require(name not in modules and not base.FORBIDDEN.search(text), label)
         require(re.findall("^namespace (.*)$", text, re.M) == [name], label)
         require(all(d in modules for d in re.findall("^import (.*)$", text, re.M)), label)
-        if label == "LocalNine":
+        if label == "LocalNine" or label in MIDDLE:
             names = re.findall(r"^theorem ([\w.']+)", text, re.M)
             require(names, "no local charge theorem")
             queries.extend(name+"."+x for x in names)
@@ -118,7 +122,8 @@ def main():
     require(extend(*inputs())[1] == hashes, "inputs changed")
     report = dict(compiler=version, kernel="pass", modules=len(paths),
                   axioms=axioms, sha256=hashes, audit_queries=len(queries),
-                  scope="24 single counts and 19 shape exclusions. "
+                  scope="Odd-height three-colour recurrence from 81. Twenty counts for the "
+                        "formula, nineteen sufficient for the gap given two-colour bounds. "
                         "The finite geometric and colour searches remain external.")
     data = json.dumps(report, indent=2, sort_keys=True)+"\n"
     if args.output:
