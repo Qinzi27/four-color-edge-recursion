@@ -16,9 +16,28 @@ The linked report covers 40 modules, 160 declaration checks and 45 digests. For 
 $$
 3H_2(m,n)\le 2(n-1)m+6.
 $$
-At width 15 this gives $3H_2(m,15)\le28m+6$. It still leaves a gap to the coefficient $27$ needed in this normalization.
+At width 15 this gives $3H_2(m,15)\le28m+6$. The width-specific proof below reduces $28$ to $27$.
 
 A row with a single tree cell at one of its two ends needs special care. [SideCount](formal/Strip/SideCount.lean) uses a three-column step at widths zero and one modulo three. For the other widths, [ReachSide](formal/Strip/ReachSide.lean) uses a cut in the critical tree to force two successive vertical edges on the same side. [Single](formal/Strip/Single.lean) then forces a turn either towards a known pin or away from the occupied side. [Outward](formal/Strip/Outward.lean) excludes both directions.
+
+## Width 15 on odd heights
+
+For odd $m\ge7$, [Fifteen.ceiling](formal/Strip/Fifteen.lean) proves $H_2(m,15)\le9m+2$ directly from the grid definition. Write $p$ for the number of pins and $C$ for the cost of a critical layout. The two end pairs retain at least four units each and the other $m-4$ rows retain at least three each. Hence
+
+$$
+C\ge4+3(m-4)+4=3m-4,\qquad 3p=30m+2-C\le27m+6.
+$$
+
+[PairEnd](formal/Strip/PairEnd.lean) handles the ends. [Interior](formal/Strip/Interior.lean) takes a crossing row with fewer than three units and produces a neighbour that can spare one. [Donors](formal/Strip/Donors.lean) and [Transfers](formal/Strip/Transfers.lean) handle simultaneous requests, including a shared donor. Rows outside the tree span have a separate accounting argument.
+
+The middle-row step uses [a five-row lemma](formal/Strip/Sieve.lean) specific to width fifteen. [Window](formal/Strip/Window.lean) and [LowCost](formal/Strip/LowCost.lean) prove the necessary hypotheses from the board, including the odd-height restriction. [PropTrace](formal/Strip/PropTrace.lean) asks the bundled CaDiCaL for unit propagation hints and reconstructs ordinary Lean proof terms. The kernel checks the result without any assumption about the solver or an external enumeration.
+
+Combining the ceiling with the certified lower families gives
+$$
+-7\le H_2(m,15)-9m\le2,\quad -8\le H_3(m,15)-10m\le-1,\quad
+-10\le \Delta_{15}(m)-m\le6.
+$$
+Here $\Delta_{15}=H_3-H_2$ at width fifteen. All three errors are eventually periodic on odd heights. The slopes are $9,10,1$. This proof does not determine the exact first height or least period.
 
 ## Width 18 on odd heights
 
@@ -30,7 +49,7 @@ $$
 
 * For $m=3q$ in this range, $H_2(m,18)=34q+2$. For example, $H_2(9,18)=104$.
 * Both $3H_2(m,18)-34m$ and $3\Delta(m)-2m$ have periodic tails on odd heights.
-* For some positive integer $k$, every sufficiently large odd $m$ satisfies $\Delta(m+6k)=\Delta(m)+4k$. This establishes the slope $2/3$. Proving $k=1$ works, determining the first valid height and evaluating the other residue classes need more evidence.
+* For some positive integer $k$, every sufficiently large odd $m$ satisfies $\Delta(m+6k)=\Delta(m)+4k$. This establishes the slope $2/3$. The next section gives explicit sufficient conditions for the exact period and first height.
 
 For an audit of this checkout use the run at its exact commit in [build history](https://github.com/Qinzi27/four-color-edge-recursion/actions/workflows/framed-strip-lean.yml?query=branch%3Aformal%2Flean422-framed-strip-20261228). The verification script checks each public declaration's transitive axiom dependencies.
 
@@ -41,7 +60,13 @@ Write $d_j=H_j-L_j$ for the signed difference between the maximum and the certif
 * $D$ is separately constant on the three progressions starting at 25, 27 and 29 with step six.
 * $D(23)\ne D(29)+2$.
 
-These are equivalent criteria. Their right-hand conditions remain to be proved. A combined upper bound of 577 on $H_3(23,18)+H_2(29,18)$ would suffice for the second test.
+[TailCut.periods](formal/Strip/TailCut.lean) proves a **conditional** result. Its inputs are a two-colour potential on 34 layers, two three-colour map returns with rejected terminal tests, and coverage of hypothetical counterexamples by both scans. The concrete maps, the checks of their entries and the coverage proofs are external to this branch.
+
+Under those hypotheses, for odd $m\ge25$ with $m=3q+r$ and $0\le r<3$, one has
+$$
+H_2(m,18)=34q+2+2[r=2],\qquad H_3(m,18)=12m-10.
+$$
+Thus $R(m)=3\Delta(m)-2m$ takes values $-2,-36,26$ for residues $1,3,5$ modulo six. Any positive even period $t$ must satisfy $3\mid 2t$, hence $6\mid t$. The three-colour conclusion already holds at 23 under the same hypotheses. The certified lower bound $H_2(23,18)\ge244$ gives $R(23)\le3(266-244)-46=20$. For every positive multiple $t$ of six, $R(23+t)=26$. This excludes every odd starting height below 25 even for larger periods. Heights are measured in rows.
 
 ### Proof route
 
@@ -62,14 +87,14 @@ These are equivalent criteria. Their right-hand conditions remain to be proved. 
 | Six repeating families | [Cuts](formal/Strip/Cuts.lean), [Splice](formal/Strip/Splice.lean), [Stairs](formal/Strip/Stairs.lean) and [Combs](formal/Strip/Combs.lean) supply all remaining certificates. [Lower](formal/Strip/Lower.lean) gives both lower bounds at every odd height from 3. |
 | Upper bound and sharp example | [Cost](formal/Strip/Cost.lean) proves $3p\le 2mn+2$ by combining release witnesses on free components. [Sharp](formal/Strip/Sharp.lean) gives $H_j(3,18)=36$ for $j\ge 2$. |
 | Rates for each fixed $j\ge3$ | At odd heights from 3, $-8\le H_j(m,15)-10m\le0$ and $-10\le H_j(m,18)-12m\le0$. Both errors have periodic tails. |
-| Gap slopes and periods | [Focus](formal/Strip/Focus.lean) and [Lower](formal/Strip/Lower.lean) give equivalent one-sided criteria. Width 18 is settled above. The slope-one criterion at width 15 still needs an upper estimate on $H_2(m,15)-9m$. |
+| Gap slopes and periods | [Focus](formal/Strip/Focus.lean) and [Lower](formal/Strip/Lower.lean) give equivalent one-sided criteria. [Fifteen](formal/Strip/Fifteen.lean) and [Eighteen](formal/Strip/Eighteen.lean) prove slopes $1$ and $2/3$ and eventual periodicity of the scaled errors unconditionally. |
 | Full exact gap formulas | Lower.profile15 and Lower.profile18 still require [upper-bound evidence](formal/Strip/Bridge.lean), including short heights and coverage of the scans. [Prune](formal/Strip/Prune.lean) proves two local restrictions. |
 
 The four lists of fixed-height statements concern **attainable weights**. Two lower bounds alone do not determine the difference of two optima. This repository studies constrained extensions on a specified graph family. It makes no claim to prove the Four-Colour Theorem.
 
 ## Reproduce
 
-Use Python 3.10 or newer, Node.js 20 or newer for the viewer test and Lean 4.22.0 with its bundled standard library. Run from the root of this independent branch.
+Use Python 3.10 or newer, Node.js 20 or newer for the viewer test and Lean 4.22.0 with its bundled standard library and cadical executable. Run from the root of this independent branch.
 
 ```sh
 git clone --single-branch --branch formal/lean422-framed-strip-20261228 \
@@ -86,9 +111,10 @@ python3 -B -O formal/witness/viewer.py
 node formal/wide/view-test.mjs
 python3 -B formal/check.py
 python3 -B formal/witness/negative.py
+python3 -B formal/witness/window_negative.py
 ```
 
-With an explicit compiler, pass `--lean /path/to/lean` to each of the last two commands. The checker builds 41 modules in a new directory, treats warnings as errors and checks all 165 entries of [the declaration list](formal/Strip.lean). Only subsets of `propext`, `Classical.choice` and `Quot.sound` are accepted. Check the exact commit and the `"kernel": "pass"` output of its successful run. The separate negative test compiles the original fragment and demands rejection of a changed colour and an incorrect count at the expected proof lines. The source screen alone always reports `"kernel": "not_run"`.
+With an explicit compiler, pass `--lean /path/to/lean` to each of the last three commands. The checker builds 93 modules in a new directory, treats warnings as errors and checks all 429 entries of [the declaration list](formal/Strip.lean). Only subsets of `propext`, `Classical.choice` and `Quot.sound` are accepted. Check the exact commit and the `"kernel": "pass"` output of its successful run. The separate negative test compiles the original fragment and demands rejection of a changed colour and an incorrect count at the expected proof lines. The additional local window test exercises five invalid traces and three weakened statements admitting local models. The source screen alone always reports `"kernel": "not_run"`.
 
 The [archive hashes](formal/witness/PLAN.md) and all finite inputs needed for replay are included. To explore an individual cell, open `docs/WideProof.html` locally after cloning or downloading the source archive. No server is needed.
 
@@ -96,6 +122,6 @@ The [archive hashes](formal/witness/PLAN.md) and all finite inputs needed for re
 
 先读[数学定义和一般证明](docs/FORMAL-2026-12-28.md)，再看[十五、十八列逐格证书](docs/WIDE_CERTIFICATES-2026-12-28.md)。查看器下载后可离线使用。颜色预算只约束指定格，补全仍用全部四色，边框不计入极值。
 
-25 项固定目标和六族重复板给出全部奇数高度下界。[边界计数和增长率](docs/BOUNDARY-2026-12-28.md)从逐点释放出发，得到通用上界、三行十八列精确值、两种宽度的三色增长率，以及差值周期与二色上界的等价条件。完整逐高度差值仍需要对应的上界证据。独立分支只含核验材料，须按具体提交查看构建结果。
+25 项固定目标和六族重复板给出全部奇数高度下界。[边界计数和增长率](docs/BOUNDARY-2026-12-28.md)从逐点释放出发，得到通用上界、三行十八列精确值、两种宽度的三色增长率，以及差值周期与二色上界的等价条件。十五列的新证明已从原始格图推出奇高 $m\ge7$ 时 $H_2\le9m+2$，以及差值斜率为一、余项最终周期。十八列最小正偶周期 6 和最早奇起点 25 的 Lean 证明仍以两项扫描及其覆盖为条件。独立分支只含核验材料，须按具体提交查看构建结果。
 
 AI assistance was used for mathematical exploration, writing, proof translation and testing. The proof terms, finite checkers and remaining hypotheses are provided for independent review.

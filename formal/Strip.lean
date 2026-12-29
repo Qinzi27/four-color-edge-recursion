@@ -55,6 +55,19 @@ import Strip.Settlement
 import Strip.Eighteen
 import Strip.Offsets
 import Strip.Endpoint
+import Strip.Transfers
+import Strip.PairEnd
+import Strip.Fees
+import Strip.Donors
+import Strip.Tile
+import Strip.WindowDefs
+import Strip.Window
+import Strip.LowCost
+import Strip.PropTrace
+import Strip.Sieve
+import Strip.Interior
+import Strip.Fifteen
+import Strip.TailCut
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -417,3 +430,72 @@ import Strip.Endpoint
 #print axioms Strip.Outward.block
 #print axioms Strip.ReachSide.extend
 #print axioms Strip.Single.repeated
+#print axioms Strip.Transfers.atLeast
+#print axioms Strip.Transfers.one
+#print axioms Strip.Transfers.two
+#print axioms Strip.Transfers.empty
+#print axioms Strip.Transfers.rescue
+#print axioms Strip.Transfers.crossed
+#print axioms Strip.Transfers.flagFour
+#print axioms Strip.Transfers.flagFive
+#print axioms Strip.Transfers.pairAtLeast
+#print axioms Strip.Transfers.sum
+#print axioms Strip.Transfers.bound
+#print axioms Strip.PairEnd.endPair
+#print axioms Strip.Fees.bound
+#print axioms Strip.Donors.five
+#print axioms Strip.Donors.flag
+#print axioms Strip.Tile.x_all
+#print axioms Strip.Tile.u_all
+#print axioms Strip.Tile.x_iff
+#print axioms Strip.Tile.u_iff
+#print axioms Strip.Tile.good
+#print axioms Strip.Tile.horizontal
+#print axioms Strip.Tile.vertical
+#print axioms Strip.Tile.west
+#print axioms Strip.Tile.east
+#print axioms Strip.Tile.north
+#print axioms Strip.Tile.south
+#print axioms Strip.Tile.above
+#print axioms Strip.Tile.below
+#print axioms Strip.Tile.northParallel
+#print axioms Strip.Tile.southParallel
+#print axioms Strip.Window.cut
+#print axioms Strip.Window.feature
+#print axioms Strip.Window.line_of
+#print axioms Strip.Window.stack_of
+#print axioms Strip.Window.rimN_of
+#print axioms Strip.Window.rimS_of
+#print axioms Strip.Window.side_of
+#print axioms Strip.Window.top_of
+#print axioms Strip.Window.bot_of
+#print axioms Strip.Window.runN_of
+#print axioms Strip.Window.runS_of
+#print axioms Strip.Window.backed_of
+#print axioms Strip.Window.defect_of
+#print axioms Strip.Window.fromBoard
+#print axioms Strip.LowCost.low
+#print axioms Strip.Sieve.offer
+#print axioms Strip.Interior.paid
+#print axioms Strip.Fifteen.grouped
+#print axioms Strip.Fifteen.ceiling
+#print axioms Strip.Fifteen.twoError
+#print axioms Strip.Fifteen.twoPeriodic
+#print axioms Strip.Fifteen.threeError
+#print axioms Strip.Fifteen.threePeriodic
+#print axioms Strip.Fifteen.gapError
+#print axioms Strip.Fifteen.gapPeriodic
+#print axioms Strip.Fifteen.rates
+#print axioms Strip.Fifteen.diverges
+#print axioms Strip.Fifteen.recurrence
+#print axioms Strip.TailCut.layers
+#print axioms Strip.TailCut.prefixBound
+#print axioms Strip.TailCut.finishBound
+#print axioms Strip.TailCut.two
+#print axioms Strip.TailCut.repeatMap
+#print axioms Strip.TailCut.noHit
+#print axioms Strip.TailCut.three
+#print axioms Strip.TailCut.exact
+#print axioms Strip.TailCut.exceptional
+#print axioms Strip.TailCut.profile
+#print axioms Strip.TailCut.periods

@@ -100,7 +100,20 @@ DEPENDENCIES = {
     "Strip.Eighteen": ["Strip.Results", "Strip.Settlement"],
     "Strip.Offsets": ["Strip.Eighteen"],
     "Strip.Endpoint": ["Strip.Offsets"],
-    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower", "Strip.Cells", "Strip.Colouring", "Strip.Degree", "Strip.Grow", "Strip.Cost", "Strip.Sharp", "Strip.Focus", "Strip.Core", "Strip.TwoPalette", "Strip.Tight", "Strip.Ledger", "Strip.Connected", "Strip.Slide", "Strip.Acyclic", "Strip.Branches", "Strip.Label", "Strip.Matching", "Strip.TreeCount", "Strip.Corners", "Strip.Incidence", "Strip.Combining", "Strip.Uniqueness", "Strip.Structural", "Strip.Rays", "Strip.LoanBlock", "Strip.Results", "Strip.Chart", "Strip.Angles", "Strip.CombAccounts", "Strip.Spine", "Strip.Band", "Strip.Shift", "Strip.Allocation", "Strip.Rigidity", "Strip.Ends", "Strip.SideCount", "Strip.Total", "Strip.ReachSide", "Strip.Outward", "Strip.Single", "Strip.DryPay", "Strip.Segments", "Strip.Settlement", "Strip.Eighteen", "Strip.Offsets", "Strip.Endpoint"],
+    "Strip.Transfers": ["Strip.Total"],
+    "Strip.PairEnd": ["Strip.Transfers"],
+    "Strip.Fees": ["Strip.Transfers"],
+    "Strip.Donors": ["Strip.Transfers"],
+    "Strip.Tile": ["Strip.Rigidity", "Strip.Allocation"],
+    "Strip.WindowDefs": ["Strip.Tile"],
+    "Strip.Window": ["Strip.WindowDefs", "Strip.Donors"],
+    "Strip.LowCost": ["Strip.WindowDefs", "Strip.Fees"],
+    "Strip.PropTrace": ["Lean"],
+    "Strip.Sieve": ["Strip.PropTrace", "Strip.LowCost"],
+    "Strip.Interior": ["Strip.Window", "Strip.LowCost", "Strip.Settlement", "Strip.Sieve"],
+    "Strip.Fifteen": ["Strip.PairEnd", "Strip.Settlement", "Strip.Results", "Strip.Interior"],
+    "Strip.TailCut": ["Strip.Endpoint", "Strip.Bridge"],
+    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower", "Strip.Cells", "Strip.Colouring", "Strip.Degree", "Strip.Grow", "Strip.Cost", "Strip.Sharp", "Strip.Focus", "Strip.Core", "Strip.TwoPalette", "Strip.Tight", "Strip.Ledger", "Strip.Connected", "Strip.Slide", "Strip.Acyclic", "Strip.Branches", "Strip.Label", "Strip.Matching", "Strip.TreeCount", "Strip.Corners", "Strip.Incidence", "Strip.Combining", "Strip.Uniqueness", "Strip.Structural", "Strip.Rays", "Strip.LoanBlock", "Strip.Results", "Strip.Chart", "Strip.Angles", "Strip.CombAccounts", "Strip.Spine", "Strip.Band", "Strip.Shift", "Strip.Allocation", "Strip.Rigidity", "Strip.Ends", "Strip.SideCount", "Strip.Total", "Strip.ReachSide", "Strip.Outward", "Strip.Single", "Strip.DryPay", "Strip.Segments", "Strip.Settlement", "Strip.Eighteen", "Strip.Offsets", "Strip.Endpoint", "Strip.Transfers", "Strip.PairEnd", "Strip.Fees", "Strip.Donors", "Strip.Tile", "Strip.WindowDefs", "Strip.Window", "Strip.LowCost", "Strip.PropTrace", "Strip.Sieve", "Strip.Interior", "Strip.Fifteen", "Strip.TailCut"],
 }
 PUBLIC = """Strip.Grid.rect_exact
 Strip.Grid.maximum_exists
@@ -461,7 +474,76 @@ Strip.Shift.forwardBase
 Strip.SideCount.overlap
 Strip.Outward.block
 Strip.ReachSide.extend
-Strip.Single.repeated""".split()
+Strip.Single.repeated
+Strip.Transfers.atLeast
+Strip.Transfers.one
+Strip.Transfers.two
+Strip.Transfers.empty
+Strip.Transfers.rescue
+Strip.Transfers.crossed
+Strip.Transfers.flagFour
+Strip.Transfers.flagFive
+Strip.Transfers.pairAtLeast
+Strip.Transfers.sum
+Strip.Transfers.bound
+Strip.PairEnd.endPair
+Strip.Fees.bound
+Strip.Donors.five
+Strip.Donors.flag
+Strip.Tile.x_all
+Strip.Tile.u_all
+Strip.Tile.x_iff
+Strip.Tile.u_iff
+Strip.Tile.good
+Strip.Tile.horizontal
+Strip.Tile.vertical
+Strip.Tile.west
+Strip.Tile.east
+Strip.Tile.north
+Strip.Tile.south
+Strip.Tile.above
+Strip.Tile.below
+Strip.Tile.northParallel
+Strip.Tile.southParallel
+Strip.Window.cut
+Strip.Window.feature
+Strip.Window.line_of
+Strip.Window.stack_of
+Strip.Window.rimN_of
+Strip.Window.rimS_of
+Strip.Window.side_of
+Strip.Window.top_of
+Strip.Window.bot_of
+Strip.Window.runN_of
+Strip.Window.runS_of
+Strip.Window.backed_of
+Strip.Window.defect_of
+Strip.Window.fromBoard
+Strip.LowCost.low
+Strip.Sieve.offer
+Strip.Interior.paid
+Strip.Fifteen.grouped
+Strip.Fifteen.ceiling
+Strip.Fifteen.twoError
+Strip.Fifteen.twoPeriodic
+Strip.Fifteen.threeError
+Strip.Fifteen.threePeriodic
+Strip.Fifteen.gapError
+Strip.Fifteen.gapPeriodic
+Strip.Fifteen.rates
+Strip.Fifteen.diverges
+Strip.Fifteen.recurrence
+Strip.TailCut.layers
+Strip.TailCut.prefixBound
+Strip.TailCut.finishBound
+Strip.TailCut.two
+Strip.TailCut.repeatMap
+Strip.TailCut.noHit
+Strip.TailCut.three
+Strip.TailCut.exact
+Strip.TailCut.exceptional
+Strip.TailCut.profile
+Strip.TailCut.periods""".split()
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 # This lexical guard is deliberately conservative. The transitive
 # dependency report emitted by Lean is the check of the proof terms.
@@ -501,7 +583,7 @@ def snapshot() -> tuple[dict, dict]:
               for path in [*ROOT.glob("*.lean"), *(ROOT / "Strip").rglob("*.lean")]}
     require(declared == actual, f"incorrect source inventory: {declared ^ actual}")
     for name, imports in DEPENDENCIES.items():
-        require(all(dep == "Std" or dep in sources for dep in imports),
+        require(all(dep in ("Std", "Lean") or dep in sources for dep in imports),
                 f"dependency missing or out of order in {name}")
         path = name.replace(".", "/") + ".lean"
         data = (ROOT / path).read_bytes()
@@ -590,7 +672,7 @@ def compile_all(compiler: str, sources: dict, report: dict) -> None:
             if name in batch[1:]:
                 continue
             group = batch if name == batch[0] else [name]
-            if any(dep != "Std" and dep not in report["built"] for dep in DEPENDENCIES[name]):
+            if any(dep not in ("Std", "Lean") and dep not in report["built"] for dep in DEPENDENCIES[name]):
                 print(f"Skipping {group} because a dependency failed", flush=True)
                 continue
             with ThreadPoolExecutor(max_workers=min(2, len(group))) as pool:
