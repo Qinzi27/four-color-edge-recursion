@@ -1,0 +1,148 @@
+{
+  "board": "PASS 8 shapes, 2180 boards, 10900 budget cases, 155 count tests",
+  "central_cut": [
+    {
+      "crossing": true,
+      "limit": 13,
+      "satisfiable": false
+    },
+    {
+      "charge": 14,
+      "crossing": true,
+      "limit": 14,
+      "rows": [
+        "010010011110010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "111111111011110111"
+      ],
+      "satisfiable": true
+    },
+    {
+      "charge": 12,
+      "crossing": false,
+      "limit": 13,
+      "rows": [
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010",
+        "010010010010010010"
+      ],
+      "satisfiable": true
+    }
+  ],
+  "corners": [
+    {
+      "limit": 5,
+      "satisfiable": false,
+      "sides": 2
+    },
+    {
+      "charge": 6,
+      "limit": 6,
+      "rows": [
+        "010010011",
+        "010010010",
+        "010010010",
+        "010010010",
+        "010010010",
+        "010010010",
+        "010010010",
+        "010010010",
+        "011111111"
+      ],
+      "satisfiable": true,
+      "sides": 2
+    },
+    {
+      "charge": 5,
+      "limit": 5,
+      "rows": [
+        "010000000",
+        "011111111",
+        "010000001",
+        "010000000",
+        "011111111",
+        "010000001",
+        "010000001",
+        "010111111",
+        "111100001"
+      ],
+      "satisfiable": true,
+      "sides": 1
+    },
+    {
+      "charge": 5,
+      "limit": 5,
+      "rows": [
+        "000000001",
+        "111111111",
+        "010010001",
+        "010010011",
+        "010010010",
+        "010010010",
+        "010010010",
+        "010010010",
+        "111011011"
+      ],
+      "satisfiable": true,
+      "sides": 0
+    }
+  ],
+  "ledger": "38 heights, 152 excluded, 25 transferred, 51 open, 5 negative controls",
+  "replay": {
+    "corruptions_rejected": 6,
+    "families": 6,
+    "fillings": 4559,
+    "fixed": 25,
+    "seams": 1122,
+    "steps": 26801,
+    "tasks": 45,
+    "template_cases": 39
+  },
+  "scope": "Local models and consistency checks only. No inference of global feasibility from a local SAT witness.",
+  "sha256": {
+    "formal/Strip/HeightLedger.lean": "e426b85dffa55c587b4c069ea79320cbdfd5e6950b138b8cb1c218550f89cb1e",
+    "formal/Strip/ShortTables.lean": "56600887c0f22af0cadfcb092312d945b072c3805869db101bcc5d30924bf50c",
+    "formal/witness/board_check.py": "0f85e516fc2bdd1c246a7d8bb9c27b3abb214d09df948f34371dfbb0ced738af",
+    "formal/witness/cross_audit.py": "3cce0a2a44ac180c3a7ba70cd29c2ca55b9337ffa94682ba106f989ecd7cf89f",
+    "formal/witness/height_audit.py": "25687a7a28161561df960bbcb27bdc5a1f6a6fe7281248a56709391c705b33b3",
+    "formal/witness/replay.py": "7dbd724bc2bd4ac603331fdde7b58f3024ad5c7a7422c32b5becb443728264d7",
+    "formal/witness/short_audit.py": "ab02e9e2c7285584e9289eddd52cf9a5d33b6df22f27f921fdfc1f420c19338b",
+    "formal/witness/short_word.py": "43293294aca9a6ce2bef52b6303d17e5fdfcdf744a8ea2aef20de111cf4ece46",
+    "formal/witness/six_audit.py": "a56d0f2e455fad02f403d7775ddb3b4ee933641dbd2984f0d501928427e2a01c",
+    "outputs/odd-18-coverage-2026-12-29.csv": "d99dfe3bb1015d525c2f4bdefda6313f0400be324e989cc17d99596374237a9b"
+  },
+  "shortening": {
+    "endpoint_pairs": 567462,
+    "leaves": 274,
+    "longest": 8,
+    "negative_controls": [
+      "wrong case count",
+      "wrong wall",
+      "no separation",
+      "absent trail",
+      "missing second branch"
+    ],
+    "records": 226,
+    "sha256": "56600887c0f22af0cadfcb092312d945b072c3805869db101bcc5d30924bf50c",
+    "splits": 48,
+    "trails": 3920
+  }
+}
