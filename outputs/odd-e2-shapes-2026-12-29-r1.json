@@ -1,0 +1,418 @@
+{
+  "budget_splits": [
+    {
+      "case": "A",
+      "end_costs": [
+        12,
+        12
+      ],
+      "middle_max": 4,
+      "middle_min": 6
+    },
+    {
+      "case": "A",
+      "end_costs": [
+        12,
+        13
+      ],
+      "middle_max": 3,
+      "middle_min": 6
+    },
+    {
+      "case": "A",
+      "end_costs": [
+        12,
+        14
+      ],
+      "middle_max": 2,
+      "middle_min": 4
+    },
+    {
+      "case": "B",
+      "end_costs": [
+        12,
+        15
+      ],
+      "expensive_halves": [
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "middle_max": 1
+    },
+    {
+      "case": "B",
+      "end_costs": [
+        12,
+        16
+      ],
+      "expensive_halves": [
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "middle_max": 0
+    },
+    {
+      "case": "A",
+      "end_costs": [
+        13,
+        13
+      ],
+      "middle_max": 2,
+      "middle_min": 6
+    },
+    {
+      "case": "A",
+      "end_costs": [
+        13,
+        14
+      ],
+      "middle_max": 1,
+      "middle_min": 4
+    },
+    {
+      "case": "B",
+      "end_costs": [
+        13,
+        15
+      ],
+      "expensive_halves": [
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "middle_max": 0
+    },
+    {
+      "case": "A",
+      "end_costs": [
+        14,
+        14
+      ],
+      "middle_max": 0,
+      "middle_min": 2
+    }
+  ],
+  "cadical": "2.1.2",
+  "colour_assignments": 256,
+  "halves": {
+    "A6": {
+      "count": 44,
+      "sha256": "f1a6f731759a3e2ff2ccbccefaa5dfcd48cdc5de1ceec80df7ff08ec25f32f75"
+    },
+    "A7": {
+      "count": 2714,
+      "sha256": "0cae0c1d91e3b0f31a40de03df4e0e69d766b8295bd308246475785dc34ca13b"
+    },
+    "A8": {
+      "count": 58,
+      "seams": {
+        "count": 8,
+        "sha256": "f1de1fccaac1a3f74e41e27ca7965d42fbe0029ef741dfa66e8e70c22accc2b5"
+      },
+      "sha256": "9ededfd8e2d8b8fe77d87b5fab59ce38488d98260c6ddf828a8a92743e33f07d"
+    },
+    "B6": {
+      "count": 6,
+      "palette": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "sha256": "31c187deb79801919f1e3e2d59e7ad41a0b2f5198525f3e01ef87a8b990b3335"
+    },
+    "B7": {
+      "count": 644,
+      "palette": {
+        "count": 16,
+        "sha256": "c94f9eb577caf92a11b5583b9e7155f8e9b3d2d8a33781adc6a6a4ad4b216935"
+      },
+      "sha256": "81fb8a2fe97b9a3c896a18a6b26eca0a40584a914205b8485efdd384d9c0818e"
+    },
+    "B8": {
+      "count": 14252,
+      "sha256": "97106d4941df25eaf26bac555ee1aa126e6f2b42e6a052d40c444d305471a77b"
+    },
+    "B9": {
+      "count": 234,
+      "seams": {
+        "count": 16,
+        "sha256": "f4d0ab219f59c887d1682d982785bd76d0c1755520881713795ad1a8dd27c14e"
+      },
+      "sha256": "651ef8a77e79ffc8c936a95c339b9621f7321ff918e0b8da5a26c08c5bd5a25a"
+    }
+  },
+  "pairs": {
+    "A67": {
+      "counts": [
+        4,
+        4,
+        4
+      ],
+      "input": {
+        "count": 4,
+        "sha256": "a18d53efa876d2c2d22b8a83fb573cf2701b327860eeeb3122f49caa83159135"
+      }
+    },
+    "A68": {
+      "counts": [
+        64,
+        34,
+        34
+      ],
+      "input": {
+        "count": 64,
+        "sha256": "7ada7c8cabc83cf57e7596c3dcc31e06bc74550a77f5b828e90ad06816c71457"
+      },
+      "kept": {
+        "count": 34,
+        "sha256": "740cd521386c72bfe4fddfa47ab2e148305ebdd47f9d5be0a4deaf94ba4b6284"
+      },
+      "palette": {
+        "count": 34,
+        "sha256": "740cd521386c72bfe4fddfa47ab2e148305ebdd47f9d5be0a4deaf94ba4b6284"
+      },
+      "rectangles": []
+    },
+    "A77": {
+      "counts": [
+        285,
+        25,
+        24
+      ],
+      "input": {
+        "count": 285,
+        "sha256": "35197091d4f6aeb34dfe3ef9fdce57d8cdba18bc18b2625caa6641b6d0fffa75"
+      },
+      "kept": {
+        "count": 24,
+        "sha256": "b9913fbcb322b277ff114e31bde4fbad6dc90546d7cd2da44a2af0216283c94d"
+      },
+      "palette": {
+        "count": 25,
+        "sha256": "83914d249b5c9154d0e46479bcef86550d88b5b63cfe00f1079b5fdcdb70ada1"
+      },
+      "rectangles": [
+        [
+          65538,
+          81906,
+          73746,
+          73746,
+          81906,
+          74898,
+          74898,
+          74898,
+          74898,
+          74898,
+          74898
+        ]
+      ]
+    },
+    "B79": {
+      "counts": [
+        234,
+        0,
+        0
+      ],
+      "input": {
+        "count": 234,
+        "sha256": "0c60f54b234e9b470eabd0c70a729b0bb717ba4c670bd63462a349248cdb5341"
+      },
+      "palette": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    "B88": {
+      "counts": [
+        2701,
+        0,
+        0
+      ],
+      "input": {
+        "count": 2701,
+        "sha256": "7ad42e97b982d535fddd1e7127beadc8a7970ad138ffc0d6c73521f552169a3f"
+      },
+      "palette": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    }
+  },
+  "plan": {
+    "C_max": 26,
+    "J_max": 28,
+    "charged_half": [
+      11,
+      9
+    ],
+    "compiler_options": [
+      "-O3",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra"
+    ],
+    "corner_min": 6,
+    "expected_halves": {
+      "A6": 44,
+      "A7": 2714,
+      "A8": 58,
+      "B6": 6,
+      "B7": 644,
+      "B8": 14252,
+      "B9": 234
+    },
+    "expected_pairs": {
+      "A67": [
+        4,
+        4,
+        4
+      ],
+      "A68": [
+        64,
+        34,
+        34
+      ],
+      "A77": [
+        285,
+        25,
+        24
+      ],
+      "B79": [
+        234,
+        0,
+        0
+      ],
+      "B88": [
+        2701,
+        0,
+        0
+      ]
+    },
+    "expected_viable_B_halves": {
+      "B6": 0,
+      "B7": 16
+    },
+    "frame_colour": 0,
+    "height_min": 23,
+    "input_rectangle": [
+      12,
+      10
+    ],
+    "max_trace_bytes": 16777216,
+    "missing_pin_colours": [
+      0,
+      3
+    ],
+    "pair_counts": "paired, after palette, after rectangle. A67 skips both, B skips rectangle",
+    "palette_prefixes": [
+      4,
+      6,
+      8,
+      10,
+      11
+    ],
+    "reference_replay": {
+      "SAT": 574,
+      "UNSAT": 2079,
+      "hints": 1753153
+    },
+    "reference_solver": "2.1.2",
+    "row_mask": "least significant bit on first side, first row at the true rim",
+    "scope": "finite necessary conditions, external computation only",
+    "seconds_enumeration": 180,
+    "seconds_solver": 15,
+    "seconds_total": 600,
+    "small_budget": 9,
+    "small_windows": [
+      [
+        "square",
+        3,
+        3
+      ],
+      [
+        "wide",
+        2,
+        4
+      ],
+      [
+        "tall",
+        4,
+        2
+      ]
+    ],
+    "solver_options": [
+      "-q",
+      "--seed=0",
+      "--lrat",
+      "--no-binary"
+    ],
+    "symmetry": "reflect equal-budget pairs, orient unequal pairs cheaper first",
+    "traversal_check": "require identical projected sets for every call",
+    "traversals": [
+      "forward with pending fees",
+      "reverse without pending fees"
+    ],
+    "version": 1,
+    "width": 18
+  },
+  "plan_sha256": "1e0e7d47b2de0b2b154b70a6daf3b71f06325cf88828bc25de6483fe4755cb9a",
+  "proof_controls": {
+    "accepted": 1,
+    "rejected": 6
+  },
+  "reference_counts_match": true,
+  "reference_hints_match": true,
+  "small_windows": {
+    "square": {
+      "assignments": 65536,
+      "count": 827,
+      "restricted": 258,
+      "sha256": "45d5681ea69fd84c38d4453cf3b4c95cdbd59427e1485b875d46adcd3036bcc7"
+    },
+    "tall": {
+      "assignments": 32768,
+      "count": 883,
+      "restricted": 283,
+      "sha256": "2bc0fae8bb56c58262f8ccb63bd11b9dddb987f6cdf28510df6eb6fa3132b8d1"
+    },
+    "wide": {
+      "assignments": 32768,
+      "count": 305,
+      "restricted": 98,
+      "sha256": "bb324da44f9ef4576d12079be7316e98aca6bb6feac10289f180277b6d503c56"
+    }
+  },
+  "solver_counts": {
+    "SAT": 574,
+    "UNSAT": 2079,
+    "hints": 1753153
+  },
+  "solver_transcript_sha256": "fc9c09f89acbeda38ce1c688ad4c11eb42147272a014af1bd1c5ab612b83f764",
+  "sources_sha256": {
+    "check_e2.py": "39743b74f41372805a8338d91543492c73acd9342cc55dd4a5421bcdae74f4b5",
+    "enumerate.cpp": "b71fc1351dd08001530d38edb09f46d8f36c02f99b98a57eeb5ec563d69270f8",
+    "replay.py": "c59863f575c20ab7f3cdacff71cef4e145debd07b9aca27c00da8fcbefb0545e"
+  },
+  "status": "pass",
+  "traversals_agree": true
+}

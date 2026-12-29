@@ -43,3 +43,29 @@ jobs:
       - name: Check that a false filling and false pin count both fail in Lean
         if: success() || failure()
         run: python3 -B formal/witness/negative.py --lean "$RUNNER_TEMP/lean-4.22.0-linux/bin/lean"
+
+  shapes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            formal
+            outputs
+            docs
+      - name: Verify Lean 4.22.0 and rebuild the width-18 end proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.22.0-linux.tar.zst"
+          curl --fail --location --retry 3 --proto '=https' --proto-redir '=https' \
+            --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.22.0/lean-4.22.0-linux.tar.zst
+          echo "85097a4d659fe388193a5efb0c413b880e101f1290cc41d00eb60847b18f064e  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          python3 -B formal/shapes/check_shapes.py --lean "$RUNNER_TEMP/lean-4.22.0-linux/bin/lean"
+      - name: Recompute the separate finite search and replay colour proofs
+        run: |
+          python3 -B -O formal/shapes/search/check_e2.py \
+            --cadical "$RUNNER_TEMP/lean-4.22.0-linux/bin/cadical"
