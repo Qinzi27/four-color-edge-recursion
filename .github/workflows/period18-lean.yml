@@ -1,0 +1,38 @@
+name: Width 18 least period
+on:
+  push:
+    branches:
+      - 'formal/lean422-coverage18-20261229'
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            formal
+            outputs
+            docs
+      - name: Verify Lean 4.22.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.22.0-linux.tar.zst"
+          curl --fail --location --retry 3 --proto '=https' --proto-redir '=https' \
+            --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.22.0/lean-4.22.0-linux.tar.zst
+          echo "85097a4d659fe388193a5efb0c413b880e101f1290cc41d00eb60847b18f064e  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.22.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Rebuild the proof, inspect clauses, run negative controls and compare dependencies
+        run: |
+          python3 -B -O formal/period/check_period.py --lean "$(command -v lean)" \
+            --check outputs/odd-formal-period18-2026-12-29-r1.json
+      - name: Separately replay the external whole-board experiments
+        run: |
+          python3 -B -O formal/period/whole/whole.py --lean "$(command -v lean)" --jobs 2 \
+            --check outputs/odd-18-whole-2026-12-29-r1.json

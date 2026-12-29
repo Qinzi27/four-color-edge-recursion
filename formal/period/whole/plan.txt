@@ -1,0 +1,11 @@
+2026-12-29 Shanghai. Width 18 total 31. Heights 81,47,23,25,27,29,31,33,35,37,39,41,43,45.
+Use the four six-unit corner bounds on the 8x8 subgroups of the two
+11-row caps. Orient by the cheaper end and its cheaper half. Set upper
+bounds 7,9,13,13,7 and a global excess limit of seven. Use binary
+totalizers and the local fee rule. Include the full palette, eight
+single-release neighbour tests, corners empty, interior cuts only.
+No isolated-vertex rule, blocked-square rule, rectangle or fork rule.
+Run Lean's CaDiCaL with --plain --no-binary --lrat. Stream every
+proof step through a separate RUP verifier. Run negative checks on
+a missing empty clause and a corrupted propagation. Only call a case
+passed with checked refutation and UNSAT solver status.

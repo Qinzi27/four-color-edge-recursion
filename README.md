@@ -4,6 +4,19 @@
 
 A rectangular grid is surrounded by one frame of colour 2. At most $j$ colours may appear on prescribed cells. A completion may use all four colours. A conflict has no completion, but every single-pin deletion has a completion. We maximise the number of prescribed cells in such a conflict. The frame contributes nothing to this number.
 
+## Width 18 · least period proved in Lean / 十八列最小最终周期已证
+
+[Proof and calculations · 中英对照](formal/period/README.md) · [Theorem statements](formal/period/Strip/Verified18.lean) · [Kernel audit](outputs/odd-formal-period18-2026-12-29-r1.json) · [Build history for this branch](https://github.com/Qinzi27/four-color-edge-recursion/actions/workflows/period18-lean.yml?query=branch%3Aformal%2Flean422-coverage18-20261229)
+
+For odd heights, put $\Delta(m)=H_3(m,18)-H_2(m,18)$ and $R(m)=3\Delta(m)-2m$.
+
+* $H_3(m,18)=12m-10$ for **every odd $m\ge23$**. All 38 original upper-bound tests are proved. No geometry assumption or external coverage table is required.
+* For odd $m\ge67$, $H_2(m+6,18)=H_2(m,18)+68$ and $\Delta(m+6)=\Delta(m)+4$.
+* The positive even periods of $R$ on an eventual tail are exactly the positive multiples of **six rows**. The earliest odd start $B$ lies in $[17,67]$.
+* **Open in Lean** — the equality $B=25$. [The exact criterion](formal/period/Strip/Final18.lean) requires ten equalities of two-colour increments and one failure at 23. The stronger exact two-colour formula has a separate [73-count test](formal/period/Strip/SeventyThree.lean).
+
+The five end exclusions, the compressed pair of ends and the five-row two-colour proof all reconstruct kernel proof terms. [Separate whole-board experiments](formal/period/whole/README.md) provide an independent computational check. The earlier results below describe intermediate stages of the proof.
+
 [Proof from the grid definition](docs/FORMAL-2026-12-28.md) · [Witnesses and upper-bound hypotheses](docs/WIDE_CERTIFICATES-2026-12-28.md) · [Offline proof explorer](docs/WideProof.html) · [Build history](https://github.com/Qinzi27/four-color-edge-recursion/actions/workflows/framed-strip-lean.yml?query=branch%3Aformal%2Flean422-framed-strip-20261228)
 
 [Boundary proof and rate reduction](docs/BOUNDARY-2026-12-28.md) · [Six families and three-colour rates verified at fc40740](https://github.com/Qinzi27/four-color-edge-recursion/actions/runs/52279297939) · [Report for that commit](outputs/odd-formal-kernel-2026-12-28-r6.json)
@@ -49,22 +62,22 @@ $$
 
 * For $m=3q$ in this range, $H_2(m,18)=34q+2$. For example, $H_2(9,18)=104$.
 * Both $3H_2(m,18)-34m$ and $3\Delta(m)-2m$ have periodic tails on odd heights.
-* For some positive integer $k$, every sufficiently large odd $m$ satisfies $\Delta(m+6k)=\Delta(m)+4k$. This establishes the slope $2/3$. The next section gives explicit sufficient conditions for the exact period and first height.
+* For some positive integer $k$, every sufficiently large odd $m$ satisfies $\Delta(m+6k)=\Delta(m)+4k$. This establishes the slope $2/3$. The proof at the top of this page now gives k = 1 and a bound for the first height.
 
-For an audit of this checkout use the run at its exact commit in [build history](https://github.com/Qinzi27/four-color-edge-recursion/actions/workflows/framed-strip-lean.yml?query=branch%3Aformal%2Flean422-framed-strip-20261228). The verification script checks each public declaration's transitive axiom dependencies.
+For the earlier proof use the run at its exact commit in [build history](https://github.com/Qinzi27/four-color-edge-recursion/actions/workflows/framed-strip-lean.yml?query=branch%3Aformal%2Flean422-framed-strip-20261228). The verification script checks each public declaration's transitive axiom dependencies.
 
-### Width 18 · a recurrence from 81 and twenty remaining counts
+### Earlier width 18 reduction to twenty counts
 
 [Proof with calculations · 中英对照](formal/shapes/MIDDLE.md) · [Updated Lean audit](outputs/odd-formal-shapes-2026-12-29-r2.json) · [Index checks](formal/witness/middle.py)
 
-[LongStrip.step and stable](formal/shapes/Strip/LongStrip.lean) prove that the three-colour excess is nondecreasing on odd heights from 49 and constant from 81. Both thresholds are sufficient. The constant is still unknown. [TwentyChecks.original](formal/shapes/Strip/TwentyChecks.lean) proves that the original 38 tests are equivalent to twenty single-count exclusions at fourteen of the original heights.
+[LongStrip.step and stable](formal/shapes/Strip/LongStrip.lean) prove that the three-colour excess is nondecreasing on odd heights from 49 and constant from 81. Both thresholds are sufficient. This argument alone does not identify the constant. [TwentyChecks.original](formal/shapes/Strip/TwentyChecks.lean) proves that the original 38 tests are equivalent to twenty single-count exclusions at fourteen of the original heights.
 
 | Counts to exclude | Heights |
 |---|---|
 | $12m-8$ | 23, 25, 27, 29, 31, 81 |
 | $12m-9$ | Odd heights 23 through 47, and 81 |
 
-[Nineteen.profile](formal/shapes/Strip/Nineteen.lean) allows omission of $(23,267)$ when only the gap profile is required. The other nineteen three-colour exclusions and the two-colour upper bounds remain open. The separate [colour proof](formal/shapes/COLOUR.md) checks 2,079 concrete prefix exclusions on real critical boards. The missing geometric coverage would discharge the first row.
+[Nineteen.profile](formal/shapes/Strip/Nineteen.lean) allows omission of $(23,267)$ when only the gap profile is required. At this stage nineteen three-colour exclusions and the two-colour upper bounds remained open. The separate [colour proof](formal/shapes/COLOUR.md) checks 2,079 concrete prefix exclusions on real critical boards. The new proof discharges both rows of the table.
 
 #### Earlier reductions and limits of the external search
 
@@ -72,13 +85,13 @@ For an audit of this checkout use the run at its exact commit in [build history]
 
 For odd $m\ge23$, $E(m)=H_3(m,18)+10-12m$ lies in $[0,6]$. From odd height 77 onward it is nondecreasing. The proof constructs a genuine minimal board with two extra rows and 24 extra pins whenever $E(m)>0$. The first maximum is attained by $M=14\cdot5^{18}\cdot2187^{12}\cdot3^{729}+541$. Thus $H_3(m+2,18)=H_3(m,18)+24$ at every odd height $m\ge M$.
 
-The [separate contraction proof](formal/CONTRACTION18.md) shortens a violating board by two rows and exactly 24 pins. [FinalAnchor.stable](formal/extra/Strip/FinalAnchor.lean) proves **$H_3(m+2,18)=H_3(m,18)+24$ at every odd $m\ge121$**. This is a sufficient starting height. The constant excess is still unknown in Lean.
+The [separate contraction proof](formal/CONTRACTION18.md) shortens a violating board by two rows and exactly 24 pins. [FinalAnchor.stable](formal/extra/Strip/FinalAnchor.lean) proves **$H_3(m+2,18)=H_3(m,18)+24$ at every odd $m\ge121$**. This is a sufficient starting height. The new proof identifies the constant.
 
-[The corner and seam proof](formal/CORNER18.md) proves $H_j(m,18)\le12m-8$ for **all** $m\ge23$ and $j>0$. Together with the lower family this gives $0\le E(m)\le2$ on odd heights from 23. [FortyThree.top38](formal/ends/Strip/FortyThree.lean) excludes $12m-7$ through $12m-4$ for every original height. That covers 152 of the 228 height/count pairs. Each height still has two open counts.
+[The corner and seam proof](formal/CORNER18.md) proves $H_j(m,18)\le12m-8$ for **all** $m\ge23$ and $j>0$. Together with the lower family this gives $0\le E(m)\le2$ on odd heights from 23. [FortyThree.top38](formal/ends/Strip/FortyThree.lean) excludes $12m-7$ through $12m-4$ for every original height. That covers 152 of the 228 height/count pairs. This left two counts per height.
 
-The [earlier reductions](formal/ANCHOR_TESTS18.md) use insertion and contraction on actual minimal conflicts. They do not assume a geometry model. Combining them with the corner bound leaves **43 pairs at 24 heights**. Check both $12m-9$ and $12m-8$ at odd heights 23 through 57 and at 121, and only $12m-9$ at odd heights 59 through 67. [FortyThree.compact](formal/ends/Strip/FortyThree.lean) proves that the conjunction is equivalent to the three-colour formula for every odd $m\ge23$. The conjunction itself is open.
+The [earlier reductions](formal/ANCHOR_TESTS18.md) use insertion and contraction on actual minimal conflicts. They do not assume a geometry model. Combining them with the corner bound leaves **43 pairs at 24 heights**. Check both $12m-9$ and $12m-8$ at odd heights 23 through 57 and at 121, and only $12m-9$ at odd heights 59 through 67. [FortyThree.compact](formal/ends/Strip/FortyThree.lean) proves that the conjunction is equivalent to the three-colour formula for every odd $m\ge23$. The new proof establishes the conjunction.
 
-[PackOptimal](formal/witness/PackOptimal.lean) reduces the two-colour task to 117 pairs at 15 heights under two hypotheses in [TwoSmall](formal/witness/TwoSmall.lean). These require reclosure at full tree rows and a bound for disjoint windows in their absence. Both hypotheses and the evaluations are open. [A direct gap test](formal/TRACK18.md) proves unconditionally that on any tail beginning at or after 121 the gap residual has exactly the same even periods as the two-colour residual. This includes the six-row recurrence on heights $3$ modulo $6$.
+[PackOptimal](formal/witness/PackOptimal.lean) reduces the two-colour task to 117 pairs at 15 heights under two hypotheses in [TwoSmall](formal/witness/TwoSmall.lean). These require reclosure at full tree rows and a bound for disjoint windows in their absence. Both hypotheses are now proved. The new test list has ten heights. [A direct gap test](formal/TRACK18.md) proves unconditionally that on any tail beginning at or after 121 the gap residual has exactly the same even periods as the two-colour residual. This includes the six-row recurrence on heights $3$ modulo $6$.
 
 [EndShapeTests.compact](formal/shapes/Strip/EndShapeTests.lean) splits the 43 pairs into 24 counts at charge 29 and 19 at charge 26. The latter require one of [two types of end pattern](formal/shapes/README.md). An exhaustive external search rejects both. The geometry search is external. The [new build](formal/shapes/search/check_palette.py) reconstructs the colour refutations and checks their meaning on the original grid. The [Lean report](outputs/odd-formal-shapes-2026-12-29-r1.json) and the [external report](outputs/odd-e2-shapes-2026-12-29-r1.json) have different scopes.
 
@@ -135,13 +148,17 @@ The four lists of fixed-height statements concern **attainable weights**. Two lo
 
 ## Reproduce
 
-Use Python 3.10 or newer, Node.js 20 or newer for the viewer test and Lean 4.22.0 with its bundled standard library and cadical executable. Run from the root of this independent branch.
+Use Python 3.10 or newer, C++17, Node.js 20 or newer for the viewer test and Lean 4.22.0 with its bundled standard library and cadical executable. Run from the root of this independent branch.
 
 ```sh
-git clone --single-branch --branch formal/lean422-framed-strip-20261228 \
+git clone --single-branch --branch formal/lean422-coverage18-20261229 \
   https://github.com/Qinzi27/four-color-edge-recursion.git framed-strip
 cd framed-strip
 git rev-parse HEAD
+python3 -B -O formal/period/check_period.py --lean "$(command -v lean)" \
+  --check outputs/odd-formal-period18-2026-12-29-r1.json
+
+# Earlier independent targets
 python3 -B -O formal/witness/replay.py
 python3 -B -O formal/witness/three.py
 python3 -B -O formal/witness/fixed.py
@@ -179,12 +196,8 @@ The [archive hashes](formal/witness/PLAN.md) and all finite inputs needed for re
 
 先读[数学定义和一般证明](docs/FORMAL-2026-12-28.md)，再看[十五、十八列逐格证书](docs/WIDE_CERTIFICATES-2026-12-28.md)。查看器下载后可离线使用。颜色预算只约束指定格，补全仍用全部四色，边框不计入极值。
 
-25 项固定目标和六族重复板给出全部奇数高度下界。[边界计数和增长率](docs/BOUNDARY-2026-12-28.md)从逐点释放出发，得到通用上界、三行十八列精确值、两种宽度的三色增长率，以及差值周期与二色上界的等价条件。十五列的新证明已从原始格图推出奇高 $m\ge7$ 时 $H_2\le9m+2$，以及差值斜率为一、余项最终周期。十八列现已证明[两个余项的峰值可以在有限范围内取得](formal/FINITE18.md)，并给出直接基于原始棋盘的检验条件。最小正偶周期 6 和最早奇起点 25 的推论仍需通过这两组检验，或提交等价的两张局部势表。独立分支只含核验材料，须按具体提交查看构建结果。
+本分支的[十八列证明](formal/period/README.md)已在 Lean 中消去几何覆盖前提，并从格图定义证明全部 38 项上界。奇数高 $m\ge23$ 时三色极值恰为 $12m-10$。奇数高 $m\ge67$ 时，六行位移使二色极值增加 68，使差值增加 4。因此差值余项最小正偶周期为 6 行。最早奇起点介于 17 与 67 之间。证明它恰为 25 仍缺 11 次二色比较。
 
-[最新证明](formal/shapes/MIDDLE.md)直接对真实棋盘计费，证明三色超额从奇高 49 起单调不减，从 81 起恒定。原 38 个高度的上界合取与 14 个高度共 20 项检验等价。若只求周期和起点，可省略第 23 行的 267 枚检验，仍需其余 19 项及二色上界。已有外部计算与内核中尚缺的证明在文中分开列出。
-
-以下保留中间归约，便于复核推导次序。[十八列证明](formal/PLATEAU18.md)从实际棋盘推出八行和十七行净段。三色超额从奇高 77 起单调不减。[删行补证](formal/CONTRACTION18.md)进一步证明它从奇高 121 起恒定。原 38 项、中间的 28 项及最后的 [24 项](formal/ANCHOR_TESTS18.md)各自都与全部奇高 $m\ge23$ 的三色公式等价。这些等价证明都已消去几何假设。[角部与接缝证明](formal/CORNER18.md)进一步给出所有正预算、所有 $m\ge23$ 的上界 $12m-8$。原清单每个高度六档中已排除四档，三色经增删行归约后仍须验证 24 个高度共 43 组。二色还有两条局部条件和 15 个高度共 117 组待证。[差值的直接判据](formal/TRACK18.md)可绕开两个完整闭式。最小正偶周期 6、最早奇起点 25 目前仍是条件结论。
-
-[端部检验](formal/shapes/README.md)将 43 组精确拆为两类。24 组指定数为 $12m-9$。另 19 组为 $12m-8$，若成立须出现两类端部例外之一。外部程序排除了这些例外，内核已经证明归约及逐格费用和配色必要条件。[局部配色证明](formal/shapes/COLOUR.md)从临界棋盘直接排除表中的 2,079 个缺色前缀。还须在 Lean 中证明几何枚举覆盖两种例外。
+[原三色归约](formal/shapes/MIDDLE.md)和[局部配色核查](formal/shapes/COLOUR.md)保留历史论证。新定理、证明依赖、可重放证书与独立整板计算各自列出，以最新提交中 [Verified18](formal/period/Strip/Verified18.lean) 的定理类型为准。
 
 AI assistance was used for mathematical exploration, writing, proof translation and testing. The proof terms, finite checkers and remaining hypotheses are provided for independent review.

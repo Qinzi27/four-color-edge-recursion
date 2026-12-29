@@ -1,0 +1,221 @@
+{
+  "width": 18,
+  "budget": 31,
+  "heights": [
+    81,
+    47,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45
+  ],
+  "caps": [
+    7,
+    9,
+    13,
+    13,
+    7
+  ],
+  "lean": "4.22.0",
+  "cadical": "2.1.2",
+  "options": [
+    "--plain",
+    "--lrat",
+    "--no-binary",
+    "-q"
+  ],
+  "source_sha256": {
+    "whole.py": "9e87b604d60a6a5c382f0b29dcc7ab45b5c3b412d66e05db242df15d7648db21",
+    "rup.cpp": "d34507094c52166fc15ecf3e9a5e039097a73bdbac205118982ae1ab0a6c2e99"
+  },
+  "negative_controls": [
+    "no propagation conflict",
+    "missing empty clause"
+  ],
+  "results": [
+    {
+      "height": 81,
+      "pins": 963,
+      "cnf_sha256": "91f9e374304f530d818e1adcf1d0cec046809571102d8f521cb32b71640c0703",
+      "stream_sha256": "85075031272ef3804b0c478f46bb7ac5456d99c37b960e0828cf0877ef407453",
+      "stream_bytes": 597126539,
+      "variables": 37936,
+      "clauses": 292648,
+      "additions": 426975,
+      "deletions": 381647,
+      "hints": 69671449
+    },
+    {
+      "height": 47,
+      "pins": 555,
+      "cnf_sha256": "9f4dcb913605661d34300f74effc99d35145b46a4010ee218cf386c76c3e75cb",
+      "stream_sha256": "d14941e278e8110bb127d5ed0c23145a6b4c7385c840a1273b655b920bcd4233",
+      "stream_bytes": 234242309,
+      "variables": 22308,
+      "clauses": 171598,
+      "additions": 238931,
+      "deletions": 200786,
+      "hints": 26854750
+    },
+    {
+      "height": 23,
+      "pins": 267,
+      "cnf_sha256": "e5c1eb2037802fe36e0797d177f1b5aadb5230f8f0d3f1a099f1b953851b7e16",
+      "stream_sha256": "a7b94513ddd325d4f3ea2dd22fac0f88dc67961fed007d390b356b3ea2395d83",
+      "stream_bytes": 78434776,
+      "variables": 11238,
+      "clauses": 86074,
+      "additions": 160259,
+      "deletions": 135549,
+      "hints": 9130052
+    },
+    {
+      "height": 25,
+      "pins": 291,
+      "cnf_sha256": "ca3da4cd328e71d5acbb6554e362f1091e30e73d14b8980c479d6a374ba6f10b",
+      "stream_sha256": "ee7c4f9683d499579f9198582424bb95fd54a848d3f94668b47b2e08bbe32590",
+      "stream_bytes": 87711842,
+      "variables": 12162,
+      "clauses": 93204,
+      "additions": 169166,
+      "deletions": 142670,
+      "hints": 10442175
+    },
+    {
+      "height": 27,
+      "pins": 315,
+      "cnf_sha256": "563b44711d60f5785c16346a7dc0bf486636b9e3360d6abc0d77619b715cfb34",
+      "stream_sha256": "24342fc0fba92c8ed1d5679773b8ec82adc45adf5e88fa8c46fae61a133187f4",
+      "stream_bytes": 100337596,
+      "variables": 13090,
+      "clauses": 100342,
+      "additions": 168183,
+      "deletions": 141552,
+      "hints": 11905475
+    },
+    {
+      "height": 29,
+      "pins": 339,
+      "cnf_sha256": "9d9f39a8a6ee97ca3434b2e6f9649cc2c6637e693893929c51b1de9b27b12687",
+      "stream_sha256": "95a1782da643b135955775255c24d68c719361b5781fece5d4f2ec54cfd24c0c",
+      "stream_bytes": 109973168,
+      "variables": 13998,
+      "clauses": 107440,
+      "additions": 181099,
+      "deletions": 171558,
+      "hints": 13100884
+    },
+    {
+      "height": 31,
+      "pins": 363,
+      "cnf_sha256": "d7af794b235d2b02a36a9c4089db18a5e55fbe30226d1f762a6df95a571dfb69",
+      "stream_sha256": "c2ac14e627151582e0ed24bea1a062905db5a4cb5f2fd03f62fae0685ee52c17",
+      "stream_bytes": 128161445,
+      "variables": 14934,
+      "clauses": 114594,
+      "additions": 187861,
+      "deletions": 167402,
+      "hints": 14978749
+    },
+    {
+      "height": 33,
+      "pins": 387,
+      "cnf_sha256": "5afcb58c4e03d1e17edfa2cfb321598b589eaf6070293565e129d851ee2a3df6",
+      "stream_sha256": "91f1158be65608e2287b58084212b07fcb720767945b025c028569a527580775",
+      "stream_bytes": 112117521,
+      "variables": 15866,
+      "clauses": 121740,
+      "additions": 179075,
+      "deletions": 152461,
+      "hints": 13047845
+    },
+    {
+      "height": 35,
+      "pins": 411,
+      "cnf_sha256": "5d506c6ff830523c1b5ba8d33fde97ade7259eae68b56fa0dff595e8da48fcb9",
+      "stream_sha256": "a09e97cbd058f4b7c3f9c59ed705e3f70333cb031c751a428aa2f04fcb5143da",
+      "stream_bytes": 128328674,
+      "variables": 16768,
+      "clauses": 128826,
+      "additions": 184847,
+      "deletions": 159937,
+      "hints": 14800558
+    },
+    {
+      "height": 37,
+      "pins": 435,
+      "cnf_sha256": "c055860b947844306aa1c7cc2b4e155a52a8ea860d4fc697974b0e7a6a3b2417",
+      "stream_sha256": "d36e24e12ceee3327df05f4ec8e039ed295b92d94026837b9de7124a9b13d661",
+      "stream_bytes": 196604176,
+      "variables": 17684,
+      "clauses": 135940,
+      "additions": 232798,
+      "deletions": 196873,
+      "hints": 22936283
+    },
+    {
+      "height": 39,
+      "pins": 459,
+      "cnf_sha256": "e19b13c5d9dddb77d1bb446179a7ec619ce6fb3eebed0deff2096f4f882c50d3",
+      "stream_sha256": "35b89f4f0c559a781448dd9fc1daf65b8302a3fc01609a7f1254d5422ad33020",
+      "stream_bytes": 161112603,
+      "variables": 18622,
+      "clauses": 143098,
+      "additions": 208639,
+      "deletions": 188209,
+      "hints": 18579547
+    },
+    {
+      "height": 41,
+      "pins": 483,
+      "cnf_sha256": "5d7128ff9d9213e8fab64998d63876975099bdd748c7cc7035a70ce0fc15e678",
+      "stream_sha256": "508597380370543a9cc1cbcc0f0f945365ad05259484a48b9f9c1364db7dfcfc",
+      "stream_bytes": 228148850,
+      "variables": 19560,
+      "clauses": 150256,
+      "additions": 239973,
+      "deletions": 201417,
+      "hints": 26343975
+    },
+    {
+      "height": 43,
+      "pins": 507,
+      "cnf_sha256": "24033c8da5871fe5ccd598eabbd0586f1f0f07bf706033f8c018f04c3e7fa3d8",
+      "stream_sha256": "6b6338a55bcfe70e9d076703113f94679e50ad0e629c6dbf09ebc6232b6452ae",
+      "stream_bytes": 194155191,
+      "variables": 20498,
+      "clauses": 157414,
+      "additions": 211611,
+      "deletions": 185073,
+      "hints": 22643919
+    },
+    {
+      "height": 45,
+      "pins": 531,
+      "cnf_sha256": "29d0ab4c5c2a8f2dab9bebc83ba0db6e649ae2c94a830aa9f5735c292df9c19b",
+      "stream_sha256": "7cdd3c6014de2bcc095ec5737f4f406b633108d6b135ddf813604ca642febce4",
+      "stream_bytes": 271361656,
+      "variables": 21406,
+      "clauses": 164512,
+      "additions": 246454,
+      "deletions": 214221,
+      "hints": 32024042
+    }
+  ],
+  "totals": {
+    "variables": 256070,
+    "clauses": 1967686,
+    "additions": 3035871,
+    "deletions": 2639355,
+    "hints": 306459703,
+    "stream_bytes": 2627816346
+  }
+}
