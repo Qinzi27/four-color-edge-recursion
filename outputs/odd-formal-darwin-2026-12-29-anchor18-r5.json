@@ -1,0 +1,4617 @@
+{
+  "audit_queries": 911,
+  "axioms": {
+    "Strip.Acyclic.even": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Acyclic.noCycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Acyclic.noRing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Affine.increment": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Affine.ofLinearBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Allocation.own": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchor18.anchor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchor18.both": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchor18.criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchor18.grid28": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchor18.grid38": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchor18.localRule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchor18.periods": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchor18.recurrence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchor18.shrink": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchor18.step_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchor18.surgery38": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorCheck.all38": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorCheck.bracket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorCheck.check_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorCheck.exact_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorCheck.fewer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorCheck.height": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorCheck.inventory": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorCheck.tests_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorMove.available": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorMove.finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorMove.periods": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorMove.propagate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorMove.ready": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorMove.route28": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorMove.route38": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorMove.transport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.AnchorMove.two_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchors.best": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchors.changeLen": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchors.changeMass": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchors.choose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchors.equal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchors.plus": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchors.preserve": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchors.rangeCut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchors.tags": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Anchors.take": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Angles.arms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Angles.cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Angles.fromArms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Angles.isolated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Angles.mem_bends": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Angles.opposite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Angles.pin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Angles.separated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Angles.spare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Angles.sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Band.beyond": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Band.col": [],
+    "Strip.Band.diffCol": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Band.diffRow": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Band.existsCell": [
+      "propext"
+    ],
+    "Strip.Band.insideCell": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Band.liftCentre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Band.nearFlip": [],
+    "Strip.Band.nextFlip": [],
+    "Strip.Band.otherPin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Band.pinNext": [],
+    "Strip.Band.row": [],
+    "Strip.Band.splitTouch": [],
+    "Strip.BandBudget.actual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandBudget.actual17": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandBudget.actual8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandBudget.count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandBudget.first": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandBudget.head": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandBudget.lengthBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandBudget.run": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandBudget.run17": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandBudget.run8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandBudget.split": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandBudget.violation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandInsert.aboveBelow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandInsert.armL": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandInsert.armR": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandInsert.centre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandInsert.classify": [],
+    "Strip.BandInsert.combine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandInsert.external": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandInsert.grow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandInsert.inBand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandInsert.internal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandInsert.marked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandInsert.minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandInsert.missing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandInsert.original": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandInsert.releaseArm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandInsert.room": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandInsert.rowEq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandRelease.clearBand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandRelease.minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandRelease.neighbours": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandRelease.oldOutside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandRelease.one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandRelease.release": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandRelease.restore": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BandRelease.spare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BoardCheck.boards_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BoardCheck.budget_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BoardCheck.controls": [
+      "propext"
+    ],
+    "Strip.BoardCheck.edits_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BoardCheck.empty_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BoardCheck.every_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BoardCheck.finish_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BoardCheck.minimal_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BoardCheck.palettes_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BoardCheck.possible_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BoardCheck.singles_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.BoardCheck.someFull_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Boxes.choose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Branches.branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Branches.separate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Branches.simple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Bridge.from_scans15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Bridge.from_scans18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Bridge.threshold18": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Bridge.upper15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Bridge.upper18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Cells.enumerate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Cells.filtered": [
+      "propext"
+    ],
+    "Strip.Cells.partition_length": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CentreEdge.cross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CentreEdge.noMiddle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.external": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.full": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.here": [
+      "Classical.choice",
+      "propext"
+    ],
+    "Strip.ChainGrid.insidePin": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.inverse": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.liveAway": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.liveC": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.liveL": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.liveR": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.omitPath": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.ordinary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.paths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.retrieve": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.side": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.skip": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.splice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainGrid.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainPanel.loc": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainRelease.complement": [],
+    "Strip.ChainRelease.completes_iff": [],
+    "Strip.ChainRelease.decode_step": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainRelease.decoded": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainRelease.exact_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainRelease.forcedLeft": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainRelease.forcedRight": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainRelease.labels": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainRelease.moves_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainRelease.other_eq": [
+      "propext"
+    ],
+    "Strip.ChainRelease.same_adjacent": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainRelease.switchAt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainRelease.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainRelease.transferAlternating": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainRelease.transferLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainRelease.transferPins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ChainRelease.varied_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Chart.forced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Chart.inner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Chart.notFrame": [
+      "propext"
+    ],
+    "Strip.Chart.obtainData": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Chart.parallel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Chart.pinConflict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Chart.source": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Chart.spare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Chart.square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Chart.third": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Chart.unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CleanBand.eight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CleanBand.extract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CleanBand.interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CleanBand.seventeen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CodeBook.indexed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CodeBook.pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CodeBook.product": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.across": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.along": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.alternating": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.avoid": [
+      "propext"
+    ],
+    "Strip.ColourRun.band15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.band18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.extract15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.extract18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.flanks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.freeze": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.insideRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.joint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.leftFrame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.missing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.obtainColours": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.off": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.phase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.pin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.placed": [
+      "propext"
+    ],
+    "Strip.ColourRun.rightFrame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.sides": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.tree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ColourRun.word": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Colouring.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Colouring.nonempty": [
+      "propext"
+    ],
+    "Strip.Colouring.unique": [],
+    "Strip.CombAccounts.account0": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CombAccounts.account1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CombAccounts.account2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CombAccounts.certificate0": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CombAccounts.certificate1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CombAccounts.certificate2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CombAccounts.tight0": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Combining.bounds18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Combining.dvd18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Combining.exact18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Combining.tail18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Combs.comb18r0.certificate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Combs.comb18r0.template": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Combs.comb18r1.certificate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Combs.comb18r1.template": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Combs.comb18r2.certificate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Combs.comb18r2.template": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Concrete.allProfiles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Concrete.width14_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Concrete.width14_two": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Concrete.width16_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Connected.cols": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Connected.crossing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Connected.reachable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Connected.rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Core.apart": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Core.covered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Core.erase_info": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Core.extract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Core.flip": [],
+    "Strip.Core.other": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CornerCap.cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CornerCap.costOfColumns": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CornerCap.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CornerCost.corner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CornerEnd.boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CornerEnd.noBend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CornerEnd.payFour": [
+      "propext"
+    ],
+    "Strip.CornerGrid.credit": [
+      "propext"
+    ],
+    "Strip.CornerGrid.localRules": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CornerGrid.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CornerSharp.tight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CornerSum.cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CornerSum.cols": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CornerSum.endBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CornerSum.pair": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CornerSum.reserve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CornerSum.splitRows": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CornerSum.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Corners.four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Corners.rim_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Cost.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Cost.here": [],
+    "Strip.Cost.outside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Cost.start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Cost.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CrossCap.cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CrossCap.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CrossGrid.cheapWindow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CrossGrid.limited": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CrossGrid.read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CrossWindow.balanced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CrossWindow.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CrossWindow.convert": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CrossWindow.count": [
+      "propext"
+    ],
+    "Strip.CrossWindow.leftHeavy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CrossWindow.rightHeavy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.CrossWindow.sum": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Cuts.comb18r0.cut": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Cuts.comb18r1.cut": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Cuts.comb18r2.cut": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Cuts.stairs15.cut": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Cuts.three15.cut": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Cuts.three18.cut": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Cycles.canonical_odd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Cycles.gap_period_dvd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Degree.card_le": [
+      "propext"
+    ],
+    "Strip.Degree.neighbors": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Degree.omit_one": [
+      "propext"
+    ],
+    "Strip.DenseCut.extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.DenseCut.split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.DenseCut.splitAfter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.DenseIndex.after": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.DenseIndex.dense": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Donors.five": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Donors.flag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Drift.construct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Drift.converse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Drift.descending": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Drift.gap_criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Drift.maximum_criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Drift.same": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.DryPay.beside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.DryPay.pays": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Eighteen.ceiling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Eighteen.exactMultiples": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Eighteen.gapError": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Eighteen.gapPeriodic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Eighteen.recurrence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Eighteen.twoError": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Eighteen.twoPeriodic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndBudget.add": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndBudget.choose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndBudget.trim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndLedger.arithmetic": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndLedger.budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndLedger.cornerCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndLedger.edgeFee": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndLedger.emptyBends": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndLedger.endLower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndLedger.endUpper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndLedger.middle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndLedger.near": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndLedger.noBlock": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndLedger.splitRows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndLedger.sumCount": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndLedger.vertical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndLedger.within": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndLedger.xhor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndTen.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndTenBudget.choose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndTenBudget.trim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndTenGrid.first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndTenGrid.real": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.EndTenGrid.unite": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Endpoint.criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Endpoint.jump": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Endpoint.offsets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Endpoint.opposite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Endpoint.sufficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Ends.allPins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Ends.bottom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Ends.loose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Ends.top": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Examples.both18": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Examples.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Examples.w15b2.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Examples.w15b3.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Examples.w18b2.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Exchange.disjoint": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Exchange.fits": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Exchange.hybrid": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Exchange.join": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Exchange.mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FeeGrid.safe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FeeWords.reject000010100": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FeeWords.reject0000110000": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FeeWords.reject000020000": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FeeWords.reject00010010": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FeeWords.reject0001001100": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FeeWords.reject000100200": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FeeWords.reject0001011000": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FeeWords.reject0010101000": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Fees.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Fifteen.ceiling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Fifteen.diverges": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Fifteen.gapError": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Fifteen.gapPeriodic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Fifteen.grouped": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Fifteen.rates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Fifteen.recurrence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Fifteen.threeError": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Fifteen.threePeriodic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Fifteen.twoError": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Fifteen.twoPeriodic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FiniteTail.exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FiniteTail.exceptional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FiniteTail.finite_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FiniteTail.fromScans": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FiniteTail.localTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FiniteTail.periods": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FiniteTail.profile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FiniteTail.reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FiniteTail.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FiniteTail.tables_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.FiniteTail.viaTables": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Fixed.actual": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Fixed.run": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Fixed.step": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Fixed.witness": [
+      "propext"
+    ],
+    "Strip.Focus.reduce15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Focus.reduce18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ForkCap.cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ForkCap.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ForkRelease.allStarts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ForkRelease.forbid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ForkWindow.result": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.GapAnchor.constant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.GapAnchor.flat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.GapAnchor.necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.GapAnchor.periods": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.GapAnchor.profile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.GapAnchor.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.GapAnchor.third": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.GapAnchor.thirdTail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.GapTest.criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.GapTest.fold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.GapTest.iff_periods": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Grid.maximum_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Grid.optimum_accept": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Grid.optimum_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Grid.rect_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Grow.component": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.HeightLedger.allHeights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.HeightLedger.certified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.HeightLedger.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.HeightLedger.inventory": [],
+    "Strip.HeightLedger.local_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.HeightLedger.periods": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Incidence.boundary": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Incidence.contacts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Incidence.directions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Incidence.identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Incidence.layout": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Incidence.localCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Incidence.sharpen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Incidence.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Interior.paid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Jump.criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Jump.exchange": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Jump.gap_criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Jump.maximum_criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Jump.of_nonrise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Jump.of_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Jump.positive_ray": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Jump.stable_jump": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Label.forced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Label.labels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Label.partners": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Label.reverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Large.w15b2h63.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Ledger.board": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Ledger.ceiling18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Ledger.end_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Ledger.middle_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Ledger.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Ledger.upper18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.LoanBlock.balances": [],
+    "Strip.LoanBlock.block": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.LoanBlock.iterate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.LoanBlock.prepend": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.LocalPath.Path.back": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.LocalPath.Path.front": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.LocalPath.Path.split": [
+      "propext"
+    ],
+    "Strip.LocalPath.build": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.LocalPath.cross": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.LocalPath.exact_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.LocalPath.sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.LowCost.low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Lower.all15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Lower.all18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Lower.criterion15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Lower.criterion18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Lower.inputs": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Lower.profile15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Lower.profile18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Lower.rate15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Lower.rate18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Lower.repeats": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Matching.balance": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Matching.census": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Matching.full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Matching.inner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Matching.two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Medium.w15b2h13.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Medium.w15b2h19.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Medium.w15b2h21.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Medium.w18b2h11.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Medium.w18b2h17.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Medium.w18b2h23.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Medium.w18b3h15.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ModSeventeen.certificate": [],
+    "Strip.ModSeventeen.lengthBound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ModSeventeen.narrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ModSeventeen.paid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ModSeventeen.seventeen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Neutral.Loop.small": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Neutral.first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Neutral.insert": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Neutral.pump": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Neutral.reach": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Neutral.seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Neutral.smaller": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Offsets.decompose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Offsets.diffBounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Offsets.exact_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Offsets.multiples_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Offsets.periodic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Offsets.shift_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Offsets.six_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Offsets.step_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Offsets.threeBounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Offsets.twoBounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Outward.block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PairEnd.endPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PanelEdit.anchor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PanelEdit.both": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PanelEdit.grid38": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PanelEdit.recurrence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PanelEdit.replace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PanelEdit.shorten": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PanelEdit.surgery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PanelRead.absent": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PanelRead.mass": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PanelRead.palette": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PanelRead.phaseAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PanelRead.pins": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PanelRead.segment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PanelRead.split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PanelRead.valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PathCap.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PathCap.follow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PathCap.three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PathCap.two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PathComplete.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PathComplete.criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PathComplete.three_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PathComplete.two_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Peak.balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Peak.bounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Peak.codeCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Peak.density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Peak.peak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PeriodForty.exceptional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PeriodForty.periods": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PeriodForty.profile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PeriodForty.twoFormula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Plateau.constant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Plateau.contract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Plateau.down": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Plateau.global_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Plateau.local_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Plateau.maximum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Plateau.monotone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Plateau.original": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Plateau.periods": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Plateau.properties": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Plateau.range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Plateau.reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Plateau.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Plateau.tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Plateau.through127": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Plateau.zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Prune.changed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Prune.frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Prune.hole": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Pump.convex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Pump.uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Rays.alternative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Rays.of15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Rays.of18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Rays.upper15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Rays.upper18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ReachSide.extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Residues.arithmetic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Residues.attain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Residues.clock_pos": [
+      "propext"
+    ],
+    "Strip.Residues.divides": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Residues.early": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Residues.error_same": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Residues.large": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Residues.monotone": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Residues.move": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Residues.period_even": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Residues.period_pos": [
+      "propext"
+    ],
+    "Strip.Residues.period_six": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Residues.periodic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Residues.realise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Residues.result": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Residues.same": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Residues.sample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Resolution.forced": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Resolution.refute": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Resolution.sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Results.alternative15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Results.alternative18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Results.bounds18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Results.exact18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Results.tail18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Results.upper15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Results.upper18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Return.Cut.backward": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Return.Cut.forward": [],
+    "Strip.Return.blocked": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Return.cut_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Rigidity.beside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Rigidity.even": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Rigidity.horizontal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Rigidity.noFill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Rigidity.propagate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Rigidity.sideTree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.angleOfEdge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.bit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.clean": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.fee_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.heavy15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.heavy18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.outside": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.present": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.seen": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.separate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.small": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.sum_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.supported": [
+      "propext"
+    ],
+    "Strip.RowLedger.treeNeed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.unit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowLedger.unsupported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowTiling.tiles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowWindow.atCol": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowWindow.bits": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowWindow.charge_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowWindow.edge": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowWindow.full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowWindow.maxFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowWindow.maxOuter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowWindow.need": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowWindow.noOne15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowWindow.noOne18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowWindow.side": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowWindow.site": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowWindow.spaced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowWindow.violation15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowWindow.violation18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.RowWindow.window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Seam.grid_loop": [
+      "propext"
+    ],
+    "Strip.Seam.inside": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Seam.outside": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Segments.pays": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Settlement.charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Settlement.fifteen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Settlement.gain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Settlement.grouped": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Settlement.middle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Settlement.twoBounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Settlement.twoTail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Settlement.uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Settlement.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Sharp.any18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Sharp.of15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Sharp.of18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Sharp.thin18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SharpLedger.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SharpLedger.find": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SharpLedger.formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SharpLedger.inventory": [],
+    "Strip.SharpLedger.member": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SharpLedger.periods": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SharpLedger.reach": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SharpLedger.recurrence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SharpLedger.shorten": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SharpLedger.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SharpLedger.tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Shift.advance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Shift.forwardBase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Shift.noLink": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Shift.noRun": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Shift.turn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Shift.turnAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Short.w15b2h5.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Short.w15b2h7.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Short.w15b2h9.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Short.w15b3h5.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Short.w15b3h7.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Short.w15b3h9.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Short.w18b2h5.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Short.w18b2h7.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Short.w18b3h5.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Short.w18b3h7.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Short.w18b3h9.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortBounds.applyEntry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortBounds.core": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortBounds.endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortBounds.mask": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortBounds.rephase": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortBounds.useLeaf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortClip.clip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortCurves.sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortLift.transport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortRelease.internal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortRelease.original": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortReturn.findPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortReturn.increase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortReturn.recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortReturn.rich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortSplit.assemble": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortSplit.flat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortSplit.moving": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortSplit.shorten": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortTrail.sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortWord.contract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortWord.controls": [],
+    "Strip.ShortWord.shorten": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ShortWord.verified": [],
+    "Strip.SideCount.overlap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SideCount.repeated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SideFence.clear": [
+      "propext"
+    ],
+    "Strip.SideFence.exclude": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SideFence.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SideFork.forbid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Sieve.offer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Single.repeated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SixCap.cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SixCap.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SixWindow.result": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Slide.move": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Slide.rotate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SmallKey.keys": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SparseRow.run": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.SparseRow.standard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Spine.alternating": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Spine.even": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Splice.any_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Splice.link_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Splice.middle_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Splice.outer_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Splice.pos_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Splice.pre_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Splice.ready_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Splice.sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Splice.start_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Splice.step": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Stairs.stairs15.certificate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Stairs.stairs15.template": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Stairs.three15.certificate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Stairs.three15.template": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Stairs.three18.certificate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Stairs.three18.template": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.StandardRun.five15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.StandardRun.five18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.StandardRun.fiveOrFees18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.StandardRun.propagate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.StandardRun.run15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.StandardRun.run18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.StandardRun.six18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.StandardRun.subFive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.StandardRun.triple": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.StateSize.rowCount": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.StateSize.rows": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.StateSize.splitCount": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Structural.charge_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Structural.fromLedger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Structural.strips": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TailCut.exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TailCut.exceptional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TailCut.finishBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TailCut.layers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TailCut.noHit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TailCut.periods": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TailCut.prefixBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TailCut.profile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TailCut.repeatMap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TailCut.three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TailCut.two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tall.w15b2h35.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tall.w15b2h41.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.ThreeRows.fill": [
+      "propext"
+    ],
+    "Strip.ThreeRows.witness": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tight.avoidsFrame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tight.closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tight.direction": [
+      "propext"
+    ],
+    "Strip.Tight.distinct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tight.interior": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tight.missing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tight.noCorner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tight.pins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tight.saturated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tight.slotUnique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TightCap.add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TightCap.cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TightCap.coverVer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TightCap.covered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TightCap.extremities": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TightCap.horizontal": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TightCap.localBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TightCap.swapSum": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TightCap.turns": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TightCap.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tile.above": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tile.below": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tile.east": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tile.good": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tile.horizontal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tile.north": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tile.northParallel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tile.south": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tile.southParallel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tile.u_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tile.u_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tile.vertical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tile.west": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tile.x_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Tile.x_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Total.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Total.covers": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Total.size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Transfers.atLeast": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Transfers.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Transfers.crossed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Transfers.empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Transfers.flagFive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Transfers.flagFour": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Transfers.one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Transfers.pairAtLeast": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Transfers.rescue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Transfers.sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Transfers.two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TreeCount.adjacent_iff": [
+      "propext"
+    ],
+    "Strip.TreeCount.exchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TreeCount.orientation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TreeCount.twice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Turn.position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TurnEdit.context": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TurnEdit.grow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TurnEdit.insert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TurnEdit.locate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TurnEdit.palette": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TurnEdit.sizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TurnEdit.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TurnRow.cols": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TurnRow.partialEdge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TurnRow.putC": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TurnRow.putL": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TurnRow.putR": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TwoPalette.exactPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TwoPalette.hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.TwoPalette.reduce": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Uniqueness.canonical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Uniqueness.rigid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Uniqueness.unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.UnitRow.not_one15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.UnitRow.not_one18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Upper.board_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Upper.board_potential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Upper.reject_tail": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Upper.terminal_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Verified.fixed15b2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Verified.fixed15b3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Verified.fixed18b2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Verified.fixed18b3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Verified.inputs": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Verified.profile15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Verified.profile18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.WeightChecks.exact38": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.WeightChecks.formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.WeightChecks.inventory": [],
+    "Strip.WeightChecks.member": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.WeightChecks.periods": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.WeightChecks.test_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.WeightChecks.top": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.WeightSlice.checkAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.WeightSlice.find": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.WeightSlice.reach": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.WeightSlice.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.WeightSlice.two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Wide.all_minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Wide.board_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Wide.release_append": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Wide.release_copies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Widths.exact15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Widths.exact18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Widths.lower15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Widths.lower18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Widths.profile15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Widths.profile18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Widths.subtract15": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Widths.subtract18": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Widths.template_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Window.backed_of": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Window.bot_of": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Window.cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Window.defect_of": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Window.feature": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Window.fromBoard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Window.line_of": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Window.rimN_of": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Window.rimS_of": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Window.runN_of": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Window.runS_of": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Window.side_of": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Window.stack_of": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.Window.top_of": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.WordBound.lengthBound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.WordBound.ok17": [],
+    "Strip.WordBound.ok8": [],
+    "Strip.WordBound.okSharp": [],
+    "Strip.WordBound.run": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.concrete_transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.eventual_affine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.gap_affine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.gap_progressions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.grid_bounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.grid_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.grid_no_common_period": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.grid_periodic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.grid_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.small_period": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "built": [
+    "Strip.Grid",
+    "Strip.Cycles",
+    "Strip.Boxes",
+    "Strip.Concrete",
+    "Strip.Pump",
+    "Strip.Affine",
+    "Strip.Main",
+    "Strip.Converse",
+    "Strip.Return",
+    "Strip.Seam",
+    "Strip.Wide",
+    "Strip.Widths",
+    "Strip.Profiles",
+    "Strip.Upper",
+    "Strip.Resolution",
+    "Strip.Bridge",
+    "Strip.Drift",
+    "Strip.Jump",
+    "Strip.ThreeRows",
+    "Strip.Examples",
+    "Strip.Fixed",
+    "Strip.Blocks",
+    "Strip.Cuts",
+    "Strip.Splice",
+    "Strip.Prune",
+    "Strip.Cells",
+    "Strip.Colouring",
+    "Strip.Degree",
+    "Strip.Grow",
+    "Strip.Cost",
+    "Strip.Sharp",
+    "Strip.Focus",
+    "Strip.Core",
+    "Strip.TwoPalette",
+    "Strip.Tight",
+    "Strip.Ledger",
+    "Strip.Connected",
+    "Strip.Slide",
+    "Strip.Acyclic",
+    "Strip.Branches",
+    "Strip.Label",
+    "Strip.Matching",
+    "Strip.TreeCount",
+    "Strip.Corners",
+    "Strip.Incidence",
+    "Strip.Combining",
+    "Strip.Uniqueness",
+    "Strip.Structural",
+    "Strip.Rays",
+    "Strip.LoanBlock",
+    "Strip.Chart",
+    "Strip.Angles",
+    "Strip.CombAccounts",
+    "Strip.Spine",
+    "Strip.Band",
+    "Strip.Shift",
+    "Strip.Allocation",
+    "Strip.Rigidity",
+    "Strip.Ends",
+    "Strip.SideCount",
+    "Strip.Total",
+    "Strip.ReachSide",
+    "Strip.Outward",
+    "Strip.Single",
+    "Strip.DryPay",
+    "Strip.Segments",
+    "Strip.Settlement",
+    "Strip.Stairs",
+    "Strip.Combs",
+    "Strip.Short",
+    "Strip.Medium",
+    "Strip.Tall",
+    "Strip.Large",
+    "Strip.Verified",
+    "Strip.Lower",
+    "Strip.Results",
+    "Strip.Eighteen",
+    "Strip.Offsets",
+    "Strip.Endpoint",
+    "Strip.Transfers",
+    "Strip.PairEnd",
+    "Strip.Fees",
+    "Strip.Donors",
+    "Strip.Tile",
+    "Strip.WindowDefs",
+    "Strip.Window",
+    "Strip.LowCost",
+    "Strip.PropTrace",
+    "Strip.Sieve",
+    "Strip.Interior",
+    "Strip.Fifteen",
+    "Strip.TailCut",
+    "Strip.SideFence",
+    "Strip.DenseIndex",
+    "Strip.StateSize",
+    "Strip.CodeBook",
+    "Strip.Exchange",
+    "Strip.SmallKey",
+    "Strip.DenseCut",
+    "Strip.Peak",
+    "Strip.LocalPath",
+    "Strip.PathCap",
+    "Strip.PathComplete",
+    "Strip.FiniteTail",
+    "Strip.Anchors",
+    "Strip.ShortReturn",
+    "Strip.Neutral",
+    "Strip.Residues",
+    "Strip.GapTest",
+    "Strip.BoardCheck",
+    "Strip.CornerCost",
+    "Strip.FeeWords",
+    "Strip.RowLedger",
+    "Strip.UnitRow",
+    "Strip.WordBound",
+    "Strip.CornerGrid",
+    "Strip.CornerSharp",
+    "Strip.CornerSum",
+    "Strip.RowWindow",
+    "Strip.StandardRun",
+    "Strip.BandBudget",
+    "Strip.ColourRun",
+    "Strip.CornerEnd",
+    "Strip.EndBudget",
+    "Strip.FeeGrid",
+    "Strip.Turn",
+    "Strip.TurnRow",
+    "Strip.BandRelease",
+    "Strip.CleanBand",
+    "Strip.AnchorCheck",
+    "Strip.AnchorMove",
+    "Strip.BandInsert",
+    "Strip.TurnEdit",
+    "Strip.Plateau",
+    "Strip.ChainRelease",
+    "Strip.ChainPanel",
+    "Strip.ChainSurface",
+    "Strip.ChainSplice",
+    "Strip.ChainGrid",
+    "Strip.EndTen",
+    "Strip.EndTenGrid",
+    "Strip.EndTenBudget",
+    "Strip.ForkWindow",
+    "Strip.ForkRelease",
+    "Strip.HeightRamp",
+    "Strip.ModSeventeen",
+    "Strip.PanelRead",
+    "Strip.RampPath",
+    "Strip.RampPathWords",
+    "Strip.ShortClip",
+    "Strip.ShortCurves",
+    "Strip.ShortLift",
+    "Strip.ShortRelease",
+    "Strip.PanelEdit",
+    "Strip.ShortSplit",
+    "Strip.ShortTrail",
+    "Strip.ShortBounds",
+    "Strip.ShortTables",
+    "Strip.ShortWord",
+    "Strip.Anchor18",
+    "Strip.GapAnchor",
+    "Strip.SideFork",
+    "Strip.SixWindow",
+    "Strip.CrossDefs",
+    "Strip.CrossRules",
+    "Strip.CrossBool",
+    "Strip.CrossCount",
+    "Strip.CrossLeft",
+    "Strip.CrossRight",
+    "Strip.CrossWindow",
+    "Strip.TightCap",
+    "Strip.EndLedger",
+    "Strip.CentreEdge",
+    "Strip.CrossGrid",
+    "Strip.CrossCap",
+    "Strip.PeriodForty",
+    "Strip.RowTiling",
+    "Strip.SixCap",
+    "Strip.SparseRow",
+    "Strip.CornerCap",
+    "Strip.ForkCap",
+    "Strip.WeightSlice",
+    "Strip.WeightChecks",
+    "Strip.HeightLedger",
+    "Strip.SharpLedger",
+    "Strip",
+    "Strip.Audit0",
+    "Strip.Audit1",
+    "Strip.Audit2",
+    "Strip.Audit3",
+    "Strip.Audit4",
+    "Strip.Audit5",
+    "Strip.Audit6",
+    "Strip.Audit7"
+  ],
+  "compiler": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "kernel": "pass",
+  "lean_version_requested": "4.22.0",
+  "rejected_negative_controls": 3,
+  "sha256": {
+    "PLAN.md": "5942515fa51fa07b08d5218b4c358f158dccdf8be6ae2110c36b37dec135d0da",
+    "Strip.lean": "0960c91816ae7a1aeb652eb5dfe68f5ebd02d248b94ded35d0b79f4ee7c7bdae",
+    "Strip/Acyclic.lean": "c6e6185290d4d9908894e48920c61ab478422422112d5bb81db30bd62c1bc28e",
+    "Strip/Affine.lean": "9c844987fd1394c8bf518982f549ab0450afdb8fb62b239a8b7c3b1cf3c1afd2",
+    "Strip/Allocation.lean": "5f6fee335f6ed7c6d67c25d89dbe8531843fab3ff99863a48ded6a06a5423f9d",
+    "Strip/Anchor18.lean": "4bf7bd1b153f94fb1141f6d232dff2c9ffe4e52919db415dfb2797f6dd373d5c",
+    "Strip/AnchorCheck.lean": "83a498dc64797d37a5c625ec82b236a535f9f075e75e7c8fadfb5e756babae3d",
+    "Strip/AnchorMove.lean": "73f44ecb7e8ebeb9ca85f5051572f85ee528174f2f9c0632ced607ad487316e7",
+    "Strip/Anchors.lean": "8391153eae34d6d64c75e3331524a3c8c5dfb5b9aaca324bff26cf89568b6f2c",
+    "Strip/Angles.lean": "aa268801a4d241ad693751c95801e44e0f24e9038fd58d784be4be9bb77a2939",
+    "Strip/Audit0.lean": "a4ab5e448782f2383dd4cfc9bd0bafbc2f2260d78f0cf3f76d2c03b276a70a12",
+    "Strip/Audit1.lean": "8299d2a96faade8cd211902ef6dc4c6110254259d81f2272b6ebc649b7e2c34f",
+    "Strip/Audit2.lean": "735c833b6ffce7c09d0f0ad57acc0d09d120bba3163c4699adfa5730f5ca0965",
+    "Strip/Audit3.lean": "fbe4bffdb8addee6537388c5ec2b939e2ffa8ecbcefb1dbced3c71b004e55dec",
+    "Strip/Audit4.lean": "86ccdbb63978339c74b455edaf0fb48404093d74931677fa3c880566c363e7ef",
+    "Strip/Audit5.lean": "e7f3fbf102da20dfad79ad8ab267a94ac1b88b75c9e48f29e4ace8c243e16655",
+    "Strip/Audit6.lean": "7eb94db1fac2c12b05f09e2714287dc2158b30905511224bd5bcdf0dd635fd63",
+    "Strip/Audit7.lean": "54b37068cf8380857995c485c37dc7c14766125889a97fb41f5a8c32bf31e975",
+    "Strip/Band.lean": "a8d0f28619754328b61381e7fd15f1e28745219f76b9b6ebdd06d197379db093",
+    "Strip/BandBudget.lean": "c35f1eab6560ef29f7de8652f315a0a51dc5096556af4b0ebf720300936fe036",
+    "Strip/BandInsert.lean": "5f16e328fc92df78c0ddd787af22948bf0d8cd843d7b4f7f977a3755bb3d3724",
+    "Strip/BandRelease.lean": "41fbd618fb54ac494ab4a09bab3ddac8b1289b22263c7b15ab5c15e71fbff612",
+    "Strip/Blocks.lean": "184474fa57a1c93a224f05bf861c2cd0bcc631bca7ffa96c47ce2d430fb7f4db",
+    "Strip/BoardCheck.lean": "48e67d3144055daef17214dd201c2fe9ebab233e619c1060540784e6de1a1e34",
+    "Strip/Boxes.lean": "91bf2ed1c76eeb79090a7744a43f50357aa9ad71303a0e09ac1491cd7f689968",
+    "Strip/Branches.lean": "e61df4126ce0188aa8e40035a67938872fc08e4303f085a4a2a9c766c2e78966",
+    "Strip/Bridge.lean": "9eeeb0b151c7a34bfd634089f1937204052583b306e846f466cf3fddc07e9a29",
+    "Strip/Cells.lean": "f0fbf6fa5026b2df2e3068c6c57de5befe9b9c4aa00068d832ce13f07b0ccb9a",
+    "Strip/CentreEdge.lean": "799362fae998b7f0002f066c4eae2a86af767ea56941117f4b5b603eeaa57e2a",
+    "Strip/ChainGrid.lean": "6a2160fec4794f0217cc1f2c62eb601c3394085ddd5433cffc136615aa24aaad",
+    "Strip/ChainPanel.lean": "d386f340e71de40fcedaa3522d4e520c0c7741fb054576d47647f735578e00d5",
+    "Strip/ChainRelease.lean": "3dda71b35f17cada183376814c62a9cda63c6869319162d16f1bec91c9cadf39",
+    "Strip/ChainSplice.lean": "d850ac411eaa416fd3d502fdf93542c3e4ff99596b61b42c7d51cd3525c70726",
+    "Strip/ChainSurface.lean": "e6352d55ecdb0cae4b99947e2674aefca25fb68f72cb56a6ee39f81c64d8ba7f",
+    "Strip/Chart.lean": "335616e5d3510f059b9bb95f12e6b3db9c60b33d7db13964df44bc1043ed0ab4",
+    "Strip/CleanBand.lean": "99124c9a5793f2435a5cc61ae48c89e1266c44e93d9bd74e15819d9f8be74610",
+    "Strip/CodeBook.lean": "867949eb1c9bd53d2ab889228b84326bb5ca3d327d6417c72bf716a6baa9c98f",
+    "Strip/ColourRun.lean": "a376bb5fd926e0be811ce1923506c018db783833b96a77a7033d5262b38a9408",
+    "Strip/Colouring.lean": "f405e270b5df2580997fdc34c59186dcce871b52e283d1e09c7f67cfa152f009",
+    "Strip/CombAccounts.lean": "bc18296d6c627fe68030d516f5a9b6b49f70d29254c8ce96df0e228f57e21f9a",
+    "Strip/Combining.lean": "fd2fc6129d87a1396297ca219745bd28f7f18fed8c8df84e60ef3f19324f9176",
+    "Strip/Combs.lean": "0ae7dee313ecc29e498348b2d817d9672c9cf78e7f22e652ce4050fd5f6f0cf3",
+    "Strip/Concrete.lean": "b9dd2ae53cabbebb2d97c98022a77d800227f95d58baf86491bca4fa92fb900c",
+    "Strip/Connected.lean": "43cf65268f7d406b1ea750a83030264c3d6837b69726ff05cda8b3558ca2ca39",
+    "Strip/Converse.lean": "83aa8775b319ce4e35fa090ea49f06de1f537c04b543fbff7f0b4db817968c45",
+    "Strip/Core.lean": "d40e1d7f248e00b27f346cb2a326c3f288bee6376632de4eb6c2b4f2a5a84103",
+    "Strip/CornerCap.lean": "11954e010dbb40bc75b382c5088d736eed5c56694a03e3adc776071939a3d005",
+    "Strip/CornerCost.lean": "d19209b21d867b80a207c639435410eaf176405d68a54e59b7ab6b0d09ca4ec8",
+    "Strip/CornerEnd.lean": "630bb6b83e77193d3d08b6c78580917935888bfaffa066a89429b6f6608288d4",
+    "Strip/CornerGrid.lean": "16a955ca33f50aac24d73cded445f678ce2eee31bd4c57b447f9443533f63834",
+    "Strip/CornerSharp.lean": "4579b3255d01e679354431e36a306ff0b21e7b0ca528c9226b13c3691c4b4eea",
+    "Strip/CornerSum.lean": "fdd39e984c6576c368cd37d77b04d1d3aa6476a8117dfcb4c35c979045f21644",
+    "Strip/Corners.lean": "253dc9d39d084a9216dfabc2ac6a882b976c0c9fbfa1892b9bfa3be7090f5a3e",
+    "Strip/Cost.lean": "a2b695977ddbf50c5caec137fecbe7454d99091b363693ce190d1d7ce7023740",
+    "Strip/CrossBool.lean": "98ed373e542c6c44cf874e1dd0230c034bf688e2a947175d78a8615e3fa132cc",
+    "Strip/CrossCap.lean": "5c4c952f122c8e14c9a5706827e4f7d87670105d2b4bd8aa6342ece89bafd142",
+    "Strip/CrossCount.lean": "8a964dc0be828ebfbc70bbbcb373cc1e0b889e2cf9b16246cdade2ed82c02b29",
+    "Strip/CrossDefs.lean": "9dcd52466ac6e02ac444baf7b29d528b79712c698376223c9a6f01038bcfa2e7",
+    "Strip/CrossGrid.lean": "190da3ea0e3a388cea71d5f612b70d429e62e2a1ae493ce9257e0453ebb63cd4",
+    "Strip/CrossLeft.lean": "188840c87cd6fb5b62a082bbe03a1412e8e781d500674463e2734fb3b038327d",
+    "Strip/CrossRight.lean": "d1b71e1cd6e40bcca787edfdba842aa0623194969c74c1f3473c314835e2e786",
+    "Strip/CrossRules.lean": "f689814f3db66a625dc01885605a3ea88cb3f97fd3598df7ff114e15e8899988",
+    "Strip/CrossWindow.lean": "00c10a1316b555383bab6b37348e11f794ae2f257e2e8feb82bd01fc3340d672",
+    "Strip/Cuts.lean": "3e9ae20f7bb355f50037da2fc3c55970c632b64614632c6022c441219edff9f8",
+    "Strip/Cycles.lean": "20b6a8c47895e42bbea0f0fe9a8e28f429f4e99f3d62eb162e8c47c72c36e531",
+    "Strip/Degree.lean": "7260170a518e3bc4afcdb143abe14578ccdf85a4cdd6ed9ecf1e637ab7659b7d",
+    "Strip/DenseCut.lean": "15aa59e825cceb16c4f3cc83ce2e85fde50151a74309f96a4b93906c9b038f37",
+    "Strip/DenseIndex.lean": "832b5fa1ce49c4a4b920fa044d2ff0cbf244ebe6acf21be43d88d9a8fcb4115b",
+    "Strip/Donors.lean": "8427f09cc793680a156e1f913ba31155c2c15a6e55017be321cb5daaa5e95b28",
+    "Strip/Drift.lean": "905017e9938540f327340cb7310772f936b98c55913d09fae240fcee62f01fda",
+    "Strip/DryPay.lean": "776ad9d67d049e04a195b0662c8fc0a1c4c3067563af8d02f5bf29a8c42328db",
+    "Strip/Eighteen.lean": "4fefa804edda742c0d6fc566a27719b8136f03d5eeffeed8365afcddecfa9caf",
+    "Strip/EndBudget.lean": "b62fefa1b0d7e6e6206e9ecf1d95a43b178af93057a2eb7faf505cb7b636602c",
+    "Strip/EndLedger.lean": "a9d04b94a69a6084c9f151462389205f0b3a9093c4f27114bd196d99d87ecd91",
+    "Strip/EndTen.lean": "b2421945f16fd3c31468c21dfbce81c0846431c91a1e26ef6ef7ad1ef814a7e9",
+    "Strip/EndTenBudget.lean": "cfbdfc4b3be32418abb2cbd384e77f71b8724a2fce9c2e41a3e7aa765a8a7b7a",
+    "Strip/EndTenGrid.lean": "0e3fd72caeca44aadd7d11f19c27f0002e28e721e652055e9c466bcc0794d6d7",
+    "Strip/Endpoint.lean": "19235b6248bb17267e04dcf4dbb7f3839cc8e0ae3d132b62aaeb2dbc4a07b2d3",
+    "Strip/Ends.lean": "392177eb391c704176d8c497d2455dee392f78bfe7fa93f1b1c78f2098fdb9c8",
+    "Strip/Examples.lean": "20948b6952461802c780b1e9c873dc5e98463d70697a64dfd3a96dc932da1c24",
+    "Strip/Exchange.lean": "492a605a98963460c3b62c4b24e83d529b5d45317f2906c2bd81ee8bd1b5b8d2",
+    "Strip/FeeGrid.lean": "d18dab2296b3355069ecffe72d5db90c245c47f0a14a3f26187e358ab7c2e765",
+    "Strip/FeeWords.lean": "fc96b20d54103be5f69843d023fdeddb06181f85c625b8da8e87c3e321b010d7",
+    "Strip/Fees.lean": "f0ddf8c24286cd8e08ddde93e393b6be71c1a4d1249dc5ed77f3f2fe537bec81",
+    "Strip/Fifteen.lean": "496bcad1fecdeab9524ad462907e19092cb2bf8ae3beecf21b471a730cd794c1",
+    "Strip/FiniteTail.lean": "8b8f4e7d1fbc95fc07f5cb12a8709bac4d2d4cdba0b599f840af5a7ec77a7ec0",
+    "Strip/Fixed.lean": "98b1bc5559e22c9fbfdf2d4167bad913b720f6aaf0ce241e981a8c6fca9003dc",
+    "Strip/Focus.lean": "732ba2887019a595126e2785064c2760b7d66f5f6984811e4eb93d214ec14a98",
+    "Strip/ForkCap.lean": "671cdfb01cce3c66658bac4bffe86c410ba7a2f7d02c5a475fa5723a8918212a",
+    "Strip/ForkRelease.lean": "f31f9f132b37be0fcc124d433dd8a2966b30b59b07f6f111c43a468122256dcb",
+    "Strip/ForkWindow.lean": "0438afa115c6078c0179ca6453a8a51de68f555fe4c4c2c58a6bbd14f738a536",
+    "Strip/GapAnchor.lean": "2a9eb980e8f936c1a77db4090b8b46af7362a598896d7d97fc545b5c542c15ae",
+    "Strip/GapTest.lean": "489ac50cdec0bf9debda1fcc8f2f39080ffe642d18aac573f803087454438b19",
+    "Strip/Grid.lean": "7f81b55c8507dc2d0ce5b21bd53aab1bdcb46280a30cb1132bc39489982e36de",
+    "Strip/Grow.lean": "8021cc022839c51a1944d957dbf1e832fcb1a5f3d5b366b2afa4b16c20e6d793",
+    "Strip/HeightLedger.lean": "e426b85dffa55c587b4c069ea79320cbdfd5e6950b138b8cb1c218550f89cb1e",
+    "Strip/HeightRamp.lean": "159f188b8397b100e0fb035e81ab28e78c6c37d8af89fb91e5bd15fe259ca1d6",
+    "Strip/Incidence.lean": "79442ff8c3463e3fc5838ac9d8ada3159d78a3e8a1bdad896a520f0bcd6d6aa0",
+    "Strip/Interior.lean": "a60d8dbb422932644fff0ee15daff709912c0788da4e23def614c9e220fe1c19",
+    "Strip/Jump.lean": "cef55bd43886c675018f2d954c94701c4bababad39476954f7fe7104bbc78553",
+    "Strip/Label.lean": "4c9c279877526f24014c22e291d4cb36a67eb9e9ec31ef68f040cea1c5ec745f",
+    "Strip/Large.lean": "674b64d075c85ee4dabf60c1845fe015cf9857e85a9ce3c3b12d2e802a06a770",
+    "Strip/Ledger.lean": "29663a05a69f7c4e3ddea6845883a0b651f0c9d5eb22e988d517c27e303aa63e",
+    "Strip/LoanBlock.lean": "e8c5809844df6f63b83ba6641af12dee465de0224617a9b9a4e9789580ad4c4c",
+    "Strip/LocalPath.lean": "2a81e1b7c14b5dda57096b6d3910d182de8d806c86fe85882339e24f866a64c9",
+    "Strip/LowCost.lean": "c5a7dc45c97584fae011c26b0105b84d106f6b44734320341fccb5d090f40c17",
+    "Strip/Lower.lean": "b14a2dc117810f1db7c1797a0c5ec23855928019ca1d7ae497164f9ea6cc965b",
+    "Strip/Main.lean": "94fae1c19ca6f03f1edca08516da091181fe8c54e76d52aff20f576384abaef9",
+    "Strip/Matching.lean": "0f48a79e7720ce023e051e481f76427f5c41f5d106972309c2ec954866d003c9",
+    "Strip/Medium.lean": "f9afc94750520576f7b0f45ec32f9ed01307a106b36f71a341e95e4a6163b095",
+    "Strip/ModSeventeen.lean": "c9a24c0fc3d6905b9510efa730638ea18708a5f8224476add9bb4f8ee20ac0f3",
+    "Strip/Neutral.lean": "38a14d0f062ea43d8252d6205ea3fc8d6efb7f3bebeb7ef28d65e87ec8bb6c7f",
+    "Strip/Offsets.lean": "0b1f0e5fd813f246a84dc4d4b1d7b89463ae772d3151a7395f00a2aa58d84a19",
+    "Strip/Outward.lean": "e3279802357ae5fd3f161b20897636ac19aa0b3ec36f9e2de046b5b1a6544c6b",
+    "Strip/PairEnd.lean": "09dc84721a969fd7a66e62fbfe9791f5b262a7361a77bb1f70c8c05071c9774f",
+    "Strip/PanelEdit.lean": "718dcc28e7e8681106d530799ff2bc977b970259958c0235bb34e58a07d6c77d",
+    "Strip/PanelRead.lean": "10fa6aaa9deb56be8a3131214123590ca53c86775204a818aa8f445626ad4a37",
+    "Strip/PathCap.lean": "d92d430675e32f904f3455682385afade2c87824686b15f1298225a35abcdc7f",
+    "Strip/PathComplete.lean": "4b25a45ec5fd1b768d61f232182ccfa25d76519e1f7083e544bb21d75fc13315",
+    "Strip/Peak.lean": "8723c58a24be7c483fba3ac80394a3e743b3b213b61cd5e36f16f714ebfe63c6",
+    "Strip/PeriodForty.lean": "40dabb829f02363ccb28a8dd79dca6e3eb0f49f8f78cebbe0a1588eba38ac140",
+    "Strip/Plateau.lean": "63ec4776a58a1a223e678838ca25d0a72996013d0f901a7b39108485f0553aa5",
+    "Strip/Profiles.lean": "c23a9759feabbe2063973c1d1f01b14f587300b5a2b9948b2e92d832e3d7868f",
+    "Strip/PropTrace.lean": "8d9ad7856547ffb5866bbcda0f8586bef00f53d3a67e66ade07a47bd90363c4f",
+    "Strip/Prune.lean": "be085f38f8a4c49cc30ba05dcfef46f9267057f10259bc7fcd8be97dedbe8fc2",
+    "Strip/Pump.lean": "6f0a3503a0f2c3ab7121ced777faa4b78deae7e88a382c0a49f6d62e9bb09d9d",
+    "Strip/RampPath.lean": "99797907f0598612faa072df1fd2dc93ce8ae26ea00bd7b1f68417bac84cb648",
+    "Strip/RampPathWords.lean": "792b7617e34e7404136f9f9a0d8990aa6e721ae15a9fbcbc430ecf9d2e53fd3f",
+    "Strip/Rays.lean": "0cbf64b8b21494020910ef73e7b2fb77ae70374d49f9cb2a52bcbf3f428fb205",
+    "Strip/ReachSide.lean": "efb1b764b9bceb128f2fae8dd3b607aa66e305be1d030bea6eccaec3a61bd8ed",
+    "Strip/Residues.lean": "f2ab7e99be7529b02763ba58068d03d0da14efec464c4e7277333b9f450af747",
+    "Strip/Resolution.lean": "cf4ed3e94c75a012993a5423f54e09f6ec71b9a94b8d70aa505befba182fce95",
+    "Strip/Results.lean": "ec4d0f2634c17f33fca86967f94367f54d9b91ab3f561c50cec9c5b125961b49",
+    "Strip/Return.lean": "1c8cfdd4edee8c9a30795afeb1d8926bded864c86c2aaac7475d75af183c838b",
+    "Strip/Rigidity.lean": "51bc136409fbd1a9efdbc07fe583af42f7f42a048194121753e74b834f3a68cc",
+    "Strip/RowLedger.lean": "4d9a867054dd7adf09bfd706ff624f1ce5d8d82712d1aece576d014157fda021",
+    "Strip/RowTiling.lean": "b8240fe436ab6e5933fe64ab59b49a3f2cfe00e7eda08de3001b37003f192d1c",
+    "Strip/RowWindow.lean": "6cfab021be3226f41810a7379249f4313d56d94fe491e7c50b040ada718d9ddb",
+    "Strip/Seam.lean": "f977cd592e9379a107f5c84cb921791cd5ba7ee12ade9c966ee034f558462bfe",
+    "Strip/Segments.lean": "067d09092f16998b039cc10c0ab70a59f35a1c51b3f6ada741f453887c903724",
+    "Strip/Settlement.lean": "c920d1331133ae69cc2aa08d9dbb19f94138965df7a8d21ffd0d346bc4e6068c",
+    "Strip/Sharp.lean": "c8b1a54642e64a388a11c1ce1629b249d50039dc1c04b1e2908c9a55b81794ec",
+    "Strip/SharpLedger.lean": "1b157e72f6e8a5bd69bf83b883ae93fbaefd5703562bb268d06988c79a420154",
+    "Strip/Shift.lean": "de1cdc554b69afda1020c28e6efbc73627ee3bb8f40a41cf8a8c4c687167cbb5",
+    "Strip/Short.lean": "f043c8c71114263cad0f582339f0163e01e449e02eb58034f57deea4fe8d70b1",
+    "Strip/ShortBounds.lean": "01f9332ab7c4f6c7b740ecbb1f04b392570e13cb58ee10eee6034aad8bb3d627",
+    "Strip/ShortClip.lean": "33e2b75ae84034b8d116c4de1e506a66334f92b91addb93c3b931027cc63c8e6",
+    "Strip/ShortCurves.lean": "b780ab793841912280bd78a022046bb8588a0c77d54f214ba3a8c1aa13312d53",
+    "Strip/ShortLift.lean": "54ecc8e96ca89059381060c660e7451cb4e107d62ad4c27ff13c821d5e4d03d9",
+    "Strip/ShortRelease.lean": "18afb5c577eea89991651500aaf4c9f17e2486b18b32b0bc422c50c098396431",
+    "Strip/ShortReturn.lean": "aae57ebf7b0f9aa052eb890c416c5c4a7e187429776d2d366f781356bf850c9e",
+    "Strip/ShortSplit.lean": "eba93bffcd6837f6e72e10bdd868891b04096be67b794bf896c9fd73cfb6043e",
+    "Strip/ShortTables.lean": "56600887c0f22af0cadfcb092312d945b072c3805869db101bcc5d30924bf50c",
+    "Strip/ShortTrail.lean": "91927b96a88441b8ea6d21779ffc87da18993de65c5dc1dac670084f16df900a",
+    "Strip/ShortWord.lean": "156aa2cff63a4e7147de097dc04895ab9e836468164ded2f5819ae48c5e5239e",
+    "Strip/SideCount.lean": "557f8b1cbe6166d38470d30cd02ea7fbf8841083b406b8bd4c3d546f89463a3b",
+    "Strip/SideFence.lean": "4f16bc9e6aec66764db6c6428dafdbb2f4cf3f5a583afb697a5fbf5fb8c237f9",
+    "Strip/SideFork.lean": "b9179a5dc273fa32516b3d6b56d61fc6742ed50dc66adf19a9969c6c1ee6d371",
+    "Strip/Sieve.lean": "4a9ca4cc62ff1380fbd023cf393dd972b0ea0ea58458014e84948c6b84e18a72",
+    "Strip/Single.lean": "a48246c9da72f2d4e563b10ad6f17f602076652db733e5cd0b4b2bf50ed5685e",
+    "Strip/SixCap.lean": "11e4de637588116c56ce6cece395dc688deb77ad17e4bf99706bac3f4362305c",
+    "Strip/SixWindow.lean": "c0a1133244270735a4527297c770864881b11e26392a127ba5501cb6b68d6aca",
+    "Strip/Slide.lean": "47771a9bab642bfb520f1a0fabee11701b5c62274fdae022628980a11440f838",
+    "Strip/SmallKey.lean": "8b2020fa895ceb64fb7581fe51fd5420e8961ca8f8f55aa527c01fa3d454a78d",
+    "Strip/SparseRow.lean": "a4ebf3a00d10d22e591c50dbec29e2958d407b6f9c2bc45da4b7c51f9d3dc4b5",
+    "Strip/Spine.lean": "bb90b1dd703cc3e9302ae20694b1f4dd6fd3900490871bc6afe91667cf882229",
+    "Strip/Splice.lean": "56b3c1b4e8d640656e7fbbedd073a55b5f11ee8e9f197834e8b98b94e39dc099",
+    "Strip/Stairs.lean": "3d7d4601b9e8747e5bc9049f9a0704fb96adc62a5271f9097c43dc596c840c6c",
+    "Strip/StandardRun.lean": "b12c9f1d3de77a4135f735a5e505e61a9b8730fa296db772ee8bbcbaaccdf192",
+    "Strip/StateSize.lean": "4f34df4f2ffbce84ace70933ab5c3fae79ace1fc636863c4eba717cfefc46909",
+    "Strip/Structural.lean": "89714581cdfa0375ba58839311672c056941f800c7823211a93043a308d2678f",
+    "Strip/TailCut.lean": "a22d114e6839771193558f5b2d4b6c9d389cef192bc964c4f82b191d2dccdd27",
+    "Strip/Tall.lean": "2e91de34d1ae0b94d25f50b0c8733381fdb6bf2484c24b6ad894ae09a98c676b",
+    "Strip/ThreeRows.lean": "6ffc1d53cec8bcd6055b1360a9e0cfe1d0e62f280e04199580a8ffdb82fae7cd",
+    "Strip/Tight.lean": "5f7f1eb9bfbcede9d914a104e3d360d99a542bf10538337a8f6dc551cfbbe851",
+    "Strip/TightCap.lean": "871ecd9ff90afefd05c81996bd1aef9b400d5c5e5169a7bb5c5b782ace4159d2",
+    "Strip/Tile.lean": "b570e7c1dacfb59ea0d1b9779da5c46cd75e4fd362dd33a7f795f851a8bf5db5",
+    "Strip/Total.lean": "d72fc33b5f622dafb253b879abf41822db67c3dbdf7be8c6795911c51cf206cd",
+    "Strip/Transfers.lean": "96a6cc0e3893d89d7643d7a58ddeff6c1c311f6fe1e46a960cf6d932f2134226",
+    "Strip/TreeCount.lean": "329c2e9430d230539c8ad8783510b6c655d2449288f774f1f5a06e6bebe1ca75",
+    "Strip/Turn.lean": "95b251b02e54460dffb0730d6859a0914c3cc216320025403b0c5b2e92cf3162",
+    "Strip/TurnEdit.lean": "0c64c7c1f69d181d6c75e85baa31b9461bc7ea5019a2ed658157c57c6965fe03",
+    "Strip/TurnRow.lean": "8c1699950320a2645f8926e495f822512416d2c141ca8d524d17c4fc49cb126a",
+    "Strip/TwoPalette.lean": "6b3d38d6eb25be64efc377b9b1e47fa623552229106a598cb96e0adc727fe971",
+    "Strip/Uniqueness.lean": "8022967812b1395d0ea01874016e98ee13a45be7b12c28cb2a186aed14e47c1a",
+    "Strip/UnitRow.lean": "8096700a30b9fc6b549bd085cd6c642693ebb370d91a78edba0be9f7bca66816",
+    "Strip/Upper.lean": "84254231e3d62eabd44619cdef7ed60d5b98a754347443d331ad074d875734ba",
+    "Strip/Verified.lean": "0ac2ceaf818ce6d8bebafb5fc084e1dac3ff5f65332d3f599d6ceb5f9245e99c",
+    "Strip/WeightChecks.lean": "be5a7d3732224461089531aadff3ba4e635ecd608b24bfaccaa2716b22f664c8",
+    "Strip/WeightSlice.lean": "d650a40111d8d67b78cdbbee3194f64cce7c715e9e64f0313f058fdc8f103443",
+    "Strip/Wide.lean": "304203d68f3aea35e4c039a7f4cce8fdc98a859f73ff4086c3b2dd8e22efba34",
+    "Strip/Widths.lean": "9bdba2b2682e7b3c2e6553d544c758558fff3cbc4667601c89b468a795a37561",
+    "Strip/Window.lean": "cdde98c5d6147b0f1d04c563dd10c18b2130fd5beed19ff674fbc2db57407d0c",
+    "Strip/WindowDefs.lean": "50a16f2b6a12037ebcce8d64f89f96a30288338a1e550aa17c1ea2294bcf4b5f",
+    "Strip/WordBound.lean": "6ed187642fc0d4d21e7fa26debd2d3709dbc243f31f5f1ce8427defa420b6b84",
+    "check.py": "5065f5ea7dc4c5f06a8d004bddd580eb7c6a1e9a497fa89ab65a474057891c40",
+    "lakefile.toml": "e098a6ccf09998bfb0e20d69cec9cc014e08eff0ba6e9477532a23ff7fe6c588",
+    "lean-toolchain": "8f6680f8389e8adee06cb2bd44372c6d60dce0e8301630b61a99a5642d1bd71b",
+    "verify-mac.sh": "c5709ead5d49c1107e4b78bd92f1e9b9a066fcf0a81bb85b79954fca6f0e51d5"
+  },
+  "source_screen": "pass"
+}

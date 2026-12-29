@@ -1,0 +1,28 @@
+{
+  "partition": "38 heights, 152 excluded, 35 via 127, 41 open for the formula, 40 for the period route",
+  "potential": {
+    "attained": 91,
+    "edges": 342,
+    "p": 21,
+    "periodic_word": "0000000102",
+    "rejected_mutations": 193,
+    "s": 3,
+    "states": 91,
+    "t": 10,
+    "zero_run": 7
+  },
+  "scope": "Fee word estimates, transfer coverage and numerical indexing only. Requested grid exclusions remain open.",
+  "sha256": {
+    "formal/Strip/EndTen.lean": "b2421945f16fd3c31468c21dfbce81c0846431c91a1e26ef6ef7ad1ef814a7e9",
+    "formal/Strip/EndTenBudget.lean": "cfbdfc4b3be32418abb2cbd384e77f71b8724a2fce9c2e41a3e7aa765a8a7b7a",
+    "formal/Strip/EndTenGrid.lean": "0e3fd72caeca44aadd7d11f19c27f0002e28e721e652055e9c466bcc0794d6d7",
+    "formal/Strip/FeeGrid.lean": "d18dab2296b3355069ecffe72d5db90c245c47f0a14a3f26187e358ab7c2e765",
+    "formal/Strip/ModSeventeen.lean": "c9a24c0fc3d6905b9510efa730638ea18708a5f8224476add9bb4f8ee20ac0f3",
+    "formal/Strip/PeriodForty.lean": "40dabb829f02363ccb28a8dd79dca6e3eb0f49f8f78cebbe0a1588eba38ac140",
+    "formal/Strip/SharpLedger.lean": "1b157e72f6e8a5bd69bf83b883ae93fbaefd5703562bb268d06988c79a420154",
+    "formal/Strip/WordBound.lean": "6ed187642fc0d4d21e7fa26debd2d3709dbc243f31f5f1ce8427defa420b6b84",
+    "formal/witness/fee_audit.py": "03bb229bd4e40a58ef58d542ab76708f139e069234b41e2b0200ff096a02c258",
+    "formal/witness/sharp_audit.py": "22bcc04972b2b4077f1df0fe469a0b049006de698b02acd89dd0c92a8429111a",
+    "outputs/odd-18-sharp-2026-12-29.csv": "387dd5d724fefbf33f9196e7a1d9fd8d0d745a667d144cea52eb76a2e68a1029"
+  }
+}

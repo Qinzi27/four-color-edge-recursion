@@ -1,6 +1,6 @@
 # Width 18 on odd heights · 十八列三色超额的稳定性
 
-> Historical intermediate bound. [Anchor18](ANCHOR18.md) replaces the large cutoff by 127 and reduces the possible excess to two.
+> Historical intermediate bound. [Anchor18](ANCHOR18.md) replaces the large cutoff by 121 and reduces the possible excess to two.
 
 ## Proved statements and open evaluations
 

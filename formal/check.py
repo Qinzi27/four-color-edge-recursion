@@ -160,9 +160,13 @@ DEPENDENCIES = {
     "Strip.ChainSurface": ["Strip.ChainPanel", "Strip.BandRelease"],
     "Strip.ChainSplice": ["Strip.ChainSurface"],
     "Strip.ChainGrid": ["Strip.ChainSplice"],
+    "Strip.EndTen": ["Strip.FeeWords", "Strip.CornerEnd", "Strip.EndBudget"],
+    "Strip.EndTenGrid": ["Strip.EndTen", "Strip.Pump"],
+    "Strip.EndTenBudget": ["Strip.EndTenGrid", "Strip.WordBound"],
     "Strip.ForkWindow": ["Strip.CornerCost"],
     "Strip.ForkRelease": ["Strip.ForkWindow", "Strip.CornerGrid", "Strip.ColourRun"],
     "Strip.HeightRamp": ["Std"],
+    "Strip.ModSeventeen": ["Strip.EndTenBudget", "Strip.CleanBand"],
     "Strip.PanelRead": ["Strip.ChainPanel", "Strip.Pump"],
     "Strip.RampPath": ["Strip.HeightRamp"],
     "Strip.RampPathWords": ["Strip.RampPath"],
@@ -192,6 +196,7 @@ DEPENDENCIES = {
     "Strip.CentreEdge": ["Strip.TightCap", "Strip.EndLedger"],
     "Strip.CrossGrid": ["Strip.CrossDefs", "Strip.EndLedger", "Strip.CentreEdge", "Strip.ForkRelease"],
     "Strip.CrossCap": ["Strip.CrossGrid", "Strip.CrossWindow"],
+    "Strip.PeriodForty": ["Strip.Anchor18", "Strip.CrossCap"],
     "Strip.RowTiling": ["Strip.TightCap"],
     "Strip.SixCap": ["Strip.EndLedger"],
     "Strip.SparseRow": ["Strip.RowTiling"],
@@ -200,7 +205,8 @@ DEPENDENCIES = {
     "Strip.WeightSlice": ["Strip.CrossCap", "Strip.Plateau"],
     "Strip.WeightChecks": ["Strip.WeightSlice", "Strip.Anchor18"],
     "Strip.HeightLedger": ["Strip.WeightChecks"],
-    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower", "Strip.Cells", "Strip.Colouring", "Strip.Degree", "Strip.Grow", "Strip.Cost", "Strip.Sharp", "Strip.Focus", "Strip.Core", "Strip.TwoPalette", "Strip.Tight", "Strip.Ledger", "Strip.Connected", "Strip.Slide", "Strip.Acyclic", "Strip.Branches", "Strip.Label", "Strip.Matching", "Strip.TreeCount", "Strip.Corners", "Strip.Incidence", "Strip.Combining", "Strip.Uniqueness", "Strip.Structural", "Strip.Rays", "Strip.LoanBlock", "Strip.Results", "Strip.Chart", "Strip.Angles", "Strip.CombAccounts", "Strip.Spine", "Strip.Band", "Strip.Shift", "Strip.Allocation", "Strip.Rigidity", "Strip.Ends", "Strip.SideCount", "Strip.Total", "Strip.ReachSide", "Strip.Outward", "Strip.Single", "Strip.DryPay", "Strip.Segments", "Strip.Settlement", "Strip.Eighteen", "Strip.Offsets", "Strip.Endpoint", "Strip.Transfers", "Strip.PairEnd", "Strip.Fees", "Strip.Donors", "Strip.Tile", "Strip.WindowDefs", "Strip.Window", "Strip.LowCost", "Strip.PropTrace", "Strip.Sieve", "Strip.Interior", "Strip.Fifteen", "Strip.TailCut", "Strip.SideFence", "Strip.DenseIndex", "Strip.StateSize", "Strip.CodeBook", "Strip.Exchange", "Strip.SmallKey", "Strip.DenseCut", "Strip.Peak", "Strip.LocalPath", "Strip.PathCap", "Strip.PathComplete", "Strip.FiniteTail", "Strip.Anchors", "Strip.ShortReturn", "Strip.Neutral", "Strip.Residues", "Strip.GapTest", "Strip.BoardCheck", "Strip.CornerCost", "Strip.FeeWords", "Strip.RowLedger", "Strip.UnitRow", "Strip.WordBound", "Strip.CornerGrid", "Strip.CornerSharp", "Strip.CornerSum", "Strip.RowWindow", "Strip.StandardRun", "Strip.BandBudget", "Strip.ColourRun", "Strip.CornerEnd", "Strip.EndBudget", "Strip.FeeGrid", "Strip.Turn", "Strip.TurnRow", "Strip.BandRelease", "Strip.CleanBand", "Strip.AnchorCheck", "Strip.AnchorMove", "Strip.BandInsert", "Strip.TurnEdit", "Strip.Plateau", "Strip.ChainRelease", "Strip.ChainPanel", "Strip.ChainSurface", "Strip.ChainSplice", "Strip.ChainGrid", "Strip.ForkWindow", "Strip.ForkRelease", "Strip.HeightRamp", "Strip.PanelRead", "Strip.RampPath", "Strip.RampPathWords", "Strip.ShortClip", "Strip.ShortCurves", "Strip.ShortLift", "Strip.ShortRelease", "Strip.PanelEdit", "Strip.ShortSplit", "Strip.ShortTrail", "Strip.ShortBounds", "Strip.ShortTables", "Strip.ShortWord", "Strip.Anchor18", "Strip.GapAnchor", "Strip.SideFork", "Strip.SixWindow", "Strip.CrossDefs", "Strip.CrossRules", "Strip.CrossBool", "Strip.CrossCount", "Strip.CrossLeft", "Strip.CrossRight", "Strip.CrossWindow", "Strip.TightCap", "Strip.EndLedger", "Strip.CentreEdge", "Strip.CrossGrid", "Strip.CrossCap", "Strip.RowTiling", "Strip.SixCap", "Strip.SparseRow", "Strip.CornerCap", "Strip.ForkCap", "Strip.WeightSlice", "Strip.WeightChecks", "Strip.HeightLedger"],
+    "Strip.SharpLedger": ["Strip.ModSeventeen", "Strip.HeightLedger", "Strip.PeriodForty"],
+    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower", "Strip.Cells", "Strip.Colouring", "Strip.Degree", "Strip.Grow", "Strip.Cost", "Strip.Sharp", "Strip.Focus", "Strip.Core", "Strip.TwoPalette", "Strip.Tight", "Strip.Ledger", "Strip.Connected", "Strip.Slide", "Strip.Acyclic", "Strip.Branches", "Strip.Label", "Strip.Matching", "Strip.TreeCount", "Strip.Corners", "Strip.Incidence", "Strip.Combining", "Strip.Uniqueness", "Strip.Structural", "Strip.Rays", "Strip.LoanBlock", "Strip.Results", "Strip.Chart", "Strip.Angles", "Strip.CombAccounts", "Strip.Spine", "Strip.Band", "Strip.Shift", "Strip.Allocation", "Strip.Rigidity", "Strip.Ends", "Strip.SideCount", "Strip.Total", "Strip.ReachSide", "Strip.Outward", "Strip.Single", "Strip.DryPay", "Strip.Segments", "Strip.Settlement", "Strip.Eighteen", "Strip.Offsets", "Strip.Endpoint", "Strip.Transfers", "Strip.PairEnd", "Strip.Fees", "Strip.Donors", "Strip.Tile", "Strip.WindowDefs", "Strip.Window", "Strip.LowCost", "Strip.PropTrace", "Strip.Sieve", "Strip.Interior", "Strip.Fifteen", "Strip.TailCut", "Strip.SideFence", "Strip.DenseIndex", "Strip.StateSize", "Strip.CodeBook", "Strip.Exchange", "Strip.SmallKey", "Strip.DenseCut", "Strip.Peak", "Strip.LocalPath", "Strip.PathCap", "Strip.PathComplete", "Strip.FiniteTail", "Strip.Anchors", "Strip.ShortReturn", "Strip.Neutral", "Strip.Residues", "Strip.GapTest", "Strip.BoardCheck", "Strip.CornerCost", "Strip.FeeWords", "Strip.RowLedger", "Strip.UnitRow", "Strip.WordBound", "Strip.CornerGrid", "Strip.CornerSharp", "Strip.CornerSum", "Strip.RowWindow", "Strip.StandardRun", "Strip.BandBudget", "Strip.ColourRun", "Strip.CornerEnd", "Strip.EndBudget", "Strip.FeeGrid", "Strip.Turn", "Strip.TurnRow", "Strip.BandRelease", "Strip.CleanBand", "Strip.AnchorCheck", "Strip.AnchorMove", "Strip.BandInsert", "Strip.TurnEdit", "Strip.Plateau", "Strip.ChainRelease", "Strip.ChainPanel", "Strip.ChainSurface", "Strip.ChainSplice", "Strip.ChainGrid", "Strip.EndTen", "Strip.EndTenGrid", "Strip.EndTenBudget", "Strip.ForkWindow", "Strip.ForkRelease", "Strip.HeightRamp", "Strip.ModSeventeen", "Strip.PanelRead", "Strip.RampPath", "Strip.RampPathWords", "Strip.ShortClip", "Strip.ShortCurves", "Strip.ShortLift", "Strip.ShortRelease", "Strip.PanelEdit", "Strip.ShortSplit", "Strip.ShortTrail", "Strip.ShortBounds", "Strip.ShortTables", "Strip.ShortWord", "Strip.Anchor18", "Strip.GapAnchor", "Strip.SideFork", "Strip.SixWindow", "Strip.CrossDefs", "Strip.CrossRules", "Strip.CrossBool", "Strip.CrossCount", "Strip.CrossLeft", "Strip.CrossRight", "Strip.CrossWindow", "Strip.TightCap", "Strip.EndLedger", "Strip.CentreEdge", "Strip.CrossGrid", "Strip.CrossCap", "Strip.PeriodForty", "Strip.RowTiling", "Strip.SixCap", "Strip.SparseRow", "Strip.CornerCap", "Strip.ForkCap", "Strip.WeightSlice", "Strip.WeightChecks", "Strip.HeightLedger", "Strip.SharpLedger"],
 }
 PUBLIC = """Strip.Grid.rect_exact
 Strip.Grid.maximum_exists
@@ -924,6 +930,7 @@ Strip.Plateau.reduction
 Strip.Plateau.periods
 Strip.Plateau.contract
 Strip.WordBound.lengthBound
+Strip.WordBound.okSharp
 Strip.ChainRelease.forcedRight
 Strip.ChainRelease.forcedLeft
 Strip.ChainRelease.switchAt
@@ -960,9 +967,20 @@ Strip.ChainGrid.ordinary
 Strip.ChainGrid.external
 Strip.ChainGrid.omitPath
 Strip.ChainGrid.transfer
+Strip.EndTen.sharp
+Strip.EndTenGrid.real
+Strip.EndTenGrid.unite
+Strip.EndTenGrid.first
+Strip.EndTenBudget.choose
+Strip.EndTenBudget.trim
 Strip.ForkWindow.result
 Strip.ForkRelease.allStarts
 Strip.ForkRelease.forbid
+Strip.ModSeventeen.certificate
+Strip.ModSeventeen.lengthBound
+Strip.ModSeventeen.narrow
+Strip.ModSeventeen.paid
+Strip.ModSeventeen.seventeen
 Strip.PanelRead.phaseAt
 Strip.PanelRead.valid
 Strip.PanelRead.segment
@@ -1058,6 +1076,10 @@ Strip.CrossGrid.read
 Strip.CrossGrid.cheapWindow
 Strip.CrossCap.cost
 Strip.CrossCap.upper
+Strip.PeriodForty.twoFormula
+Strip.PeriodForty.exceptional
+Strip.PeriodForty.profile
+Strip.PeriodForty.periods
 Strip.RowTiling.tiles
 Strip.SixCap.cost
 Strip.SixCap.upper
@@ -1085,7 +1107,18 @@ Strip.HeightLedger.certified
 Strip.HeightLedger.local_iff
 Strip.HeightLedger.complete
 Strip.HeightLedger.allHeights
-Strip.HeightLedger.periods""".split()
+Strip.HeightLedger.periods
+Strip.SharpLedger.shorten
+Strip.SharpLedger.recurrence
+Strip.SharpLedger.find
+Strip.SharpLedger.step
+Strip.SharpLedger.reach
+Strip.SharpLedger.inventory
+Strip.SharpLedger.member
+Strip.SharpLedger.formula
+Strip.SharpLedger.complete
+Strip.SharpLedger.tail
+Strip.SharpLedger.periods""".split()
 
 # Each query is still a literal Lean command. Round-robin distribution
 # spreads the deep transitive dependencies across independent files.

@@ -24,6 +24,8 @@ jobs:
           python3 -B -O formal/witness/short_word.py --check
           python3 -B -O formal/witness/short_audit.py
           python3 -B -O formal/witness/height_audit.py
+          python3 -B -O formal/witness/fee_audit.py
+          python3 -B -O formal/witness/sharp_audit.py
           python3 -B -O formal/witness/replay.py
           python3 -B -O formal/witness/three.py
           python3 -B -O formal/witness/fixed.py

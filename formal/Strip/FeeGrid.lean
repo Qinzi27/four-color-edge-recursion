@@ -325,12 +325,72 @@ private theorem bad000100200 : Reject [0,0,0,1,0,0,2,0,0] := by
     (g 4 (by decide) (by decide) rfl rfl)
     (g 7 (by decide) (by decide) rfl rfl)
 
-/-- All nine obstruction words, in either order, are excluded inside the board. -/
+/- Three additional patterns of cost four. Flatness is required only
+at positions whose two neighbours are free of charge. -/
+set_option maxHeartbeats 0
+set_option maxRecDepth 90000
+
+private theorem reject000101010100 (x a b : Bits) :
+    layer x a b 1 0 → layer x a b 2 0 → layer x a b 3 0 → layer x a b 4 1 →
+    layer x a b 5 0 → layer x a b 6 1 → layer x a b 7 0 → layer x a b 8 1 →
+    layer x a b 9 0 → layer x a b 10 1 → layer x a b 11 0 → layer x a b 12 0 →
+    flat x 2 → flat x 4 → flat x 6 → flat x 8 → flat x 10 → False := by
+  dsimp only [layer,flat,columns,pairs,Nat.reduceAdd,Nat.reduceSub]
+  window_proof
+
+private theorem reject000100110100 (x a b : Bits) :
+    layer x a b 1 0 → layer x a b 2 0 → layer x a b 3 0 → layer x a b 4 1 →
+    layer x a b 5 0 → layer x a b 6 0 → layer x a b 7 1 → layer x a b 8 1 →
+    layer x a b 9 0 → layer x a b 10 1 → layer x a b 11 0 → layer x a b 12 0 →
+    flat x 2 → flat x 4 → flat x 10 → False := by
+  dsimp only [layer,flat,columns,pairs,Nat.reduceAdd,Nat.reduceSub]
+  window_proof
+
+private theorem reject00001100011 (x a b : Bits) :
+    layer x a b 1 0 → layer x a b 2 0 → layer x a b 3 0 → layer x a b 4 0 →
+    layer x a b 5 1 → layer x a b 6 1 → layer x a b 7 0 → layer x a b 8 0 →
+    layer x a b 9 0 → layer x a b 10 1 → layer x a b 11 1 →
+    flat x 2 → flat x 3 → flat x 8 → False := by
+  dsimp only [layer,flat,columns,pairs,Nat.reduceAdd,Nat.reduceSub]
+  window_proof
+
+private theorem bad000101010100 : Reject [0,0,0,1,0,1,0,1,0,1,0,0] := by
+  intro x a b h g
+  exact reject000101010100 x a b
+    (h 1 (by decide) (by decide)) (h 2 (by decide) (by decide)) (h 3 (by decide) (by decide))
+    (h 4 (by decide) (by decide)) (h 5 (by decide) (by decide)) (h 6 (by decide) (by decide))
+    (h 7 (by decide) (by decide)) (h 8 (by decide) (by decide)) (h 9 (by decide) (by decide))
+    (h 10 (by decide) (by decide)) (h 11 (by decide) (by decide)) (h 12 (by decide) (by decide))
+    (g 2 (by decide) (by decide) rfl rfl) (g 4 (by decide) (by decide) rfl rfl)
+    (g 6 (by decide) (by decide) rfl rfl) (g 8 (by decide) (by decide) rfl rfl)
+    (g 10 (by decide) (by decide) rfl rfl)
+
+private theorem bad000100110100 : Reject [0,0,0,1,0,0,1,1,0,1,0,0] := by
+  intro x a b h g
+  exact reject000100110100 x a b
+    (h 1 (by decide) (by decide)) (h 2 (by decide) (by decide)) (h 3 (by decide) (by decide))
+    (h 4 (by decide) (by decide)) (h 5 (by decide) (by decide)) (h 6 (by decide) (by decide))
+    (h 7 (by decide) (by decide)) (h 8 (by decide) (by decide)) (h 9 (by decide) (by decide))
+    (h 10 (by decide) (by decide)) (h 11 (by decide) (by decide)) (h 12 (by decide) (by decide))
+    (g 2 (by decide) (by decide) rfl rfl) (g 4 (by decide) (by decide) rfl rfl)
+    (g 10 (by decide) (by decide) rfl rfl)
+
+private theorem bad00001100011 : Reject [0,0,0,0,1,1,0,0,0,1,1] := by
+  intro x a b h g
+  exact reject00001100011 x a b
+    (h 1 (by decide) (by decide)) (h 2 (by decide) (by decide)) (h 3 (by decide) (by decide))
+    (h 4 (by decide) (by decide)) (h 5 (by decide) (by decide)) (h 6 (by decide) (by decide))
+    (h 7 (by decide) (by decide)) (h 8 (by decide) (by decide)) (h 9 (by decide) (by decide))
+    (h 10 (by decide) (by decide)) (h 11 (by decide) (by decide))
+    (g 2 (by decide) (by decide) rfl rfl) (g 3 (by decide) (by decide) rfl rfl)
+    (g 8 (by decide) (by decide) rfl rfl)
+
+/-- All twelve obstruction words, in either order, are excluded inside the board. -/
 theorem safe (L : Layout w T P F) (large : 72 < countWord w) :
     ∀ s ∈ patterns, Forbidden w.length (row w T) s ∧ Forbidden w.length (row w T) s.reverse := by
   intro s mem
   simp only [patterns,List.mem_cons,List.not_mem_nil,or_false] at mem
-  rcases mem with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  rcases mem with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
   · exact ⟨single (noOne18 L large),single (noOne18 L large)⟩
   · exact both L large (by decide) bad000020000
   · exact both L large (by decide) bad0000110000
@@ -340,5 +400,8 @@ theorem safe (L : Layout w T P F) (large : 72 < countWord w) :
   · exact both L large (by decide) bad0001001100
   · exact both L large (by decide) bad0010101000
   · exact both L large (by decide) bad000100200
+  · exact both L large (by decide) bad000101010100
+  · exact both L large (by decide) bad000100110100
+  · exact both L large (by decide) bad00001100011
 
 end Strip.FeeGrid

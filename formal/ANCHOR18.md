@@ -1,8 +1,12 @@
 # 十八列的缩短证明与 38 个高度的上界核验
 
-**Width 18 · Verified recurrence, open intercept.** For every odd $m\ge127$, $H_3(m+2)=H_3(m)+24$. The sufficient cutoff 127 is explicit. For all $m\ge23$ the three-colour maximum is at most $12m-8$. The exact intercept and the proposed period and onset of the gap remain open in Lean. The last section gives two proof routes.
+**Width 18 · Verified recurrence, open intercept.** For every odd $m\ge121$, $H_3(m+2)=H_3(m)+24$. The sufficient cutoff 121 follows from a three-residue potential. For all $m\ge23$ the three-colour maximum is at most $12m-8$. The exact intercept and the proposed period and onset of the gap remain open in Lean. The formula route requires 41 exclusions at 23 heights. The period route requires 40 plus the two-colour tests.
 
 固定宽度 18，省略宽度参数。框色固定为第 2 色，Lean 从 0 编号，故 [Grid.rect](Strip/Grid.lean) 中写作 `1 : Fin 4`。内部指定格最多用 $j$ 种颜色，补全时准用全部四色。一个棋盘没有补全，但擦除任意一个指定格后都有补全，称为极小冲突。$H_j(m)$ 是高度 $m$ 的极小冲突的最大指定格数。框不计数。所有周期均以行数为单位，起点是至少 3 的奇数，周期是正偶数。
+
+[直接查看加强清单](../outputs/odd-18-sharp-2026-12-29.csv) · [Lean 定理](Strip/SharpLedger.lean) · [端点的单项判据](Strip/PeriodForty.lean)
+
+**本版结论。** 38 个高度各自的最高四档都已排除。三色若要证明完整公式，仍需 41 项。若只证明目标周期和起点，40 项加二色条件已足够。清单中的转移项仍依赖 127 行的两个检验。下文保留第一版的 51 项推导，随后给出缩减过程。
 
 ## 1. 几何前提如何消去
 
@@ -37,7 +41,7 @@ $$
 
 [ShortTrail](Strip/ShortTrail.lean) 从端点不等式的否定出发，沿证书路径传播到界墙或分支矛盾。[ShortWord.verified](Strip/ShortWord.lean) 由内核归约验证整张表。生成程序只提供候选值。独立的 [short_audit.py](witness/short_audit.py) 从有序色对重建端点关系，共核对 567,462 对端点，最长证明路径 8 步。Lean 和独立程序各有五个损坏输入对照。
 
-## 2. 无条件递推
+## 2. 无条件递推的第一步
 
 [Anchor18.shrink](Strip/Anchor18.lean) 以 13 行替换 15 行，高度减少 $15-13=2$，指定格减少 $12(15-13)=24$。取奇数 $m\ge127$。[Plateau.step](Strip/Plateau.lean) 给出 $H_3(m+2)\ge H_3(m)+24$。另一方向取高度 $m+2$ 的最优棋盘，分两种情形。
 
@@ -104,7 +108,7 @@ $$
 
 结合下界，奇高 $m\ge23$ 只剩 $E(m)\in\{0,1,2\}$。对 $m\ge127$ 的奇高，$E(m)=E(127)$，因此只剩三条可能的直线。窗口还原程序 [cross_audit.py](witness/cross_audit.py) 在没有预设两角下限的情况下复核了 13 无解、14 有局部解。删去跨越条件，预算 13 已有实际费用 12 的局部解。局部模型只用于检验约束强度。
 
-## 4. 逐高度清单
+## 4. 从原 38 个高度缩减到 51 项
 
 [HeightLedger.certified](Strip/HeightLedger.lean) 对 38 个高度证明区间 $[12m-7,12m-4]$ 为空。这是实质的上界证书。[HeightLedger.complete](Strip/HeightLedger.lean) 证明其余较短的检验全部为真，当且仅当原 38 个完整检验全部为真。这条等价本身不决定任一尚未排除的权重。
 
@@ -130,6 +134,67 @@ $$
 原有 $38\cdot6=228$ 项，直接排除 $38\cdot4=152$ 项。余下 $228-152=76$ 项中有 $28+23=51$ 项需要直接证书，另有 $76-51=25$ 项只需引用 127 的相应证书。奇高 77 到 95 的十项都能转移，结论仍取决于 127 的上界。全部 51 个直接检验涉及 28 个不同高度，详见[逐行 CSV](../outputs/odd-18-coverage-2026-12-29.csv)。举例，23 行目标 $12\cdot23-10=266$，尚需排除 267、268。127 行目标 $12\cdot127-10=1514$，尚需排除 1515、1516。
 
 [BoardCheck](Strip/BoardCheck.lean) 的通用检验器从定义枚举棋盘。18 列、23 行已有 $18\cdot23=414$ 个内部格，每格有空白和四种指定色，未剪枝的输入空间为 $5^{414}$。因此这份清单适合分项构造反证，直接暴力求值不现实。外部程序的摘要记录并未提供每个状态、每条转移及覆盖性证明。已有运行记录和端点数量不作为这些检验的证明。
+
+### 加强上界所用的端部估计
+
+[EndTen](Strip/EndTen.lean)、[EndTenGrid](Strip/EndTenGrid.lean)、[EndTenBudget](Strip/EndTenBudget.lean) 和 [ModSeventeen](Strip/ModSeventeen.lean) 沿用本项目已有的十行端部分析和模三势能证明。本版补充了适用于新八行估计的不等式，并让这四个模块直接使用上文的棋盘替换证明。这里计算的是 [RowLedger](Strip/RowLedger.lean) 的原始行费用，与上一节中央跨越论证中重新分配的单位分开。
+
+对一个端部，若前八行费用至少为 8，取八行。否则若前十行费用至少为 9，取十行。剩下情形前八行至多为 7，前十行至多为 8。若前八行费用为 6，由旧的角部结论可知第一行至少为 6。若是 7，第九、第十行合计至多为 1，[EndTenGrid.first](Strip/EndTenGrid.lean) 给出相同结论。令截取的行数为 $a$，费用为 $u$，每端都可选到下表的一行。
+
+| $a$ | $u$ 下限 | $10u-3a$ 下限 | $4u-a$ 下限 |
+|---:|---:|---:|---:|
+| 1 | 6 | $60-3=57$ | $24-1=23$ |
+| 8 | 8 | $80-24=56$ | $32-8=24$ |
+| 10 | 9 | $90-30=60$ | $36-10=26$ |
+
+另一个端部记为 $b,v$。因为 $a+b\le20<23$，两段不重叠。中段长度 $n=m-a-b$，费用 $D=32-3e-u-v$。
+
+### 递推的充分起点从 127 降到 121
+
+若中段没有 17 个连续零费用行，[ModSeventeen.lengthBound](Strip/ModSeventeen.lean) 对已经读取的费用按模三余数分类。读入费用 $c$ 之前余数为 $r$，势函数 $G(D)=4D+7\lfloor D/3\rfloor$ 的增量为 $4c+7\lfloor(r+c)/3\rfloor$。从初始势能 16 出发，对各个允许的转移求和得到
+
+$$
+n\le16+19\lfloor D/3\rfloor+4(D\bmod3)=16+4D+7\lfloor D/3\rfloor.
+$$
+
+因 $u+v\ge12$，有 $D+3e\le20$，所以 $\lfloor D/3\rfloor\le6-e$。两端满足 $4u-a\ge23$ 和 $4v-b\ge23$，故
+
+$$
+\begin{aligned}
+m&=n+a+b\\
+ &\le16+4(32-3e)+7(6-e)-(4u-a)-(4v-b)\\
+ &\le16+128-12e+42-7e-46=140-19e.
+\end{aligned}
+$$
+
+当 $e\ge1$ 时，右端至多为 121。因而 $m>121$ 的超界棋盘一定能缩短。[SharpLedger.recurrence](Strip/SharpLedger.lean) 将第 2 节的两种情形原样用于 $m\ge121$ 的奇数，得到 $H_3(m+2,18)=H_3(m,18)+24$。该界是充分条件，未证明为最早起点。清单仍选择 127，便于逐项与原清单对照。
+
+### 三个新禁形与 41 项的等价检验
+
+[FeeGrid.safe](Strip/FeeGrid.lean) 在九个原有禁形之外，排除了逐行费用序列 000101010100、000100110100、00001100011 及其逆序。数字表示该行的精确费用。窗口边缘的相邻行保持开放。凡使用一行没有水平树边这一约束，都由上下邻行费用为零推出。每个命题都单独在 Lean 内核检查。
+
+如果没有连续八个零费用行，[WordBound.okSharp](Strip/WordBound.lean) 的 91 个状态给出 $3n\le10D+21$。具体地，从右往左读，当前状态保留已读部分的一个前缀和势能 $p$。在左侧加入费用 $c$，若未触发禁形，就选取后继前缀及势能 $p'$ 满足 $3+p'\le p+10c$。费用至少为 3 的转移可回到初始态，因为 $3+21\le10\cdot3$。沿 $n$ 行相加，初始势能为 21，终止势能非负，得到所需不等式。
+
+[fee_audit.py](witness/fee_audit.py) 独立核对 91 个状态和 342 条允许转移。仅对这个费用词集合，周期重复 0000000102 给出每 3 单位对应 10 行，七个连续零给出零费用时长度至少可达 7。因此线性估计的斜率 $10/3$ 和常数 7 在这个词集合上均不能缩小。此处未声称两个示例词均能出现在真实棋盘。
+
+于是
+
+$$
+\begin{aligned}
+3m&=3n+3a+3b\\
+&\le10(32-3e)+21-(10u-3a)-(10v-3b)\\
+&\le320-30e+21-112=229-30e.
+\end{aligned}
+$$
+
+所以 $3m+30e>229$ 就能插入两行，每次插入左边增加 6，超额保持不变。每个这样的早期权重可转移至 127。[SharpLedger.complete](Strip/SharpLedger.lean) 证明下表的 41 项全部为真与原始 38 个高度的完整上界等价。
+
+| $e$ | 最后一个需直接检查的早期奇高 | 早期项数 | 另验 127 | 共计 |
+|---:|---:|---:|---:|---:|
+| 1 | $3m\le199$，最大奇数 65 | $(65-23)/2+1=22$ | 1 | 23 |
+| 2 | $3m\le169$，最大奇数 55 | $(55-23)/2+1=17$ | 1 | 18 |
+
+直接项共 $23+18=41$，涉及 $22+1=23$ 个高度。可转移的项数为 $228-152-41=35$。奇高 67 至 95 的两档都已转移，其余转移来自 57 至 65 的第二档。见[加强清单](../outputs/odd-18-sharp-2026-12-29.csv)。
 
 ### 两个剩余权重需要什么证据
 
@@ -160,6 +225,8 @@ $r=1,0,2$ 分别对应奇高模六余数 $1,3,5$，给出 $-2,-36,26$。若 $R(m
 
 目前 $H_3(23)\le268$ 只能给出 $R(23)\le3(268-244)-46=26$。它仍允许与模六余数 5 的候选值相等，因此无法单靠当前上界把起点定在 25。若先排除 23 行的 268 这一项，则 $R(23)\le3(267-244)-46=23<26$，在后续余数 5 的值确认为 26 后就足以排除所有更早起点。这项推论不要求先排除 23 行的 267。
 
+**三色部分只需 40 项的充分条件。** [SharpLedger.tail](Strip/SharpLedger.lean) 证明去掉高度 23 的两项以后，$41-2=39$ 项与三色公式从 25 起成立等价。再单独排除 23 行的 268，得到 $39+1=40$ 项。假定二色条件也成立，则 $H_2(29)=34\cdot9+2+2=310$，所以 $H_3(23)+H_2(29)\le267+310=577$。已有下界 $H_3(29)+H_2(23)\ge338+244=582$。相减得到 $\Delta(29)-\Delta(23)\ge582-577=5>4$。[PeriodForty.profile](Strip/PeriodForty.lean) 由此排除更早起点。[SharpLedger.periods](Strip/SharpLedger.lean) 将这 40 项和二色上界作为显式前提。它是充分条件，没有断言这 40 项全是必要的。
+
 **只检验差值。** [GapAnchor.periods](Strip/GapAnchor.lean) 不要求两条个别极值公式。由已证的 $H_2(3q)=34q+2$ 可知，在奇数倍三高度 $m\ge25$，
 
 $$
@@ -175,7 +242,7 @@ $$
 3. 检查 $25,27,\ldots,79$ 共 $(79-25)/2+1=28$ 个起始高度的六行差分等于 4。最大右端为 $79+6=85$。
 4. 从 81 起只检查二色的模六余数 1、5。上限由 [Residues](Strip/Residues.lean) 和 [GapTest](Strip/GapTest.lean) 给定的有限窗口决定。在窗口之后，两个待比较的余项可同时折回同一周期内。这个窗口仍然大，有限性不意味着已经完成枚举。
 
-这条路线中的 28 个差分与第 4 节中三色上界的 28 个高度含义不同，不能互换。
+这条路线中的 28 个差分与第 4 节中第一版三色上界的 28 个高度含义不同，不能互换。
 
 ## 6. 文献边界与核验方法
 
@@ -186,12 +253,13 @@ $$
 - [Felsner 与 Knauer](https://arxiv.org/abs/0811.1541) 讨论逐坐标最小值、最大值封闭的格结构。本文只把这种方法应用于特定的离散合法性条件。
 - [Goto 与 Kobayashi, Theorem 1.1](https://arxiv.org/pdf/2109.14108) 给出网格连通支配数。宽 18 且 $m\ge23$ 时，余数乘积为零，修正项为 $18/3=6$，故 $\gamma_c=6m+6$。结合临界树可得到一般上界 $12m-6$。具体地，临界树 $T$ 支配所有指定格，未支配格至多为自由格中树外的数量。只要仍有未支配格，就沿至树的最短路找一个距离 2 的点，把中间邻点加入当前连通集。每次至少消去一个未支配格，故最终连通支配集的大小不超过 $18m-p$，于是 $6m+6\le18m-p$。这一数值上界已有文献途径。本分支另有独立的 Lean 计数证明，三色的更强界还用到了单点释放。
 
-检索范围包括中英文网格预着色延拓、极小不可延拓配置、固定宽度余项、连通支配、离散高度函数。未找到同一框色和预算定义下，保留变化列的 14 到 12 步替换、127 行递推、中央跨越的十一行窗口与本题完整周期结论的直接出处。检索结果不构成优先权证明。
+检索范围包括中英文网格预着色延拓、极小不可延拓配置、固定宽度余项、连通支配、离散高度函数。未找到同一框色和预算定义下，保留变化列的 14 到 12 步替换、121 行递推、中央跨越的十一行窗口与本题完整周期结论的直接出处。检索结果不构成优先权证明。
 
 ### 核验记录
 
-- [内核报告](../outputs/odd-formal-darwin-2026-12-29-anchor18-r4.json) 保留各模块及构建脚本摘要、实际使用的 Lean 版本、每条声明的公理依赖。用下方命令从头构建，或添加 `--audit-only` 仅比对源码摘要。后者不执行内核检查。
+- [内核报告](../outputs/odd-formal-darwin-2026-12-29-anchor18-r5.json) 保留各模块及构建脚本摘要、实际使用的 Lean 版本、每条声明的公理依赖。用下方命令从头构建，或添加 `--audit-only` 仅比对源码摘要。后者不执行内核检查。
 - [独立复核记录](../outputs/odd-18-local-audits-2026-12-29.json) 保留缩短表的路径统计、清单分项、局部正例、负例和脚本摘要。两个局部检查共享计费函数与求解器，使用不同的约束范围。不同求解器版本可以给出不同的可满足样例。
+- [费用与清单复核记录](../outputs/odd-18-fee-audits-2026-12-29.json) 包括加强证明及检查程序的摘要。费用表的 193 个变异均被拒绝，覆盖每个势能值的可行单步改动、每个禁形的替换和斜率改动。
 
 ### 复核命令
 
@@ -201,6 +269,8 @@ $$
 python3 -B -O formal/witness/short_word.py --check
 python3 -B -O formal/witness/short_audit.py
 python3 -B -O formal/witness/height_audit.py
+python3 -B -O formal/witness/fee_audit.py
+python3 -B -O formal/witness/sharp_audit.py
 python3 -B -O formal/witness/six_audit.py
 python3 -B -O formal/witness/cross_audit.py
 python3 -B -O formal/witness/board_check.py
@@ -209,4 +279,4 @@ python3 -B -O formal/witness/negative.py
 python3 -B -O formal/witness/window_negative.py
 ```
 
-校验脚本从空目录重编译，按依赖关系并发调度，只有所有直接依赖成功后才允许编译该模块。根模块导入全部数学证明。八个审计模块分别导入根模块，按序号模八分配 884 条公理查询。脚本同时核对源文件、导入顺序、清单的唯一性与每条声明的实际输出。源码检查、局部表的 Python 重放和 Lean 内核验证分别记录。任何外部求解器未经重建的结论都不进入证明链。
+校验脚本从空目录重编译，按依赖关系并发调度，只有所有直接依赖成功后才允许编译该模块。根模块导入全部数学证明。八个审计模块分别导入根模块，按序号模八分配 911 条公理查询。脚本同时核对源文件、导入顺序、清单的唯一性与每条声明的实际输出。源码检查、局部表的 Python 重放和 Lean 内核验证分别记录。任何外部求解器未经重建的结论都不进入证明链。

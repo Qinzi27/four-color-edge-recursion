@@ -8,7 +8,7 @@ A rectangular grid is surrounded by one frame of colour 2 (index 1 in Lean’s z
 
 [Boundary proof and rate reduction](docs/BOUNDARY-2026-12-28.md) · [Six families and three-colour rates verified at fc40740](https://github.com/Qinzi27/four-color-edge-recursion/actions/runs/52279297939) · [Report for that commit](outputs/odd-formal-kernel-2026-12-28-r6.json)
 
-The earlier report covers 40 modules, 160 declaration checks and 45 digests. The [current macOS kernel report](outputs/odd-formal-darwin-2026-12-29-anchor18-r4.json) records 188 modules, 884 declarations and 193 source digests. Compare its digests with the output of the source audit for the checkout under review.
+The earlier report covers 40 modules, 160 declaration checks and 45 digests. The [current macOS kernel report](outputs/odd-formal-darwin-2026-12-29-anchor18-r5.json) records 194 modules, 911 declarations and 199 source digests. Compare its digests with the output of the source audit for the checkout under review. [The preceding 188-module build at 6ef3afc](https://github.com/Qinzi27/four-color-edge-recursion/actions/runs/52511419358) verifies the previous 51-case reduction. The 41-case result below uses the newer sources.
 
 ## Odd-height bound at every width
 
@@ -53,19 +53,19 @@ $$
 
 For an audit of this checkout use the run at its exact commit in [build history](https://github.com/Qinzi27/four-color-edge-recursion/actions/workflows/framed-strip-lean.yml?query=branch%3Aformal%2Flean422-anchor18-20261229). The verification script checks each public declaration's transitive axiom dependencies.
 
-### The three-colour recurrence from height 127
+### The three-colour recurrence from height 121
 
-[Proof and audit boundaries · 中文推导](formal/ANCHOR18.md) · [38-height ledger](formal/Strip/HeightLedger.lean) · [Counts by height](outputs/odd-18-coverage-2026-12-29.csv) · [Local checks](outputs/odd-18-local-audits-2026-12-29.json)
+[Proof and audit boundaries · 中文推导](formal/ANCHOR18.md) · [Refined 38-height ledger](formal/Strip/SharpLedger.lean) · [Counts by height](outputs/odd-18-sharp-2026-12-29.csv) · [Local checks](outputs/odd-18-local-audits-2026-12-29.json)
 
-Write $E(m)=H_3(m,18)+10-12m$. For odd $m\ge23$, $0\le E(m)\le2$. It is nondecreasing from height 77 and constant from 127. In particular, **for every odd $m\ge127$**,
+Write $E(m)=H_3(m,18)+10-12m$. For odd $m\ge23$, $0\le E(m)\le2$. It is nondecreasing from height 77 and constant from 121. In particular, **for every odd $m\ge121$**,
 
 $$
 H_3(m+2,18)=H_3(m,18)+24.
 $$
 
-[Anchor18](formal/Strip/Anchor18.lean) proves this from the grid. The proof replaces 15 interior rows by 13 while preserving the actual terminal colours and every necessary single-pin release. [The insertion argument](formal/PLATEAU18.md) supplies the reverse inequality. The sufficient threshold 127 need not be optimal.
+[SharpLedger.recurrence](formal/Strip/SharpLedger.lean) proves this from the grid. The proof replaces 15 interior rows by 13 while preserving the actual terminal colours and every necessary single-pin release. [The insertion argument](formal/PLATEAU18.md) supplies the reverse inequality. The sufficient threshold 121 need not be optimal.
 
-The formula $H_3(m,18)=12m-10$ for all odd $m\ge23$ is equivalent to the original 38 checks, with no further geometric premise. [CrossCap](formal/Strip/CrossCap.lean) excludes 152 of the 228 candidate weights by proving $H_3(m,18)\le12m-8$ for every $m\ge23$. At a total fee at most 23 the tree must cross the central cut in the first or last eight rows. The eleven-row region at that end would then require at least 14 units while at most 13 are available. Of the remaining 76 weights, 25 reduce to checks at height 127. **Direct exclusions of 51 weights at 28 heights remain open.** The period claim also requires two-colour evidence on the individual-formula route. [GapAnchor.periods](formal/Strip/GapAnchor.lean) gives an alternative exact criterion allowing errors to cancel.
+The formula $H_3(m,18)=12m-10$ for all odd $m\ge23$ is equivalent to the original 38 checks, with no further geometric premise. [CrossCap](formal/Strip/CrossCap.lean) excludes 152 of the 228 candidate weights by proving $H_3(m,18)\le12m-8$ for every $m\ge23$. At a total fee at most 23 the tree must cross the central cut in the first or last eight rows. The eleven-row region at that end would then require at least 14 units while at most 13 are available. Of the remaining 76 weights, 35 reduce to checks at height 127. **The exact three-colour formula still needs 41 exclusions at 23 heights.** The period route can drop weight 267 at height 23. [SharpLedger.periods](formal/Strip/SharpLedger.lean) requires 40 three-colour exclusions and the separate two-colour tests. Neither set of inputs is certified in full. [GapAnchor.periods](formal/Strip/GapAnchor.lean) gives an alternative exact criterion allowing errors to cancel.
 
 ### Exact onset and gap tests at width 18
 
@@ -128,6 +128,8 @@ git rev-parse HEAD
 python3 -B -O formal/witness/short_word.py --check
 python3 -B -O formal/witness/short_audit.py
 python3 -B -O formal/witness/height_audit.py
+python3 -B -O formal/witness/fee_audit.py
+python3 -B -O formal/witness/sharp_audit.py
 python3 -B -O formal/witness/replay.py
 python3 -B -O formal/witness/three.py
 python3 -B -O formal/witness/fixed.py
@@ -144,7 +146,7 @@ python3 -B formal/witness/negative.py
 python3 -B formal/witness/window_negative.py
 ```
 
-With an explicit compiler, pass `--lean /path/to/lean` to each of the last six commands. The checker builds 188 modules in a new directory, treats warnings as errors and checks all 884 entries of [the declaration list](formal/check.py) in eight audit modules. Only subsets of `propext`, `Classical.choice` and `Quot.sound` are accepted. Check the exact commit and the `"kernel": "pass"` output of its successful run. The separate negative test compiles the original fragment and demands rejection of a changed colour and an incorrect count at the expected proof lines. The additional local window test exercises five invalid traces and three weakened statements admitting local models. The negative-control script also compiles the six-row splice counterexample and audits its four declarations separately. The source screen alone always reports `"kernel": "not_run"`.
+With an explicit compiler, pass `--lean /path/to/lean` to each of the last six commands. The checker builds 194 modules in a new directory, treats warnings as errors and checks all 911 entries of [the declaration list](formal/check.py) in eight audit modules. Only subsets of `propext`, `Classical.choice` and `Quot.sound` are accepted. Check the exact commit and the `"kernel": "pass"` output of its successful run. The separate negative test compiles the original fragment and demands rejection of a changed colour and an incorrect count at the expected proof lines. The additional local window test exercises five invalid traces and three weakened statements admitting local models. The negative-control script also compiles the six-row splice counterexample and audits its four declarations separately. The source screen alone always reports `"kernel": "not_run"`.
 
 The [archive hashes](formal/witness/PLAN.md) and all finite inputs needed for replay are included. To explore an individual cell, open `docs/WideProof.html` locally after cloning or downloading the source archive. No server is needed.
 
@@ -154,6 +156,6 @@ The [archive hashes](formal/witness/PLAN.md) and all finite inputs needed for re
 
 25 项固定目标和六族重复板给出全部奇数高度下界。[边界计数和增长率](docs/BOUNDARY-2026-12-28.md)从逐点释放出发，得到通用上界、三行十八列精确值、两种宽度的三色增长率，以及差值周期与二色上界的等价条件。十五列的新证明已从原始格图推出奇高 $m\ge7$ 时 $H_2\le9m+2$，以及差值斜率为一、余项最终周期。十八列现已证明[两个余项的峰值可以在有限范围内取得](formal/FINITE18.md)，并给出直接基于原始棋盘的检验条件。最小正偶周期 6 和最早奇起点 25 的推论仍需通过这两组检验，或提交等价的两张局部势表。独立分支只含核验材料，须按具体提交查看构建结果。
 
-[十八列的无条件递推和上界清单](formal/ANCHOR18.md)给出 $H_3(m+2,18)=H_3(m,18)+24$，对全部奇数 $m\ge127$ 成立。原先的大高度追加检验已消去。38 个高度全部排除了最大的三种候选权重，剩余 68 个直接检验分布在 28 个高度。最小周期 6、最早起点 25 的完整无条件证明仍未完成。
+[十八列的无条件递推和上界清单](formal/ANCHOR18.md)给出 $H_3(m+2,18)=H_3(m,18)+24$，对全部奇数 $m\ge121$ 成立。原先的大高度追加检验已消去。38 个高度各排除了最高四档，余下 76 项中有 35 项可转移到高度 127。三色完整公式还需 23 个高度的 41 项直接检验。只证周期与起点可减少到 40 项，并需另证二色上界。最小周期 6、最早起点 25 的完整无条件证明仍未完成。
 
 AI assistance was used for mathematical exploration, writing, proof translation and testing. The proof terms, finite checkers and remaining hypotheses are provided for independent review.
