@@ -68,6 +68,18 @@ import Strip.Sieve
 import Strip.Interior
 import Strip.Fifteen
 import Strip.TailCut
+import Strip.SideFence
+import Strip.DenseIndex
+import Strip.StateSize
+import Strip.CodeBook
+import Strip.Exchange
+import Strip.SmallKey
+import Strip.DenseCut
+import Strip.Peak
+import Strip.LocalPath
+import Strip.PathCap
+import Strip.PathComplete
+import Strip.FiniteTail
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -499,3 +511,52 @@ import Strip.TailCut
 #print axioms Strip.TailCut.exceptional
 #print axioms Strip.TailCut.profile
 #print axioms Strip.TailCut.periods
+#print axioms Strip.SideFence.exclude
+#print axioms Strip.SideFence.clear
+#print axioms Strip.SideFence.step
+#print axioms Strip.DenseIndex.dense
+#print axioms Strip.StateSize.splitCount
+#print axioms Strip.StateSize.rowCount
+#print axioms Strip.StateSize.rows
+#print axioms Strip.CodeBook.product
+#print axioms Strip.CodeBook.pairs
+#print axioms Strip.CodeBook.indexed
+#print axioms Strip.Exchange.join
+#print axioms Strip.Exchange.fits
+#print axioms Strip.Exchange.mark
+#print axioms Strip.Exchange.disjoint
+#print axioms Strip.Exchange.hybrid
+#print axioms Strip.SmallKey.keys
+#print axioms Strip.DenseCut.extend
+#print axioms Strip.DenseCut.split
+#print axioms Strip.Peak.codeCount
+#print axioms Strip.Peak.bounded
+#print axioms Strip.Peak.density
+#print axioms Strip.Peak.balance
+#print axioms Strip.Peak.peak
+#print axioms Strip.LocalPath.cross
+#print axioms Strip.LocalPath.build
+#print axioms Strip.LocalPath.Path.front
+#print axioms Strip.LocalPath.Path.back
+#print axioms Strip.LocalPath.Path.split
+#print axioms Strip.LocalPath.sound
+#print axioms Strip.LocalPath.exact_iff
+#print axioms Strip.PathCap.follow
+#print axioms Strip.PathCap.bound
+#print axioms Strip.PathCap.two
+#print axioms Strip.PathCap.three
+#print axioms Strip.PathComplete.complete
+#print axioms Strip.PathComplete.criterion
+#print axioms Strip.PathComplete.two_iff
+#print axioms Strip.PathComplete.three_iff
+#print axioms Strip.FiniteTail.reduction
+#print axioms Strip.FiniteTail.sharp
+#print axioms Strip.FiniteTail.finite_iff
+#print axioms Strip.FiniteTail.localTest
+#print axioms Strip.FiniteTail.tables_iff
+#print axioms Strip.FiniteTail.fromScans
+#print axioms Strip.FiniteTail.exact
+#print axioms Strip.FiniteTail.exceptional
+#print axioms Strip.FiniteTail.profile
+#print axioms Strip.FiniteTail.periods
+#print axioms Strip.FiniteTail.viaTables

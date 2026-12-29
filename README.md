@@ -68,6 +68,12 @@ H_2(m,18)=34q+2+2[r=2],\qquad H_3(m,18)=12m-10.
 $$
 Thus $R(m)=3\Delta(m)-2m$ takes values $-2,-36,26$ for residues $1,3,5$ modulo six. Any positive even period $t$ must satisfy $3\mid 2t$, hence $6\mid t$. The three-colour conclusion already holds at 23 under the same hypotheses. The certified lower bound $H_2(23,18)\ge244$ gives $R(23)\le3(266-244)-46=20$. For every positive multiple $t$ of six, $R(23+t)=26$. This excludes every odd starting height below 25 even for larger periods. Heights are measured in rows.
 
+### Finite bounds for counterexamples
+
+[The new proof and its limitations](formal/FINITE18.md) start with the original grid. Put $M=5^{18}3^{813}$. In each odd residue class modulo six, the largest value of $3H_2-34m$ from height 25 occurs at some $m<126M+582$. For $H_3-12m$ from 23 the bound is $m<42M+186$. [Peak.peak](formal/Strip/Peak.lean) proves both results unconditionally.
+
+[FiniteTail](formal/Strip/FiniteTail.lean) proves the two optimum formulas above equivalent to bounded checks on actual maxima and also to existence of local potentials for an [exact two-sided row relation](formal/Strip/LocalPath.lean). This removes the need to assume the coverage of an unspecified scan in the new route. The cutoffs have 403 digits. The finite checks remain open in Lean, as does construction of the two tables. [A separate example](formal/witness/SeamFailure.lean) shows why the compressed cut must handle releases in the seam itself.
+
 ### Proof route
 
 1. [Core](formal/Strip/Core.lean), [Tight](formal/Strip/Tight.lean), [Connected](formal/Strip/Connected.lean) and [Acyclic](formal/Strip/Acyclic.lean) extract a critical tree from a minimal conflict with more than two pins. [Incidence](formal/Strip/Incidence.lean) proves $C=2mn+2-3p$ and $3H_j+2\le2mn$ when both dimensions are at least four.
@@ -114,7 +120,7 @@ python3 -B formal/witness/negative.py
 python3 -B formal/witness/window_negative.py
 ```
 
-With an explicit compiler, pass `--lean /path/to/lean` to each of the last three commands. The checker builds 93 modules in a new directory, treats warnings as errors and checks all 429 entries of [the declaration list](formal/Strip.lean). Only subsets of `propext`, `Classical.choice` and `Quot.sound` are accepted. Check the exact commit and the `"kernel": "pass"` output of its successful run. The separate negative test compiles the original fragment and demands rejection of a changed colour and an incorrect count at the expected proof lines. The additional local window test exercises five invalid traces and three weakened statements admitting local models. The source screen alone always reports `"kernel": "not_run"`.
+With an explicit compiler, pass `--lean /path/to/lean` to each of the last three commands. The checker builds 105 modules in a new directory, treats warnings as errors and checks all 478 entries of [the declaration list](formal/Strip.lean). Only subsets of `propext`, `Classical.choice` and `Quot.sound` are accepted. Check the exact commit and the `"kernel": "pass"` output of its successful run. The separate negative test compiles the original fragment and demands rejection of a changed colour and an incorrect count at the expected proof lines. The additional local window test exercises five invalid traces and three weakened statements admitting local models. The negative-control script also compiles the six-row splice counterexample and audits its four declarations separately. The source screen alone always reports `"kernel": "not_run"`.
 
 The [archive hashes](formal/witness/PLAN.md) and all finite inputs needed for replay are included. To explore an individual cell, open `docs/WideProof.html` locally after cloning or downloading the source archive. No server is needed.
 
@@ -122,6 +128,6 @@ The [archive hashes](formal/witness/PLAN.md) and all finite inputs needed for re
 
 先读[数学定义和一般证明](docs/FORMAL-2026-12-28.md)，再看[十五、十八列逐格证书](docs/WIDE_CERTIFICATES-2026-12-28.md)。查看器下载后可离线使用。颜色预算只约束指定格，补全仍用全部四色，边框不计入极值。
 
-25 项固定目标和六族重复板给出全部奇数高度下界。[边界计数和增长率](docs/BOUNDARY-2026-12-28.md)从逐点释放出发，得到通用上界、三行十八列精确值、两种宽度的三色增长率，以及差值周期与二色上界的等价条件。十五列的新证明已从原始格图推出奇高 $m\ge7$ 时 $H_2\le9m+2$，以及差值斜率为一、余项最终周期。十八列最小正偶周期 6 和最早奇起点 25 的 Lean 证明仍以两项扫描及其覆盖为条件。独立分支只含核验材料，须按具体提交查看构建结果。
+25 项固定目标和六族重复板给出全部奇数高度下界。[边界计数和增长率](docs/BOUNDARY-2026-12-28.md)从逐点释放出发，得到通用上界、三行十八列精确值、两种宽度的三色增长率，以及差值周期与二色上界的等价条件。十五列的新证明已从原始格图推出奇高 $m\ge7$ 时 $H_2\le9m+2$，以及差值斜率为一、余项最终周期。十八列现已证明[两个余项的峰值可以在有限范围内取得](formal/FINITE18.md)，并给出直接基于原始棋盘的检验条件。最小正偶周期 6 和最早奇起点 25 的推论仍需通过这两组检验，或提交等价的两张局部势表。独立分支只含核验材料，须按具体提交查看构建结果。
 
 AI assistance was used for mathematical exploration, writing, proof translation and testing. The proof terms, finite checkers and remaining hypotheses are provided for independent review.

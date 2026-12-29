@@ -2,9 +2,12 @@
 
 With --dry-run, inspect the two source mutations and their target goals only.
 A full run requires a successful baseline and two specific false decisions.
+Also verify a six-row counterexample on an actual grid in a full run.
 No archived proof source or previous compilation product is modified.
 """
 import argparse
+from hashlib import sha256
+import sys
 import os
 from pathlib import Path
 import re
@@ -82,6 +85,64 @@ def rejected(proc, filename, line):
                           text, re.I))
 
 
+def seam_example(exe, work, env):
+    """Check a real counterexample to dropping the seam-release information.
+
+    Grid and ThreeRows were just rebuilt. Reuse those two fresh objects and
+    build the remaining dependencies using the main checker's import order.
+    Keep the example outside the upper-bound proof and audit it separately.
+    """
+    sys.path.insert(0, str(ROOT))
+    from check import DEPENDENCIES, FORBIDDEN, STANDARD, screen
+
+    completed = {"Std", "Lean", "Strip.Grid", "Strip.ThreeRows"}
+
+    def compile_file(name, source):
+        """Require a successful warning-free build from the supplied bytes."""
+        path = name.replace(".", "/")
+        (work / (path+".lean")).write_text(source, encoding="utf-8")
+        proc = subprocess.run([exe, "-s", "65536", "-DwarningAsError=true",
+                               "-o", path+".olean", path+".lean"], cwd=work, env=env,
+                              timeout=TIMEOUT, text=True, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT)
+        if proc.returncode or "sorry" in proc.stdout or not (work/(path+".olean")).is_file():
+            raise ValueError(name+" build failed\n"+proc.stdout[:3000])
+        return proc.stdout
+
+    def need(name):
+        """Follow the allowlisted graph without reading any input build products."""
+        if name in completed:
+            return
+        for dep in DEPENDENCIES[name]:
+            need(dep)
+        src = (ROOT / (name.replace(".", "/")+".lean")).read_text(encoding="utf-8")
+        screen(name, src)
+        compile_file(name, src)
+        completed.add(name)
+
+    imports = ["Strip.Exchange", "Strip.Fixed"]
+    for name in imports:
+        need(name)
+    example = Path(__file__).with_name("SeamFailure.lean").read_bytes()
+    source = example.decode("utf-8")
+    require(not FORBIDDEN.search(source), "forbidden construct in example")
+    require(re.findall(r"(?m)^import (.*)$", source) == imports, "example imports")
+    require("#print" not in source, "unexpected example queries")
+    names = ["Strip.SeamFailure."+s for s in ("minimal", "same", "failure", "counterexample")]
+    out = compile_file("Strip.SeamFailure", source+"\n"+"".join("#print axioms "+s+"\n" for s in names))
+    for name in names:
+        key = re.escape("'"+name+"'")
+        found = re.search(key+r" depends on axioms:\s*\[([^\]]*)\]", out)
+        if found:
+            deps = {s.strip() for s in found.group(1).split(",") if s.strip()}
+        else:
+            require(re.search(key+r" does not depend on any axioms", out), name+" missing")
+            deps = set()
+        require(deps <= STANDARD, name+" has nonstandard dependencies")
+        print(name, sorted(deps), flush=True)
+    print("SeamFailure.lean verified", sha256(example).hexdigest(), flush=True)
+
+
 def run(compiler, baseline, edits):
     exe = shutil.which(compiler)
     require(exe, 'Lean 4.22.0 is required')
@@ -115,6 +176,7 @@ def run(compiler, baseline, edits):
                 raise ValueError(f'{filename}: inconclusive, expected rejection line {expected}')
             status = 'compiled' if expected is None else f'false decision rejected on line {expected}'
             print(filename, status, flush=True)
+        seam_example(exe, work, env)
 
 
 if __name__ == '__main__':
