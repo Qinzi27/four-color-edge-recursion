@@ -12,7 +12,7 @@ needed by the counting argument. Both intervals below are zero-based.
 namespace Strip.PackRows
 open Grid CornerGrid PackWindow
 
-private theorem verified : PackBill.Test := by
+theorem verified : PackBill.Test := by
   intro a b x d e h low
   exact ⟨north _ _ _ _ _ h low,reflect north _ _ _ _ _ h low⟩
 

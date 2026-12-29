@@ -34,9 +34,12 @@ PackTile PackFees PackWindowDefs PackWindow PackLedger PackSum PackLowCost
 PackFinite PackBill PackRange PackMirror PackNorth PackRows
 CapDouble Ten Cap25 SeventyThree PackLimit LocalObstruction Period18 Start18
 WholeProjection Review Early18 Balanced Bridge31 BridgeDB BranchLabel MiddleColumns
-ColumnParity GlobalUpper Final18 KDenial Verified18
+ColumnParity GlobalUpper
+PinCuts ThinEnd CapGap HalfEnd HalfPaid HalfDown FirstCharge Block29 ShortCap SixtyEight
+Final18 KDenial Verified18
 """.split()
-QUERIES = ["Strip.Verified18.results", "Strip.Review.results", "Strip.Final18.list", "Strip.Start18.inventory", "Strip.SeventyThree.inventory",
+QUERIES = ["Strip.Verified18.results", "Strip.Review.results", "Strip.Final18.list", "Strip.Start18.inventory", "Strip.SeventyThree.inventory", "Strip.SixtyEight.inventory",
+           "Strip.HalfEnd.down", "Strip.FirstCharge.cut", "Strip.ShortCap.piece",
            "Strip.PackLimit.inventory", "Strip.PackLimit.intervals", "Strip.PackLimit.budget",
            "Strip.WholeProjection.all38", "Strip.WholeBudget.Bounds.reject",
            "Strip.LocalObstruction.accepted", "Strip.LocalObstruction.fees"]
@@ -63,7 +66,7 @@ def inputs():
             base.screen(key, text)
         paths[key] = (file, data)
         hashes[path.relative_to(HERE.parent).as_posix()] = base.digest(data)
-    for p in (Path(__file__), HERE/"generate.py", HERE/"Inspect.lean",
+    for p in (Path(__file__), HERE/"generate.py", HERE/"generate_cap.py", HERE/"Inspect.lean",
               HERE/"InspectBridge.lean", HERE/"bridge31.lrat.gz", HERE/"whole/rup.cpp"):
         hashes[p.relative_to(HERE.parent).as_posix()] = base.digest(p.read_bytes())
     return paths, hashes
@@ -182,8 +185,8 @@ example : 3 ≤ Strip.LocalNine.charge false false false false false
     return dict(axioms=deps, initial=inspected, bridge=paired,
                 controls=["BadFee", "NoCuts", "MissingBridgeConclusion"],
                 kernel="pass", modules=len(paths), sha256=hashes,
-                scope="Least eventual shift 6. All 38 tests. Least odd onset in [17,67]. "
-                      "Onset 25 remains equivalent to eleven two-colour comparisons.")
+                scope="Least eventual shift 6. All 38 tests. Least odd onset in [17,61]. "
+                      "Onset 25 remains equivalent to nine two-colour comparisons.")
 
 
 def main():

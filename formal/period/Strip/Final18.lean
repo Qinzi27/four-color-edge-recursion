@@ -1,11 +1,14 @@
 import Strip.Early18
 import Strip.Review
 import Strip.GlobalUpper
+import Strip.HalfDown
+import Strip.FirstCharge
+import Strip.SixtyEight
 
 /-!
 # Reduction to two colours alone
 The finite denial determines the entire three-colour tail at once.
-For the onset it leaves a test on ten two-colour increments and the
+For the onset it leaves a test on eight two-colour increments and the
 preceding failure. No assertion of a fixed common intercept is needed.
 -/
 namespace Strip.Final18
@@ -39,18 +42,33 @@ theorem profile (deny : Bridge31.Denial) (check : SeventyThree.tests = true) :
 
 def Gain (m : Nat) := optimum 18 2 (m+6) = optimum 18 2 m + 68
 
-def Checks : Prop := (∀ m ∈ Ten.remaining, Gain m) ∧ ¬ Gain 23
+theorem gain37 : Gain 37 :=
+  Nat.le_antisymm HalfEnd.down37 (FirstCharge.grow 37 (.inl rfl))
 
-theorem list : 23 :: Ten.remaining =
-    [23,25,29,31,35,37,41,47,53,59,65] ∧
-    (23 :: Ten.remaining).length = 11 := by decide +kernel
+theorem gain65 : Gain 65 :=
+  Nat.le_antisymm HalfEnd.down65 (FirstCharge.grow 65 (.inr rfl))
 
-theorem two (m : Nat) (ge : 67 ≤ m) (odd : m%2=1) : Gain m := by
+def remaining := [25,29,31,35,41,47,53,59]
+
+def Checks : Prop := (∀ m ∈ remaining, Gain m) ∧ ¬ Gain 23
+
+theorem list : 23 :: remaining =
+    [23,25,29,31,35,41,47,53,59] ∧
+    (23 :: remaining).length = 9 := by decide +kernel
+
+theorem two (m : Nat) (ge : 61 ≤ m) (odd : m%2=1) : Gain m := by
   by_cases high : 69 ≤ m
   · exact Early18.two m high odd
-  · exact Early18.first m (by omega) odd (by omega)
+  · by_cases div : m%3=0
+    · unfold Gain
+      rw [Eighteen.exactMultiples m (by omega) odd div,
+          Eighteen.exactMultiples (m+6) (by omega) (by omega) (by omega)]
+      omega
+    by_cases top : m=65
+    · subst m; exact gain65
+    exact Early18.first m (by omega) odd (by omega)
 
-theorem step (deny : Bridge31.Denial) (m : Nat) (ge : 67 ≤ m) (odd : m%2=1) :
+theorem step (deny : Bridge31.Denial) (m : Nat) (ge : 61 ≤ m) (odd : m%2=1) :
     gap 18 (m+6) = gap 18 m + 4 := by
   have a := two m ge odd
   unfold Gain at a
@@ -59,26 +77,26 @@ theorem step (deny : Bridge31.Denial) (m : Nat) (ge : 67 ≤ m) (odd : m%2=1) :
   omega
 
 theorem locate (deny : Bridge31.Denial) :
-    ∃ B, 17 ≤ B ∧ B ≤ 67 ∧ Profile (gap 18) 2 3 B 6 4 := by
+    ∃ B, 17 ≤ B ∧ B ≤ 61 ∧ Profile (gap 18) 2 3 B 6 4 := by
   obtain ⟨B,lb,_,pr⟩ := Period18.onset
-  have s : PeriodFrom (gap 18) 2 3 67 6 := by
+  have s : PeriodFrom (gap 18) 2 3 61 6 := by
     intro m l o
     have := step deny m l o
     unfold errorNum
     omega
-  exact ⟨B,lb,((pr.periods 67 6 (by decide) (by decide) (by decide) (by decide)).mp s).1,pr⟩
+  exact ⟨B,lb,((pr.periods 61 6 (by decide) (by decide) (by decide) (by decide)).mp s).1,pr⟩
 
 theorem increments : ((∀ m, 25 ≤ m → m%2=1 → Gain m) ∧ ¬ Gain 23) ↔ Checks := by
   constructor
   · rintro ⟨ok,last⟩
     refine ⟨?_,last⟩
     intro m mem
-    simp only [Ten.remaining,List.mem_cons,List.not_mem_nil,or_false] at mem
+    simp only [remaining,List.mem_cons,List.not_mem_nil,or_false] at mem
     exact ok m (by omega) (by omega)
   · rintro ⟨check,bad⟩
     refine ⟨?_,bad⟩
     intro m ge odd
-    by_cases late : 67 ≤ m
+    by_cases late : 61 ≤ m
     · exact two m late odd
     by_cases div : m%3=0
     · unfold Gain
@@ -87,9 +105,11 @@ theorem increments : ((∀ m, 25 ≤ m → m%2=1 → Gain m) ∧ ¬ Gain 23) ↔
       omega
     by_cases first : 41 ≤ m ∧ m%3=1
     · exact Early18.first m first.1 odd first.2
-    exact check m (by simp only [Ten.remaining,List.mem_cons,List.not_mem_nil,or_false];omega)
+    by_cases top : m=37
+    · subst m; exact gain37
+    exact check m (by simp only [remaining,List.mem_cons,List.not_mem_nil,or_false];omega)
 
-theorem iff11 (deny : Bridge31.Denial) : Profile (gap 18) 2 3 25 6 4 ↔ Checks := by
+theorem iff9 (deny : Bridge31.Denial) : Profile (gap 18) 2 3 25 6 4 ↔ Checks := by
   have eq (m : Nat) (big : 23 ≤ m) (odd : m%2=1) :
       gap 18 (m+6) = gap 18 m + 4 ↔ Gain m := by
     unfold Gain gap heightMax

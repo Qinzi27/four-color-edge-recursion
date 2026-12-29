@@ -75,7 +75,7 @@ private theorem donate (test : Test) (L : Incidence.Layout w T P F)
     exact south smallUp bound
 
 open Classical in
-private theorem allowance (test : Test) (L : Incidence.Layout w T P F)
+theorem allowance (test : Test) (L : Incidence.Layout w T P F)
     (D : Chart.Data w T) (odd : w.length % 2 = 1)
     (lo : 2 ≤ y) (hi : y+4 < w.length) :
     good (fun i => charge w T P F i - 2)

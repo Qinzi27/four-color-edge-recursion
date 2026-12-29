@@ -6,14 +6,14 @@ A rectangular grid is surrounded by one frame of colour 2. At most $j$ colours m
 
 ## Width 18 · least period proved in Lean / 十八列最小最终周期已证
 
-[Proof and calculations · 中英对照](formal/period/README.md) · [Theorem statements](formal/period/Strip/Verified18.lean) · [Kernel audit](outputs/odd-formal-period18-2026-12-29-r1.json) · [Build history for this branch](https://github.com/Qinzi27/four-color-edge-recursion/actions/workflows/period18-lean.yml?query=branch%3Aformal%2Flean422-coverage18-20261229)
+[Proof and calculations · 中英对照](formal/period/README.md) · [Theorem statements](formal/period/Strip/Verified18.lean) · [Kernel audit](outputs/odd-formal-period18-2026-12-29-r2.json) · [Build history for this branch](https://github.com/Qinzi27/four-color-edge-recursion/actions/workflows/period18-lean.yml?query=branch%3Aformal%2Flean422-coverage18-20261229)
 
 For odd heights, put $\Delta(m)=H_3(m,18)-H_2(m,18)$ and $R(m)=3\Delta(m)-2m$.
 
 * $H_3(m,18)=12m-10$ for **every odd $m\ge23$**. All 38 original upper-bound tests are proved. No geometry assumption or external coverage table is required.
-* For odd $m\ge67$, $H_2(m+6,18)=H_2(m,18)+68$ and $\Delta(m+6)=\Delta(m)+4$.
-* The positive even periods of $R$ on an eventual tail are exactly the positive multiples of **six rows**. The earliest odd start $B$ lies in $[17,67]$.
-* **Open in Lean** — the equality $B=25$. [The exact criterion](formal/period/Strip/Final18.lean) requires ten equalities of two-colour increments and one failure at 23. The stronger exact two-colour formula has a separate [73-count test](formal/period/Strip/SeventyThree.lean).
+* For odd $m\ge61$, $H_2(m+6,18)=H_2(m,18)+68$ and $\Delta(m+6)=\Delta(m)+4$.
+* The positive even periods of $R$ on an eventual tail are exactly the positive multiples of **six rows**. The earliest odd start $B$ lies in $[17,61]$.
+* **Open in Lean** — the equality $B=25$. [The exact criterion](formal/period/Strip/Final18.lean) requires eight equalities of two-colour increments and one failure at 23. The stronger exact two-colour formula has a separate [68-count test](formal/period/Strip/SixtyEight.lean).
 
 The five end exclusions, the compressed pair of ends and the five-row two-colour proof all reconstruct kernel proof terms. [Separate whole-board experiments](formal/period/whole/README.md) provide an independent computational check. The earlier results below describe intermediate stages of the proof.
 
@@ -156,7 +156,7 @@ git clone --single-branch --branch formal/lean422-coverage18-20261229 \
 cd framed-strip
 git rev-parse HEAD
 python3 -B -O formal/period/check_period.py --lean "$(command -v lean)" \
-  --check outputs/odd-formal-period18-2026-12-29-r1.json
+  --check outputs/odd-formal-period18-2026-12-29-r2.json
 
 # Earlier independent targets
 python3 -B -O formal/witness/replay.py
@@ -196,7 +196,7 @@ The [archive hashes](formal/witness/PLAN.md) and all finite inputs needed for re
 
 先读[数学定义和一般证明](docs/FORMAL-2026-12-28.md)，再看[十五、十八列逐格证书](docs/WIDE_CERTIFICATES-2026-12-28.md)。查看器下载后可离线使用。颜色预算只约束指定格，补全仍用全部四色，边框不计入极值。
 
-本分支的[十八列证明](formal/period/README.md)已在 Lean 中消去几何覆盖前提，并从格图定义证明全部 38 项上界。奇数高 $m\ge23$ 时三色极值恰为 $12m-10$。奇数高 $m\ge67$ 时，六行位移使二色极值增加 68，使差值增加 4。因此差值余项最小正偶周期为 6 行。最早奇起点介于 17 与 67 之间。证明它恰为 25 仍缺 11 次二色比较。
+本分支的[十八列证明](formal/period/README.md)已在 Lean 中消去几何覆盖前提，并从格图定义证明全部 38 项上界。奇数高 $m\ge23$ 时三色极值恰为 $12m-10$。奇数高 $m\ge61$ 时，六行位移使二色极值增加 68，使差值增加 4。因此差值余项最小正偶周期为 6 行。最早奇起点介于 17 与 61 之间。证明它恰为 25 仍缺 9 次二色比较。
 
 [原三色归约](formal/shapes/MIDDLE.md)和[局部配色核查](formal/shapes/COLOUR.md)保留历史论证。新定理、证明依赖、可重放证书与独立整板计算各自列出，以最新提交中 [Verified18](formal/period/Strip/Verified18.lean) 的定理类型为准。
 

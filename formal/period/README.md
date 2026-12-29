@@ -1,10 +1,10 @@
 # 十八列的最小最终周期 / Least eventual period at width eighteen
 
-[Lean 主定理](Strip/Verified18.lean) · [内核审计](../../outputs/odd-formal-period18-2026-12-29-r1.json) · [独立整板实验](whole/README.md) · [整板回放摘要](../../outputs/odd-18-whole-2026-12-29-r1.json)
+[Lean 主定理](Strip/Verified18.lean) · [内核审计](../../outputs/odd-formal-period18-2026-12-29-r2.json) · [独立整板实验](whole/README.md) · [整板回放摘要](../../outputs/odd-18-whole-2026-12-29-r1.json)
 
-**已证。** 对奇数行高，余项的最小正偶周期是 **6 行**。有唯一最早奇起点 $B$，满足 $17\le B\le67$。$B=25$ 的判据见第 4 节。**尚未在 Lean 中证明判据成立。**
+**已证。** 对奇数行高，余项的最小正偶周期是 **6 行**。有唯一最早奇起点 $B$，满足 $17\le B\le61$。$B=25$ 的判据见第 4 节。**尚未在 Lean 中证明判据成立。**
 
-**Proved in Lean.** The least eventual shift is six rows, or three odd-height sample intervals. All admissible starts and shifts satisfy exactly $B'\ge B$ and $6\mid t$ for a least odd $B$ between 17 and 67. The equality $B=25$ remains open in the kernel. The independent whole-board experiments supply no premise to these theorems.
+**Proved in Lean.** The least eventual shift is six rows, or three odd-height sample intervals. All admissible starts and shifts satisfy exactly $B'\ge B$ and $6\mid t$ for a least odd $B$ between 17 and 61. The equality $B=25$ remains open in the kernel. The independent whole-board experiments supply no premise to these theorems.
 
 沿用[格图定义](../../docs/FORMAL-2026-12-28.md)。整个矩形外围是同一固定色。指定格至多用 $j$ 种颜色，补全允许用四色。一个冲突不可补全，释放任一指定格后都可以补全。记其指定格数最大值为 $H_j(m)=H_j(m,18)$。框不计数。令
 
@@ -21,7 +21,7 @@ $$
 | [LongStrip.stable](../shapes/Strip/LongStrip.lean) | $H_3(m+2)=H_3(m)+24$，奇高 $m\ge81$ |
 | [Period18.step, least, onset](Strip/Period18.lean) | $\Delta(m+6)=\Delta(m)+4$ 从奇高 81 起成立，所有最终正偶周期恰为 6 的正倍数，最早奇起点属于 $[17,81]$ |
 | [Start18.iff19](Strip/Start18.lean) | 直接以 19 个差值比较判定 $B=25$，无需给出两个极值的常数项 |
-| [Verified18.results](Strip/Verified18.lean) | 三色精确公式覆盖每个奇高 $m\ge23$，38 项全部成立，二色与差值从奇高 67 起递推，最早奇起点属于 $[17,67]$，判定 25 只需 11 次二色比较 |
+| [Verified18.results](Strip/Verified18.lean) | 三色精确公式覆盖每个奇高 $m\ge23$，38 项全部成立，二色与差值从奇高 61 起递推，最早奇起点属于 $[17,61]$，判定 25 只需 9 次二色比较 |
 
 ## 1　消去几何覆盖前提 / Discharging the geometry
 
@@ -50,7 +50,7 @@ Each case couples the geometric and colour constraints in a single assignment. [
 
 [AnchorCheck](../Strip/AnchorCheck.lean) 的高度表是 $23+2i$，$0\le i<37$，另加 127。每个高度的候选值是 $12m-9$ 至 $12m-4$，含两端。总计 $38\cdot6=228$ 个高度与计数的组合。第 1 节一并排除其中 $38\cdot5=190$ 个。由原来的增删行定理，剩下 38 个命题的合取等价于 $23,25,\ldots,47,81$ 的 14 个单值排除，见 [Period18.thirtyEight](Strip/Period18.lean)。
 
-本节直接排除全部奇高上的 $p\ge12m-9$。此时
+本节直接排除所有奇高 $m\ge23$ 上的 $p\ge12m-9$。此时
 
 $$
 C\le36m+2-3(12m-9)=29,\qquad C+2\le31 .
@@ -147,9 +147,48 @@ $m$ 为 3 的倍数时直接用已证等式。其余情况下，除至多一个 
 
 The deficit estimate forces one standard cut for insertion. A strict failure of the reverse inequality would force four cuts on the larger board. At most one cut is exceptional. The other cuts occupy at most two residue classes modulo six. Two cuts in one class permit shortening by six rows. The argument keeps the same critical tree when locating these cuts.
 
+### 3.3　再处理 37 和 65 行 / Two borderline heights
+
+这里的编号从 0 开始。取 $(m,c)=(37,21),(65,35)$，都有 $m+5=2c$。写
+
+$$
+D_m=34m+6-3H_2(m),\qquad d(h,p)=34h+20-3p .
+$$
+
+由已有下界 $H_2(37)\ge410,H_2(65)\ge718$，分别有 $D_{37}\le1264-1230=34$ 和 $D_{65}\le2216-2154=62$，即 $D_m\le m-3$。
+
+**向上插入。** 若 $H_2(m)\le11m+3$，则 $H_2(m)+68$ 分别至多 $410+68=478$ 和 $718+68=786$，已有 43、71 行见证提供这两个下界。否则取极值棋盘，$p\ge11m+4$。若第 2 至 $m-3$ 行有标准行，插入两段梳形即可。若无，则区间要求 $m-6$ 单位超额费用，但全板至多有
+
+$$
+34m+6-3p\le34m+6-3(11m+4)=m-6 .
+$$
+
+故未用的第一组费用只能恰为 2。[FirstCharge.standard](Strip/FirstCharge.lean) 用两个顶角各自必要的一枚费用，排除顶行松格和次行内侧转弯。顶行中树点仅可能在第 1、16 列。邻近钉子迫使次行的树向两侧延伸，若这两个位置有树点就会多出一次转弯。因此顶行全是钉子，次行全是树点，上下两侧的内部格不能入树。次行即标准行，仍可插入。
+
+**向下缩短。** 若 $N=m+6$ 行上有 $P>H_2(m)+68$，因 $34\cdot6=3\cdot68$，整板费用 $D=34N+6-3P\le D_m-3\le m-6$。第 3.2 节的换端排除法仍适用。若全是长 4 的例外，则至多一个，故有长度 $N-7$ 的内部区间无标准行。这会给出 $D\ge N-9=m-3$，矛盾。因此存在普通标准行，其两侧长度 $h,k$ 满足 $h+k=2c$ 且 $h\equiv k\equiv c\pmod3$。两侧钉数 $p+q=P$，于是
+
+$$
+d(h,p)+d(k,q)=34(N-1)+40-3P=D.
+$$
+
+[HalfPaid](Strip/HalfPaid.lean) 对任一侧证明 $2d(h,p)+2\ge D_m$。
+
+1. 若 $h<c$，则 $h\le c-3$。两份同端加一空行共 $2h+1\le2c-5=m$ 行。补入 $(m-2h-1)/3$ 段梳形，保持总费用 $2d(h,p)$。极值定义给出 $2d(h,p)\ge D_m$。
+2. 若更早有同余标准行，用 [CapGap.factor](Strip/CapGap.lean) 把端部费用分解为较短端部与中间段费用之和。中间段先接长 1 的梳形端，是真正可拼接的端部。每段费用非负，故可按长度归纳。
+3. 若 $h=c$ 且第 4 行标准，取该处与终点之间的段，补一行端后长 $h-4+1=c-3$。其费用不超过原端，回到第 1 种情形。
+4. 其余情况下，若 $h=c$，从第 2 行起取 $c-3$ 个位置。若 $h\ge c+3$，从第 5 行起取同样多的位置。上述区间不包含早先的同余切口，也避开两端例外。[PinCuts](Strip/PinCuts.lean) 证明标准行等价于空行两侧各有 16 枚内部钉子。因此 [ThinEnd](Strip/ThinEnd.lean) 重新封口时区间仍然没有标准行。加 $3t+2$ 行和 $34t+18$ 枚钉子，取 $t=0$ 或 $1$ 使总行数为奇数。由
+   $$
+   (c-3)+3(p+34t+18)\le34(h+3t+2)+8
+   $$
+   消去 $102t$，得 $(c-3)+3p\le34h+22$，即 $d(h,p)\ge c-5$。所以 $2d(h,p)+2\ge2c-8=m-3\ge D_m$。
+
+反射后相加得 $2D+4\ge2D_m$，与 $D\le D_m-3$ 矛盾。[HalfDown](Strip/HalfDown.lean) 与向上插入合并，证明两处六行递推均成立。61 行由模 3 余 1 的情形覆盖，63 行由 3 的倍数覆盖，65 行由本节覆盖，其后已有第 3.2 节。因此可以统一从 61 行开始。
+
+The two borderline increments are unconditional. A strict excess on the larger board would reduce the total deficit by at least three. Reflecting a short end and closing a long one show that the two ends together can save at most two. The argument uses the actual optimum in the smaller rectangle, even if its proposed formula were to fail.
+
 ## 4　最小周期与最早起点 / Least period and first height
 
-三色精确公式给出 $H_3(m+6)-H_3(m)=12\cdot6=72$。从奇高 67 起，$\Delta$ 的增量是 $72-68=4$。于是 $R(m+6)-R(m)=3\cdot4-2\cdot6=0$。反过来，任一正偶周期 $t$ 满足
+三色精确公式给出 $H_3(m+6)-H_3(m)=12\cdot6=72$。从奇高 61 起，$\Delta$ 的增量是 $72-68=4$。于是 $R(m+6)-R(m)=3\cdot4-2\cdot6=0$。反过来，任一正偶周期 $t$ 满足
 
 $$
 3(\Delta(m+t)-\Delta(m))=2t.
@@ -157,27 +196,45 @@ $$
 
 左侧被 3 整除，所以 $3\mid t$。又 $2\mid t$，得到 $6\mid t$。六的每个正倍数都可以迭代取得。这同时证明存在性和最小性。
 
-若某个周期能从不晚于 15 的奇高开始，取 $t=6k$，$k\ge1$。已有 $H_3(15)\ge172$，$H_2(15)=34\cdot5+2=172$，所以 $R(15)\ge-30$。但 $n=15+2t\ge27$ 是 3 的倍数。第 1 节已给出 $H_3(n)\le12n-9$，二色恰为 $34n/3+2$。代入得 $R(n)\le36n-27-34n-6-2n=-33$，与 $R(n)=R(15)$ 矛盾。因此 $17\le B\le67$。用三色精确公式还可把 $-33$ 改成 $-36$。
+若某个周期能从不晚于 15 的奇高开始，取 $t=6k$，$k\ge1$。已有 $H_3(15)\ge172$，$H_2(15)=34\cdot5+2=172$，所以 $R(15)\ge-30$。但 $n=15+2t\ge27$ 是 3 的倍数。第 1 节已给出 $H_3(n)\le12n-9$，二色恰为 $34n/3+2$。代入得 $R(n)\le36n-27-34n-6-2n=-33$，与 $R(n)=R(15)$ 矛盾。因此 $17\le B\le61$。用三色精确公式还可把 $-33$ 改成 $-36$。
 
 [SixPeriod.locate](Strip/SixPeriod.lean) 从一个已知有效的高度逐次回退两行，直到前一奇高的增量失败。若更早能有更大周期，按该周期把失败点和平移 6 后的点同时移进已稳定的尾部，又会推出该点的增量正确，矛盾。这说明同一个最早奇起点适用于所有正偶周期。`Profile` 的量词见 [Concrete](../Strip/Concrete.lean)。
 
 ### 恰为 25 的必要充分条件
 
-令 $G(m)$ 表示 $H_2(m+6)=H_2(m)+68$。从 23 开始，三色公式保证 $\Delta(m+6)=\Delta(m)+4$ 与 $G(m)$ 等价。若要求起点为 25，则 23 必须失败。25 至 65 的奇高中，3 的倍数已取等，1 模 3 的奇高从 41 起也已取等。逐一删去这些高度，[Verified18.onset25](Strip/Verified18.lean) 得到精确判据
+令 $G(m)$ 表示 $H_2(m+6)=H_2(m)+68$。从 23 开始，三色公式保证 $\Delta(m+6)=\Delta(m)+4$ 与 $G(m)$ 等价。若要求起点为 25，则 23 必须失败。25 至 59 的奇高中，3 的倍数已取等，1 模 3 的奇高从 37 起也已取等。逐一删去这些高度，[Verified18.onset25](Strip/Verified18.lean) 得到精确判据
 
 $$
 B=25\iff
 \neg G(23)\ \land\
-\bigwedge_{m\in\{25,29,31,35,37,41,47,53,59,65\}}G(m).
+\bigwedge_{m\in\{25,29,31,35,41,47,53,59\}}G(m).
 $$
 
-这是十次成功和一次失败的要求，仍未在内核中逐一证实。较早的 [19 次差值比较](Strip/Start18.lean) 与它独立地给出另一个等价判据。其中 25 至 49 有 13 次，51 至 81 合并为 1 次，53、59、65 有 3 次，71 至 83 合并为 1 次，另有 23 的反例，共 $13+1+3+1+1=19$。该版本只用三色超额的单调性和稳定性。
+这是八次成功和一次失败的要求，仍未在内核中逐一证实。较早的 [19 次差值比较](Strip/Start18.lean) 给出另一个等价判据。其中 25 至 49 有 13 次，51 至 81 合并为 1 次，53、59、65 有 3 次，71 至 83 合并为 1 次，另有 23 的反例，共 $13+1+3+1+1=19$。该版本对三色部分只需超额的单调性和稳定性。
 
-The condition at 23 is essential. The ten equalities alone would prove only that 25 works. The comparison at 23 forces it to be the first legal odd height. Neither the list length nor the equivalence proves the comparisons.
+The condition at 23 is essential. The eight equalities alone would prove only that 25 works. The comparison at 23 forces it to be the first legal odd height. Neither the list length nor the equivalence proves the comparisons.
+
+**数值核对 / Conditional arithmetic.** 在候选二色公式和 $H_2(23)=244$ 下，以下数值可由代入直接核对。表中二色上界仍是外部计算结果。这个表不向 Lean 引入任何假设。
+
+| $m$ | $H_2(m)$ | $H_2(m+6)$ | 增量 | $R(m+6)-R(m)$ |
+|---:|---:|---:|---:|---:|
+| 23 | 244 | 310 | 66 | 6 |
+| 25 | 274 | 342 | 68 | 0 |
+| 29 | 310 | 378 | 68 | 0 |
+| 31 | 342 | 410 | 68 | 0 |
+| 35 | 378 | 446 | 68 | 0 |
+| 41 | 446 | 514 | 68 | 0 |
+| 47 | 514 | 582 | 68 | 0 |
+| 53 | 582 | 650 | 68 | 0 |
+| 59 | 650 | 718 | 68 | 0 |
+
+最后一列用 $3(72-\text{增量})-12$ 计算。特别地，$H_3(23)=266$ 和 $H_3(29)=338$ 已无条件成立。代入表中二色数值得 $R(23)=3(266-244)-46=20$，$R(29)=3(338-310)-58=26$。若只知道 $H_2(23)\ge244$ 和 $H_2(29)\le310$，同样能得到 $R(23)\le20<26\le R(29)$。前者在 Lean 中有见证，后者尚未证明。
+
+These are the numerical predictions at the nine comparisons. The two-colour upper bounds in the table are external to the Lean proof. In particular, proving the upper bound 310 at height 29 would suffice for the strict comparison at 23 because the lower bound 244 is already certified.
 
 ## 5　两条闭式的另一条检验路径 / Separate exact formulas
 
-较强的主张是 $m=3q+r$，$m\ge25$ 为奇数时 $H_2(m)=34q+2+2[r=2]$。记这个右侧为 $T(m)$。三色已完全确定，所以 [Verified18.formulas](Strip/Verified18.lean) 给出两条闭式与 [SeventyThree.tests](Strip/SeventyThree.lean) 的等价性。两条闭式足以推出最早起点 25。第 4 节的必要充分判据允许各余类有不同于猜测的常数项，因此无需先取得两条闭式。
+较强的主张是 $m=3q+r$，$m\ge25$ 为奇数时 $H_2(m)=34q+2+2[r=2]$。记这个右侧为 $T(m)$。三色已完全确定，所以 [Verified18.formulas](Strip/Verified18.lean) 给出两条闭式与 [SixtyEight.tests](Strip/SixtyEight.lean) 的等价性。两条闭式足以推出最早起点 25。第 4 节的必要充分判据允许各余类有不同于猜测的常数项，因此无需先取得两条闭式。
 
 若最小反例高度 $m\ge31$，在标准行处把两段分别用已证方法闭合为较短的奇高。若能闭合至 $[25,m)$，则由最小性，两侧均服从闭合上界，合并即得矛盾。长 4 的例外若在两端同时出现可以双端缩短。否则有长 $m-8$ 的区间没有标准行。[Ten.charge](Strip/Ten.lean) 在该区间应用
 
@@ -190,7 +247,7 @@ $$
 | 奇高 | 下界 $T(m)$ | 待排除的指定数，含两端 | 数量 |
 |---:|---:|---:|---:|
 | 25 | 274 | 275–279 | 5 |
-| 29 | 310 | 311–330 | 20 |
+| 29 | 310 | 311–325 | 15 |
 | 31 | 342 | 343–346 | 4 |
 | 35 | 378 | 379–390 | 12 |
 | 37 | 410 | 411–412 | 2 |
@@ -200,7 +257,17 @@ $$
 | 59 | 650 | 651–654 | 4 |
 | 65 | 718 | 719–720 | 2 |
 
-$5+20+4+12+2+10+8+6+4+2=73$。这张表是反例的候选范围。它与 11 次比较是两条路径。
+$5+15+4+12+2+10+8+6+4+2=68$。这张表是反例的候选范围。它与 9 次比较是两条路径。
+
+**29 行的进一步缩减。** 先保留 311 至 325 的排除，再利用它们排除 326 至 330。[Block29](Strip/Block29.lean) 只用其中 311 至 319 做定位。设反例为极值棋盘，$d=34\cdot29+6-3P=992-3P$，则当 $326\le P\le330$ 时 $d=14,11,8,5,2$。任意连续 $d+3$ 个内部位置必有标准行，否则区间收费要求 $d\ge(d+3)-2=d+1$。在标准行处分段。
+
+* 若一端长为 2 模 3，则另一端也如此，因为端长之和为 28。任一端与已证的长 2、重 18 的端部同拼到 29 行，后者费用 $68+20-54=34$。若前者费用小于 28，拼成的总费用在 34 到 61 之间，整板重量在 311 至 319 之间，矛盾。于是两端费用至少 $2\cdot28=56>d$。
+* 若开头或结尾的第一个窗口中有长度为 0 模 3 的端部，则它长至多 $d+4$。若均无，沿棋盘从上往下滑动窗口，较早的标准行在位置 1 模 3，最后一个窗口中的位置只能是 0 模 3。第一次转变时的两个标准行 $y,z$ 满足 $z-y\le d+3$。中间段补一行端得到长 $z-y+1\equiv0\pmod3$ 的端部，仍不超过 $d+4$。
+* 得到的端部费用不超过 $d$。与长 1 的零费用端重新拼到 29 行，极值性迫使费用至少为 $d$，故恰为 $d$。
+
+当 $d=14,11$ 时，复制这段并补足到 $37,31$ 行，所需长度分别至多 $2(14+4)+1=37$ 与 $2(11+4)+1=31$。钉数分别为 $(1264-28)/3=412$ 与 $(1060-22)/3=346$，已在表中。当 $d\le8$ 时改接 [ShortCap.piece](Strip/ShortCap.lean) 的长 7、重 69 的端部，费用 $34\cdot7+20-3\cdot69=51$。长至多 $12+1+7=20$，可补到 29，得到 $(992-51-d)/3$ 即 311、312、313，亦已排除。该见证由九行棋盘给出，Lean 检查不可补全及 $69+18=87$ 种单钉释放。可在本目录以 `python3 -B -O generate_cap.py --check` 复查生成结果。将 73 项缩为 68 项不需要假定表中排除已经成立。
+
+For the stronger claim about both exact formulas, [SixtyEight.reduce](Strip/SixtyEight.lean) reduces the former 73 single-count exclusions to 68. At height 29 the five highest counts would produce a lower forbidden count at the same height or an already listed count at height 31 or 37. The new cap is checked in the kernel. The remaining 68 exclusions have not been proved there.
 
 **现有纯数值条件的局限。** [PackLimit](Strip/PackLimit.lean) 令两端最近的四个内部组各付 2，其他内部组各付 3。费用为 $4\cdot2+(m-6)\cdot3=3m-10$。取 $p=11m+4$，则 $3p+3m-10=36m+2$。全部无标准行区间不等式等价于 $p\le11m+4$，各高度仍有 $5+13+3+11+1+9+7+5+3+1=58$ 个超界计数与这些不等式相容。[LocalObstruction](Strip/LocalObstruction.lean) 还给出一组不连通的局部配置。两者都不能当作实际棋盘反例。
 
@@ -210,7 +277,7 @@ Use Lean 4.22.0 with its bundled CaDiCaL, Python 3.10 or newer and a C++17 compi
 
 ```sh
 python3 -B -O formal/period/check_period.py --lean "$(command -v lean)" \
-  --check outputs/odd-formal-period18-2026-12-29-r1.json
+  --check outputs/odd-formal-period18-2026-12-29-r2.json
 python3 -B -O formal/period/whole/whole.py --lean "$(command -v lean)" --jobs 2 \
   --check outputs/odd-18-whole-2026-12-29-r1.json
 ```
@@ -225,4 +292,4 @@ python3 -B -O formal/period/whole/whole.py --lean "$(command -v lean)" --jobs 2 
 
 检索覆盖中英文的格图预着色延拓、极小不可延拓模式、连通支配及固定宽度周期。所查材料中未定位到模型、宽度、余项和周期完全相同的定理。这是有范围的文献核对，不构成首创性证明。周期和 25 的候选起点在本项目先前的计算中已经出现。这里新增的证据是从格图定义出发的证明及其可核验边界。通用周期性、SAT、RUP 和临界障碍的思想均有既有背景。本项目不声称得到了新的四色定理证明。
 
-The exact candidate predates this branch within the project. The contribution documented here is its partial formal verification and the explicit distinction between proved statements and residual tests. The search does not establish priority. AI assistance was used for proof exploration, implementation and review.
+The earlier audit at [2bae950](https://github.com/Qinzi27/four-color-edge-recursion/tree/2bae9506a3283399ceefa9143a1cc6d5e8371a82/formal/period) uses the bound 67, eleven comparisons and 73 counts. Run each audit at its own commit. The exact candidate predates this branch within the project. The contribution documented here is its partial formal verification and the explicit distinction between proved statements and residual tests. The search does not establish priority. AI assistance was used for proof exploration, implementation and review.

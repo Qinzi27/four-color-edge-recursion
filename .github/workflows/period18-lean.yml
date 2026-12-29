@@ -31,7 +31,7 @@ jobs:
       - name: Rebuild the proof, inspect clauses, run negative controls and compare dependencies
         run: |
           python3 -B -O formal/period/check_period.py --lean "$(command -v lean)" \
-            --check outputs/odd-formal-period18-2026-12-29-r1.json
+            --check outputs/odd-formal-period18-2026-12-29-r2.json
       - name: Separately replay the external whole-board experiments
         run: |
           python3 -B -O formal/period/whole/whole.py --lean "$(command -v lean)" --jobs 2 \

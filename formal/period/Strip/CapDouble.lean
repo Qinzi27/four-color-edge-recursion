@@ -10,16 +10,16 @@ by a one-row end. The intervening word has arbitrary length.
 namespace Strip.CapDouble
 open Grid Prune CornerGrid CapRows TwoSmall
 
-private theorem regroup (u v m : Word) :
+theorem regroup (u v m : Word) :
     join u (join v m) = join (join u m.reverse) v := by
   simp [join]
 
-private theorem combined (u v : Word) : countWord (join u v) = countWord u + countWord v := by
+theorem combined (u v : Word) : countWord (join u v) = countWord u + countWord v := by
   rw [show join u v = (u ++ [space]) ++ v.reverse by simp [join],
     Wide.count_append,Wide.count_append,countReverse,
     show countWord [space] = 0 by decide +kernel,Nat.add_zero]
 
-private theorem keep (u : Word) {m : Word} (h : Inside m) : Inside (join u m.reverse) := by
+theorem keep (u : Word) {m : Word} (h : Inside m) : Inside (join u m.reverse) := by
   obtain ⟨s,p,rfl,r⟩ := h
   exact ⟨u ++ space :: s,p,by simp [join],r⟩
 
@@ -48,7 +48,7 @@ private theorem four {p : Nat} (cap : CanClose 4 p) : p ≤ 52 := by
   unfold TwoSmall.add at ok
   omega
 
-private theorem suffix {w : Word} {T : Sites} {y z : Nat}
+theorem suffix {w : Word} {T : Sites} {y z : Nat}
     (K : Strip.Core.Critical w T) (Z : Standard T z) (gap : y+1 < z) (hi : z < w.length) :
     (w.drop (y+1)).reverse =
       join (w.drop (z+1)).reverse ((w.take z).drop (y+1)) := by

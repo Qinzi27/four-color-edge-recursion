@@ -18,7 +18,7 @@ open Grid CapRows TwoSmall CornerGrid
 set_option maxHeartbeats 2000000
 
 open ThreeRows Blocks.comb18r1 in
-private theorem two :
+theorem two :
     ∃ u v, Locked u v ∧ v.length = 2 ∧ countWord v = 18 := by
   let u : Word := a ++ d
   let v : Word := [pins 0,pins 7148570837096025]
