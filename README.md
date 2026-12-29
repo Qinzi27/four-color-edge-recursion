@@ -74,6 +74,10 @@ Thus $R(m)=3\Delta(m)-2m$ takes values $-2,-36,26$ for residues $1,3,5$ modulo s
 
 [FiniteTail](formal/Strip/FiniteTail.lean) proves the two optimum formulas above equivalent to bounded checks on actual maxima and also to existence of local potentials for an [exact two-sided row relation](formal/Strip/LocalPath.lean). This removes the need to assume the coverage of an unspecified scan in the new route. The cutoffs have 403 digits. The finite checks remain open in Lean, as does construction of the two tables. [A separate example](formal/witness/SeamFailure.lean) shows why the compressed cut must handle releases in the seam itself.
 
+### A criterion for the gap itself
+
+[Protected segments and the gap test](formal/GAP_TEST18.md) give an explicit period and a bound on when it works. The argument keeps one zero-score segment while shortening the rest of a board. [GapTest.iff_periods](formal/Strip/GapTest.lean) proves that a finite test on the difference alone is necessary and sufficient for least positive even period 6 and earliest odd start 25. Its evaluation is still open in Lean. The finite description allows the two individual errors to cancel.
+
 ### Proof route
 
 1. [Core](formal/Strip/Core.lean), [Tight](formal/Strip/Tight.lean), [Connected](formal/Strip/Connected.lean) and [Acyclic](formal/Strip/Acyclic.lean) extract a critical tree from a minimal conflict with more than two pins. [Incidence](formal/Strip/Incidence.lean) proves $C=2mn+2-3p$ and $3H_j+2\le2mn$ when both dimensions are at least four.
@@ -120,7 +124,7 @@ python3 -B formal/witness/negative.py
 python3 -B formal/witness/window_negative.py
 ```
 
-With an explicit compiler, pass `--lean /path/to/lean` to each of the last three commands. The checker builds 105 modules in a new directory, treats warnings as errors and checks all 478 entries of [the declaration list](formal/Strip.lean). Only subsets of `propext`, `Classical.choice` and `Quot.sound` are accepted. Check the exact commit and the `"kernel": "pass"` output of its successful run. The separate negative test compiles the original fragment and demands rejection of a changed colour and an incorrect count at the expected proof lines. The additional local window test exercises five invalid traces and three weakened statements admitting local models. The negative-control script also compiles the six-row splice counterexample and audits its four declarations separately. The source screen alone always reports `"kernel": "not_run"`.
+With an explicit compiler, pass `--lean /path/to/lean` to each of the last three commands. The checker builds 110 modules in a new directory, treats warnings as errors and checks all 520 entries of [the declaration list](formal/Strip.lean). Only subsets of `propext`, `Classical.choice` and `Quot.sound` are accepted. Check the exact commit and the `"kernel": "pass"` output of its successful run. The separate negative test compiles the original fragment and demands rejection of a changed colour and an incorrect count at the expected proof lines. The additional local window test exercises five invalid traces and three weakened statements admitting local models. The negative-control script also compiles the six-row splice counterexample and audits its four declarations separately. The source screen alone always reports `"kernel": "not_run"`.
 
 The [archive hashes](formal/witness/PLAN.md) and all finite inputs needed for replay are included. To explore an individual cell, open `docs/WideProof.html` locally after cloning or downloading the source archive. No server is needed.
 

@@ -125,7 +125,12 @@ DEPENDENCIES = {
     "Strip.PathCap": ["Strip.LocalPath", "Strip.TailCut"],
     "Strip.PathComplete": ["Strip.PathCap"],
     "Strip.FiniteTail": ["Strip.Peak", "Strip.PathComplete"],
-    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower", "Strip.Cells", "Strip.Colouring", "Strip.Degree", "Strip.Grow", "Strip.Cost", "Strip.Sharp", "Strip.Focus", "Strip.Core", "Strip.TwoPalette", "Strip.Tight", "Strip.Ledger", "Strip.Connected", "Strip.Slide", "Strip.Acyclic", "Strip.Branches", "Strip.Label", "Strip.Matching", "Strip.TreeCount", "Strip.Corners", "Strip.Incidence", "Strip.Combining", "Strip.Uniqueness", "Strip.Structural", "Strip.Rays", "Strip.LoanBlock", "Strip.Results", "Strip.Chart", "Strip.Angles", "Strip.CombAccounts", "Strip.Spine", "Strip.Band", "Strip.Shift", "Strip.Allocation", "Strip.Rigidity", "Strip.Ends", "Strip.SideCount", "Strip.Total", "Strip.ReachSide", "Strip.Outward", "Strip.Single", "Strip.DryPay", "Strip.Segments", "Strip.Settlement", "Strip.Eighteen", "Strip.Offsets", "Strip.Endpoint", "Strip.Transfers", "Strip.PairEnd", "Strip.Fees", "Strip.Donors", "Strip.Tile", "Strip.WindowDefs", "Strip.Window", "Strip.LowCost", "Strip.PropTrace", "Strip.Sieve", "Strip.Interior", "Strip.Fifteen", "Strip.TailCut", "Strip.SideFence", "Strip.DenseIndex", "Strip.StateSize", "Strip.CodeBook", "Strip.Exchange", "Strip.SmallKey", "Strip.DenseCut", "Strip.Peak", "Strip.LocalPath", "Strip.PathCap", "Strip.PathComplete", "Strip.FiniteTail"],
+    "Strip.Anchors": ["Strip.Peak"],
+    "Strip.ShortReturn": ["Strip.Anchors"],
+    "Strip.Neutral": ["Strip.ShortReturn"],
+    "Strip.Residues": ["Strip.Neutral", "Strip.Endpoint"],
+    "Strip.GapTest": ["Strip.Residues"],
+    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower", "Strip.Cells", "Strip.Colouring", "Strip.Degree", "Strip.Grow", "Strip.Cost", "Strip.Sharp", "Strip.Focus", "Strip.Core", "Strip.TwoPalette", "Strip.Tight", "Strip.Ledger", "Strip.Connected", "Strip.Slide", "Strip.Acyclic", "Strip.Branches", "Strip.Label", "Strip.Matching", "Strip.TreeCount", "Strip.Corners", "Strip.Incidence", "Strip.Combining", "Strip.Uniqueness", "Strip.Structural", "Strip.Rays", "Strip.LoanBlock", "Strip.Results", "Strip.Chart", "Strip.Angles", "Strip.CombAccounts", "Strip.Spine", "Strip.Band", "Strip.Shift", "Strip.Allocation", "Strip.Rigidity", "Strip.Ends", "Strip.SideCount", "Strip.Total", "Strip.ReachSide", "Strip.Outward", "Strip.Single", "Strip.DryPay", "Strip.Segments", "Strip.Settlement", "Strip.Eighteen", "Strip.Offsets", "Strip.Endpoint", "Strip.Transfers", "Strip.PairEnd", "Strip.Fees", "Strip.Donors", "Strip.Tile", "Strip.WindowDefs", "Strip.Window", "Strip.LowCost", "Strip.PropTrace", "Strip.Sieve", "Strip.Interior", "Strip.Fifteen", "Strip.TailCut", "Strip.SideFence", "Strip.DenseIndex", "Strip.StateSize", "Strip.CodeBook", "Strip.Exchange", "Strip.SmallKey", "Strip.DenseCut", "Strip.Peak", "Strip.LocalPath", "Strip.PathCap", "Strip.PathComplete", "Strip.FiniteTail", "Strip.Anchors", "Strip.ShortReturn", "Strip.Neutral", "Strip.Residues", "Strip.GapTest"],
 }
 PUBLIC = """Strip.Grid.rect_exact
 Strip.Grid.maximum_exists
@@ -604,7 +609,49 @@ Strip.FiniteTail.exact
 Strip.FiniteTail.exceptional
 Strip.FiniteTail.profile
 Strip.FiniteTail.periods
-Strip.FiniteTail.viaTables""".split()
+Strip.FiniteTail.viaTables
+Strip.DenseIndex.after
+Strip.Anchors.take
+Strip.Anchors.preserve
+Strip.Anchors.plus
+Strip.Anchors.changeMass
+Strip.Anchors.changeLen
+Strip.Anchors.best
+Strip.Anchors.choose
+Strip.Anchors.rangeCut
+Strip.Anchors.equal
+Strip.Anchors.tags
+Strip.ShortReturn.increase
+Strip.ShortReturn.recovery
+Strip.ShortReturn.rich
+Strip.ShortReturn.findPair
+Strip.Neutral.first
+Strip.Neutral.Loop.small
+Strip.Neutral.insert
+Strip.Neutral.pump
+Strip.Neutral.smaller
+Strip.Neutral.reach
+Strip.Neutral.seed
+Strip.Residues.early
+Strip.Residues.large
+Strip.Residues.monotone
+Strip.Residues.realise
+Strip.Residues.attain
+Strip.Residues.sample
+Strip.Residues.clock_pos
+Strip.Residues.divides
+Strip.Residues.period_pos
+Strip.Residues.period_six
+Strip.Residues.period_even
+Strip.Residues.move
+Strip.Residues.same
+Strip.Residues.arithmetic
+Strip.Residues.result
+Strip.Residues.error_same
+Strip.Residues.periodic
+Strip.GapTest.fold
+Strip.GapTest.criterion
+Strip.GapTest.iff_periods""".split()
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 # This lexical guard is deliberately conservative. The transitive
 # dependency report emitted by Lean is the check of the proof terms.

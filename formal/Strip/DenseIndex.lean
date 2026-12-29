@@ -86,4 +86,13 @@ theorem dense (w : List (Pins 18)) (M : Nat)
       (∀ i j, i < j → j ≤ 6*M → indices i < indices j) :=
   selectRows w 11 7 (by decide) 25 (6*M) h
 
+/-- Permit an arbitrary protected prefix and an arbitrary sample count. -/
+theorem after (w : List (Pins 18)) (s k : Nat)
+    (h : 11*w.length + 7*(k+s) < countWord w) :
+    ∃ indices : Nat → Nat,
+      (∀ i, i ≤ k → s+1 ≤ indices i ∧ indices i ≤ w.length ∧
+        ∃ u p, w.take (indices i) = u ++ [p] ∧ 12 ≤ pinCount p) ∧
+      ∀ i j, i < j → j ≤ k → indices i < indices j :=
+  selectRows w 11 7 (by decide) s k h
+
 end Strip.DenseIndex

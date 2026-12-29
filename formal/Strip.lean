@@ -80,6 +80,11 @@ import Strip.LocalPath
 import Strip.PathCap
 import Strip.PathComplete
 import Strip.FiniteTail
+import Strip.Anchors
+import Strip.ShortReturn
+import Strip.Neutral
+import Strip.Residues
+import Strip.GapTest
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -560,3 +565,45 @@ import Strip.FiniteTail
 #print axioms Strip.FiniteTail.profile
 #print axioms Strip.FiniteTail.periods
 #print axioms Strip.FiniteTail.viaTables
+#print axioms Strip.DenseIndex.after
+#print axioms Strip.Anchors.take
+#print axioms Strip.Anchors.preserve
+#print axioms Strip.Anchors.plus
+#print axioms Strip.Anchors.changeMass
+#print axioms Strip.Anchors.changeLen
+#print axioms Strip.Anchors.best
+#print axioms Strip.Anchors.choose
+#print axioms Strip.Anchors.rangeCut
+#print axioms Strip.Anchors.equal
+#print axioms Strip.Anchors.tags
+#print axioms Strip.ShortReturn.increase
+#print axioms Strip.ShortReturn.recovery
+#print axioms Strip.ShortReturn.rich
+#print axioms Strip.ShortReturn.findPair
+#print axioms Strip.Neutral.first
+#print axioms Strip.Neutral.Loop.small
+#print axioms Strip.Neutral.insert
+#print axioms Strip.Neutral.pump
+#print axioms Strip.Neutral.smaller
+#print axioms Strip.Neutral.reach
+#print axioms Strip.Neutral.seed
+#print axioms Strip.Residues.early
+#print axioms Strip.Residues.large
+#print axioms Strip.Residues.monotone
+#print axioms Strip.Residues.realise
+#print axioms Strip.Residues.attain
+#print axioms Strip.Residues.sample
+#print axioms Strip.Residues.clock_pos
+#print axioms Strip.Residues.divides
+#print axioms Strip.Residues.period_pos
+#print axioms Strip.Residues.period_six
+#print axioms Strip.Residues.period_even
+#print axioms Strip.Residues.move
+#print axioms Strip.Residues.same
+#print axioms Strip.Residues.arithmetic
+#print axioms Strip.Residues.result
+#print axioms Strip.Residues.error_same
+#print axioms Strip.Residues.periodic
+#print axioms Strip.GapTest.fold
+#print axioms Strip.GapTest.criterion
+#print axioms Strip.GapTest.iff_periods
