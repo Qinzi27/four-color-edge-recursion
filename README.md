@@ -53,6 +53,22 @@ $$
 
 For an audit of this checkout use the run at its exact commit in [build history](https://github.com/Qinzi27/four-color-edge-recursion/actions/workflows/framed-strip-lean.yml?query=branch%3Aformal%2Flean422-framed-strip-20261228). The verification script checks each public declaration's transitive axiom dependencies.
 
+### Width 18 · four counts excluded at each of 38 heights
+
+[Proof and audit boundaries · 中英对照](formal/PLATEAU18.md) · [Theorems](formal/Strip/Plateau.lean) · [Executable reference test](formal/Strip/BoardCheck.lean)
+
+For odd $m\ge23$, $E(m)=H_3(m,18)+10-12m$ lies in $[0,6]$. From odd height 77 onward it is nondecreasing. The proof constructs a genuine minimal board with two extra rows and 24 extra pins whenever $E(m)>0$. The first maximum is attained by $M=14\cdot5^{18}\cdot2187^{12}\cdot3^{729}+541$. Thus $H_3(m+2,18)=H_3(m,18)+24$ at every odd height $m\ge M$.
+
+The [separate contraction proof](formal/CONTRACTION18.md) shortens a violating board by two rows and exactly 24 pins. [FinalAnchor.stable](formal/extra/Strip/FinalAnchor.lean) proves **$H_3(m+2,18)=H_3(m,18)+24$ at every odd $m\ge121$**. This is a sufficient starting height. The constant excess is still unknown in Lean.
+
+[The corner and seam proof](formal/CORNER18.md) proves $H_j(m,18)\le12m-8$ for **all** $m\ge23$ and $j>0$. Together with the lower family this gives $0\le E(m)\le2$ on odd heights from 23. [FortyThree.top38](formal/ends/Strip/FortyThree.lean) excludes $12m-7$ through $12m-4$ for every original height. That covers 152 of the 228 height/count pairs. Each height still has two open counts.
+
+The [earlier reductions](formal/ANCHOR_TESTS18.md) use insertion and contraction on actual minimal conflicts. They do not assume a geometry model. Combining them with the corner bound leaves **43 pairs at 24 heights**. Check both $12m-9$ and $12m-8$ at odd heights 23 through 57 and at 121, and only $12m-9$ at odd heights 59 through 67. [FortyThree.compact](formal/ends/Strip/FortyThree.lean) proves that the conjunction is equivalent to the three-colour formula for every odd $m\ge23$. The conjunction itself is open.
+
+[PackOptimal](formal/witness/PackOptimal.lean) reduces the two-colour task to 117 pairs at 15 heights under two hypotheses in [TwoSmall](formal/witness/TwoSmall.lean). These require reclosure at full tree rows and a bound for disjoint windows in their absence. Both hypotheses and the evaluations are open. [A direct gap test](formal/TRACK18.md) proves unconditionally that on any tail beginning at or after 121 the gap residual has exactly the same even periods as the two-colour residual. This includes the six-row recurrence on heights $3$ modulo $6$.
+
+The standard CI target checks the main proof including the reduction through height 127 and the separate large-$M$ route. The contraction, corner bounds and gap transfer have separate local kernel builds below.
+
 ### Exact onset and gap tests at width 18
 
 Write $d_j=H_j-L_j$ for the signed difference between the maximum and the certified lower witness of budget $j$, and $D=d_3-d_2$. [Offsets](formal/Strip/Offsets.lean) proves the exact decomposition and a periodic tail for $D$. The proposed formula holds at a given odd height if and only if the two deficits agree there. [Endpoint.offsets](formal/Strip/Endpoint.lean) shows that the least positive even period is 6 with earliest odd start 25 if and only if both of the following hold.
@@ -124,7 +140,20 @@ python3 -B formal/witness/negative.py
 python3 -B formal/witness/window_negative.py
 ```
 
-With an explicit compiler, pass `--lean /path/to/lean` to each of the last three commands. The checker builds 110 modules in a new directory, treats warnings as errors and checks all 520 entries of [the declaration list](formal/Strip.lean). Only subsets of `propext`, `Classical.choice` and `Quot.sound` are accepted. Check the exact commit and the `"kernel": "pass"` output of its successful run. The separate negative test compiles the original fragment and demands rejection of a changed colour and an incorrect count at the expected proof lines. The additional local window test exercises five invalid traces and three weakened statements admitting local models. The negative-control script also compiles the six-row splice counterexample and audits its four declarations separately. The source screen alone always reports `"kernel": "not_run"`.
+With an explicit compiler, pass `--lean /path/to/lean` to each of the last three commands. The checker builds 136 modules in a new directory, treats warnings as errors and checks all 728 entries of [the declaration list](formal/Strip.lean). Only subsets of `propext`, `Classical.choice` and `Quot.sound` are accepted. Check the exact commit and the `"kernel": "pass"` output of its successful run. The separate negative test compiles the original fragment and demands rejection of a changed colour and an incorrect count at the expected proof lines. The additional local window test exercises five invalid traces and three weakened statements admitting local models. The negative-control script also compiles the six-row splice counterexample and audits its four declarations separately. The source screen alone always reports `"kernel": "not_run"`.
+
+For the shorter list and the separate two-colour implication, the following local checks require extra time and memory. The contraction proof alone can produce a temporary compiled file larger than 1 GiB. The 129-module contraction build shares most dependencies with the main target.
+
+```sh
+python3 -B -O formal/witness/anchor_counts.py
+python3 -B formal/witness/board_check.py --lean /path/to/lean
+python3 -B formal/extra/check_full.py --lean /path/to/lean
+python3 -B formal/witness/two_small.py --lean /path/to/lean
+python3 -B -O formal/witness/upper_pairs.py --json
+python3 -B formal/track/check_track.py --lean /path/to/lean
+python3 -B formal/rim/check_rim.py --lean /path/to/lean
+python3 -B formal/corner/check_corner.py --ends --lean /path/to/lean
+```
 
 The [archive hashes](formal/witness/PLAN.md) and all finite inputs needed for replay are included. To explore an individual cell, open `docs/WideProof.html` locally after cloning or downloading the source archive. No server is needed.
 
@@ -133,5 +162,7 @@ The [archive hashes](formal/witness/PLAN.md) and all finite inputs needed for re
 先读[数学定义和一般证明](docs/FORMAL-2026-12-28.md)，再看[十五、十八列逐格证书](docs/WIDE_CERTIFICATES-2026-12-28.md)。查看器下载后可离线使用。颜色预算只约束指定格，补全仍用全部四色，边框不计入极值。
 
 25 项固定目标和六族重复板给出全部奇数高度下界。[边界计数和增长率](docs/BOUNDARY-2026-12-28.md)从逐点释放出发，得到通用上界、三行十八列精确值、两种宽度的三色增长率，以及差值周期与二色上界的等价条件。十五列的新证明已从原始格图推出奇高 $m\ge7$ 时 $H_2\le9m+2$，以及差值斜率为一、余项最终周期。十八列现已证明[两个余项的峰值可以在有限范围内取得](formal/FINITE18.md)，并给出直接基于原始棋盘的检验条件。最小正偶周期 6 和最早奇起点 25 的推论仍需通过这两组检验，或提交等价的两张局部势表。独立分支只含核验材料，须按具体提交查看构建结果。
+
+[十八列证明](formal/PLATEAU18.md)从实际棋盘推出八行和十七行净段。三色超额从奇高 77 起单调不减。[删行补证](formal/CONTRACTION18.md)进一步证明它从奇高 121 起恒定。原 38 项、中间的 28 项及最后的 [24 项](formal/ANCHOR_TESTS18.md)各自都与全部奇高 $m\ge23$ 的三色公式等价。这些等价证明都已消去几何假设。[角部与接缝证明](formal/CORNER18.md)进一步给出所有正预算、所有 $m\ge23$ 的上界 $12m-8$。原清单每个高度六档中已排除四档，三色经增删行归约后仍须验证 24 个高度共 43 组。二色还有两条局部条件和 15 个高度共 117 组待证。[差值的直接判据](formal/TRACK18.md)可绕开两个完整闭式。最小正偶周期 6、最早奇起点 25 目前仍是条件结论。
 
 AI assistance was used for mathematical exploration, writing, proof translation and testing. The proof terms, finite checkers and remaining hypotheses are provided for independent review.

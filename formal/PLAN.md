@@ -42,3 +42,9 @@
 十八列的 TailCut 明列两色前沿势、三色全表回返和各自的覆盖条件。只从这些条件推导精确差值余项、最小正偶周期及最早奇起点。实际大表不在本证明内，不能把条件命题表述为无条件的内核核验。
 
 The fifteen-column ceiling has no scan hypothesis. The local SAT search is untrusted. Lean checks the reconstructed proof. The width-eighteen onset still requires concrete external certificates and their coverage.
+
+## 十八列净段与删行 · 2026-12-29
+
+主工程新增行费、角盒、禁词、增行和最后一次超界的归约。逐个证明模块仍限 600 秒。汇总文件 Strip.lean 只导入模块并查询 728 项公理依赖，单独给 1500 秒。持续集成任务最多 45 分钟。修改时限不改变任何判定条件。
+
+另用 extra/check_full.py 在空目录复核删行及其全部依赖。此项的重排证明需要较大的内存，每个编译进程至多 1800 秒，最终公理查询至多 1200 秒。具体高度的上界判据尚未求值。

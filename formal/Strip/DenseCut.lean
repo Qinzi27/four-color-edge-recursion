@@ -7,9 +7,9 @@ import Strip.DenseIndex
 # A simultaneous shorter and longer critical word at width eighteen
 
 For each fixed key only 729 ordinary seam rows need to be considered.
-Use one ternary symbol per candidate. Sampling the height modulo six
-then forces a pair of equally marked cuts. Both new boards retain at
-least 26 rows and each stays in the same height residue class.
+Use one ternary symbol per candidate. The modulus and protected
+prefix can be chosen independently. The original application uses
+modulo six and keeps at least 26 rows.
 -/
 namespace Strip.DenseCut
 
@@ -64,16 +64,16 @@ theorem extend (j : Nat) (ks : List (Key 18)) :
         exact List.mem_append.mpr (.inr (List.mem_map.mpr ⟨b,hit b h,rfl⟩))
       · exact List.mem_append.mpr (.inl (old _ h prev))
 
-private theorem clash {j : Nat} {w : Word 18}
+private theorem clash (s d : Nat) (pos : 0 < d) {j : Nat} {w : Word 18}
     (h : (rect 18 j).minimal w) (xs : List (Code 18))
     (cover : ∀ c, Possible j c → c ∈ xs)
-    (high : 11*w.length + 7*(6*xs.length+25) < countWord w) :
-    ∃ i k : Nat, 26 ≤ i ∧ i < k ∧ k ≤ w.length ∧ i%6 = k%6 ∧
+    (high : 11*w.length + 7*(d*xs.length+s) < countWord w) :
+    ∃ i k : Nat, s+1 ≤ i ∧ i < k ∧ k ≤ w.length ∧ i%d = k%d ∧
       ∃ c, Mark j (w.take i) (w.drop i) c ∧ Mark j (w.take k) (w.drop k) c := by
-  obtain ⟨f,selected,inc⟩ := DenseIndex.dense w xs.length high
-  have ex (i : Nat) : ∃ c, i ≤ 6*xs.length →
+  obtain ⟨f,selected,inc⟩ := DenseIndex.after w s (d*xs.length) high
+  have ex (i : Nat) : ∃ c, i ≤ d*xs.length →
       c ∈ xs ∧ Mark j (w.take (f i)) (w.drop (f i)) c := by
-    by_cases le : i ≤ 6*xs.length
+    by_cases le : i ≤ d*xs.length
     · obtain ⟨_,_,u,p,eq,many⟩ := selected i le
       have same : (u ++ [p]) ++ w.drop (f i) = w := by rw [← eq,List.take_append_drop]
       obtain ⟨c,pc,hc,clear⟩ := mark (show (rect 18 j).minimal ((u ++ [p]) ++ w.drop (f i))
@@ -84,14 +84,14 @@ private theorem clash {j : Nat} {w : Word 18}
     · exact ⟨((fun _ => none,fun _ _ => 0),(fun _ => False,fun _ => False)),
         fun bad => False.elim (le bad)⟩
   let code := fun i => Classical.choose (ex i)
-  let obs := fun i => (f i % 6, code i)
-  obtain ⟨ys,size,all⟩ := CodeBook.product (List.range 6) xs
+  let obs := fun i => (f i % d, code i)
+  obtain ⟨ys,size,all⟩ := CodeBook.product (List.range d) xs
   rw [List.length_range] at size
-  have has (i : Nat) (hi : i ≤ 6*xs.length) : obs i ∈ ys :=
-    all _ (List.mem_range.mpr (by omega)) _ (Classical.choose_spec (ex i) hi).1
+  have has (i : Nat) (hi : i ≤ d*xs.length) : obs i ∈ ys :=
+    all _ (List.mem_range.mpr (Nat.mod_lt _ pos)) _ (Classical.choose_spec (ex i) hi).1
   obtain ⟨a,b,lt,le,eq⟩ := Cycles.collision _ obs ys size has
   obtain ⟨phase,same⟩ := Prod.mk.inj eq
-  have ha : a ≤ 6*xs.length := by omega
+  have ha : a ≤ d*xs.length := by omega
   refine ⟨f a,f b,(selected a ha).1,inc a b lt le,(selected b le).2.1,phase,
     code a,(Classical.choose_spec (ex a) ha).2,?_⟩
   rw [same]
@@ -99,15 +99,15 @@ private theorem clash {j : Nat} {w : Word 18}
 
 /-- Heights and pin counts balance separately. Inclusion minimality
 is asserted for each edited board, including the longer one. -/
-theorem split {j : Nat} {w : Word 18}
+theorem splitAfter (s d : Nat) (pos : 0 < d) {j : Nat} {w : Word 18}
     (h : (rect 18 j).minimal w) (xs : List (Code 18))
     (cover : ∀ c, Possible j c → c ∈ xs)
-    (high : 11*w.length + 7*(6*xs.length+25) < countWord w) :
+    (high : 11*w.length + 7*(d*xs.length+s) < countWord w) :
     ∃ u v : Word 18, (rect 18 j).minimal u ∧ (rect 18 j).minimal v ∧
-      26 ≤ u.length ∧ u.length < w.length ∧ u.length % 6 = w.length % 6 ∧
-      v.length % 6 = w.length % 6 ∧ u.length + v.length = 2*w.length ∧
+      s+1 ≤ u.length ∧ u.length < w.length ∧ u.length % d = w.length % d ∧
+      v.length % d = w.length % d ∧ u.length + v.length = 2*w.length ∧
       countWord u + countWord v = 2*countWord w := by
-  obtain ⟨i,k,lo,lt,le,phase,c,a,b⟩ := clash h xs cover high
+  obtain ⟨i,k,lo,lt,le,phase,c,a,b⟩ := clash s d pos h xs cover high
   have same : w.take i ++ w.drop i = w.take k ++ w.drop k := by simp
   refine ⟨_,_,hybrid a b same,hybrid b a same.symm,?_⟩
   have balance (p : Nat) : countWord (w.take p) + countWord (w.drop p) = countWord w := by
@@ -120,6 +120,20 @@ theorem split {j : Nat} {w : Word 18}
     List.length_take_of_le (by omega),List.length_drop,List.length_drop]
   have bi := balance i
   have bk := balance k
+  have small : (i + (w.length-k)) % d = w.length % d := by
+    rw [Nat.add_mod,phase,← Nat.add_mod,Nat.add_sub_of_le le]
+  have large : (k + (w.length-i)) % d = w.length % d := by
+    rw [Nat.add_mod,← phase,← Nat.add_mod,Nat.add_sub_of_le (Nat.le_trans (Nat.le_of_lt lt) le)]
   omega
+
+theorem split {j : Nat} {w : Word 18}
+    (h : (rect 18 j).minimal w) (xs : List (Code 18))
+    (cover : ∀ c, Possible j c → c ∈ xs)
+    (high : 11*w.length + 7*(6*xs.length+25) < countWord w) :
+    ∃ u v : Word 18, (rect 18 j).minimal u ∧ (rect 18 j).minimal v ∧
+      26 ≤ u.length ∧ u.length < w.length ∧ u.length % 6 = w.length % 6 ∧
+      v.length % 6 = w.length % 6 ∧ u.length + v.length = 2*w.length ∧
+      countWord u + countWord v = 2*countWord w :=
+  splitAfter 25 6 (by decide) h xs cover high
 
 end Strip.DenseCut

@@ -9,7 +9,7 @@ permissions:
 jobs:
   kernel:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -26,9 +26,11 @@ jobs:
           python3 -B -O formal/witness/repeats.py
           python3 -B -O formal/witness/cuts_lean.py
           python3 -B -O formal/witness/prune_oracle.py
+          python3 -B -O formal/witness/anchor_counts.py
+          python3 -B -O formal/witness/upper_pairs.py
           python3 -B -O formal/witness/viewer.py
           node formal/wide/view-test.mjs
-      - name: Verify Lean 4.22.0 and check every module
+      - name: Verify Lean 4.22.0 and check the main proof target
         shell: bash
         run: |
           set -euo pipefail

@@ -85,6 +85,32 @@ import Strip.ShortReturn
 import Strip.Neutral
 import Strip.Residues
 import Strip.GapTest
+import Strip.BoardCheck
+import Strip.CornerCost
+import Strip.FeeWords
+import Strip.RowLedger
+import Strip.UnitRow
+import Strip.WordBound
+import Strip.CornerGrid
+import Strip.CornerSharp
+import Strip.CornerSum
+import Strip.RowWindow
+import Strip.StandardRun
+import Strip.BandBudget
+import Strip.ColourRun
+import Strip.CornerEnd
+import Strip.EndBudget
+import Strip.FeeGrid
+import Strip.Turn
+import Strip.TurnRow
+import Strip.BandRelease
+import Strip.CleanBand
+import Strip.AnchorCheck
+import Strip.AnchorMove
+import Strip.BandInsert
+import Strip.TurnEdit
+import Strip.Plateau
+import Strip.LastFailure
 
 /- Public results audited by check.py, including transitive dependencies. -/
 #print axioms Strip.Grid.rect_exact
@@ -607,3 +633,211 @@ import Strip.GapTest
 #print axioms Strip.GapTest.fold
 #print axioms Strip.GapTest.criterion
 #print axioms Strip.GapTest.iff_periods
+#print axioms Strip.DenseCut.splitAfter
+#print axioms Strip.BoardCheck.every_iff
+#print axioms Strip.BoardCheck.someFull_iff
+#print axioms Strip.BoardCheck.possible_iff
+#print axioms Strip.BoardCheck.finish_iff
+#print axioms Strip.BoardCheck.edits_iff
+#print axioms Strip.BoardCheck.singles_iff
+#print axioms Strip.BoardCheck.palettes_iff
+#print axioms Strip.BoardCheck.budget_iff
+#print axioms Strip.BoardCheck.minimal_iff
+#print axioms Strip.BoardCheck.boards_iff
+#print axioms Strip.BoardCheck.empty_iff
+#print axioms Strip.BoardCheck.controls
+#print axioms Strip.CornerCost.corner
+#print axioms Strip.FeeWords.reject000020000
+#print axioms Strip.FeeWords.reject0000110000
+#print axioms Strip.FeeWords.reject000010100
+#print axioms Strip.FeeWords.reject00010010
+#print axioms Strip.FeeWords.reject0001011000
+#print axioms Strip.FeeWords.reject0001001100
+#print axioms Strip.FeeWords.reject0010101000
+#print axioms Strip.FeeWords.reject000100200
+#print axioms Strip.RowLedger.seen
+#print axioms Strip.RowLedger.bit
+#print axioms Strip.RowLedger.present
+#print axioms Strip.RowLedger.outside
+#print axioms Strip.RowLedger.four
+#print axioms Strip.RowLedger.fee_le
+#print axioms Strip.RowLedger.supported
+#print axioms Strip.RowLedger.unsupported
+#print axioms Strip.RowLedger.sum_eq
+#print axioms Strip.RowLedger.identity
+#print axioms Strip.RowLedger.heavy18
+#print axioms Strip.RowLedger.heavy15
+#print axioms Strip.RowLedger.clean
+#print axioms Strip.RowLedger.small
+#print axioms Strip.RowLedger.unit
+#print axioms Strip.RowLedger.size
+#print axioms Strip.RowLedger.treeNeed
+#print axioms Strip.RowLedger.angleOfEdge
+#print axioms Strip.RowLedger.separate
+#print axioms Strip.UnitRow.not_one18
+#print axioms Strip.UnitRow.not_one15
+#print axioms Strip.WordBound.ok8
+#print axioms Strip.WordBound.ok17
+#print axioms Strip.WordBound.run
+#print axioms Strip.CornerGrid.localRules
+#print axioms Strip.CornerGrid.credit
+#print axioms Strip.CornerGrid.lower
+#print axioms Strip.CornerSharp.tight
+#print axioms Strip.CornerSum.cols
+#print axioms Strip.CornerSum.pair
+#print axioms Strip.CornerSum.endBound
+#print axioms Strip.CornerSum.splitRows
+#print axioms Strip.CornerSum.reserve
+#print axioms Strip.CornerSum.cap
+#print axioms Strip.CornerSum.upper
+#print axioms Strip.RowWindow.atCol
+#print axioms Strip.RowWindow.bits
+#print axioms Strip.RowWindow.edge
+#print axioms Strip.RowWindow.full
+#print axioms Strip.RowWindow.need
+#print axioms Strip.RowWindow.maxFull
+#print axioms Strip.RowWindow.maxOuter
+#print axioms Strip.RowWindow.spaced
+#print axioms Strip.RowWindow.side
+#print axioms Strip.RowWindow.window
+#print axioms Strip.RowWindow.site
+#print axioms Strip.RowWindow.charge_eq
+#print axioms Strip.RowWindow.noOne18
+#print axioms Strip.RowWindow.noOne15
+#print axioms Strip.RowWindow.violation18
+#print axioms Strip.RowWindow.violation15
+#print axioms Strip.StandardRun.triple
+#print axioms Strip.StandardRun.propagate
+#print axioms Strip.StandardRun.five15
+#print axioms Strip.StandardRun.five18
+#print axioms Strip.StandardRun.six18
+#print axioms Strip.StandardRun.subFive
+#print axioms Strip.StandardRun.run18
+#print axioms Strip.StandardRun.run15
+#print axioms Strip.StandardRun.fiveOrFees18
+#print axioms Strip.BandBudget.head
+#print axioms Strip.BandBudget.split
+#print axioms Strip.BandBudget.first
+#print axioms Strip.BandBudget.count
+#print axioms Strip.BandBudget.lengthBound
+#print axioms Strip.BandBudget.run
+#print axioms Strip.BandBudget.run8
+#print axioms Strip.BandBudget.run17
+#print axioms Strip.BandBudget.actual
+#print axioms Strip.BandBudget.actual8
+#print axioms Strip.BandBudget.actual17
+#print axioms Strip.BandBudget.violation
+#print axioms Strip.ColourRun.missing
+#print axioms Strip.ColourRun.obtainColours
+#print axioms Strip.ColourRun.band18
+#print axioms Strip.ColourRun.band15
+#print axioms Strip.ColourRun.placed
+#print axioms Strip.ColourRun.avoid
+#print axioms Strip.ColourRun.tree
+#print axioms Strip.ColourRun.pin
+#print axioms Strip.ColourRun.insideRow
+#print axioms Strip.ColourRun.flanks
+#print axioms Strip.ColourRun.four
+#print axioms Strip.ColourRun.off
+#print axioms Strip.ColourRun.alternating
+#print axioms Strip.ColourRun.joint
+#print axioms Strip.ColourRun.phase
+#print axioms Strip.ColourRun.along
+#print axioms Strip.ColourRun.across
+#print axioms Strip.ColourRun.freeze
+#print axioms Strip.ColourRun.leftFrame
+#print axioms Strip.ColourRun.rightFrame
+#print axioms Strip.ColourRun.sides
+#print axioms Strip.ColourRun.terminal
+#print axioms Strip.ColourRun.word
+#print axioms Strip.ColourRun.extract18
+#print axioms Strip.ColourRun.extract15
+#print axioms Strip.CornerEnd.payFour
+#print axioms Strip.CornerEnd.noBend
+#print axioms Strip.CornerEnd.boundary
+#print axioms Strip.EndBudget.add
+#print axioms Strip.EndBudget.choose
+#print axioms Strip.EndBudget.trim
+#print axioms Strip.FeeGrid.safe
+#print axioms Strip.Turn.position
+#print axioms Strip.TurnRow.putL
+#print axioms Strip.TurnRow.putC
+#print axioms Strip.TurnRow.putR
+#print axioms Strip.TurnRow.cols
+#print axioms Strip.TurnRow.partialEdge
+#print axioms Strip.BandRelease.release
+#print axioms Strip.BandRelease.spare
+#print axioms Strip.BandRelease.one
+#print axioms Strip.BandRelease.minimal
+#print axioms Strip.BandRelease.restore
+#print axioms Strip.BandRelease.clearBand
+#print axioms Strip.BandRelease.neighbours
+#print axioms Strip.BandRelease.oldOutside
+#print axioms Strip.CleanBand.interval
+#print axioms Strip.CleanBand.extract
+#print axioms Strip.CleanBand.eight
+#print axioms Strip.CleanBand.seventeen
+#print axioms Strip.AnchorCheck.inventory
+#print axioms Strip.AnchorCheck.height
+#print axioms Strip.AnchorCheck.bracket
+#print axioms Strip.AnchorCheck.check_iff
+#print axioms Strip.AnchorCheck.exact_iff
+#print axioms Strip.AnchorCheck.tests_iff
+#print axioms Strip.AnchorCheck.all38
+#print axioms Strip.AnchorCheck.fewer
+#print axioms Strip.AnchorMove.ready
+#print axioms Strip.AnchorMove.available
+#print axioms Strip.AnchorMove.transport
+#print axioms Strip.AnchorMove.propagate
+#print axioms Strip.AnchorMove.two_iff
+#print axioms Strip.AnchorMove.finite
+#print axioms Strip.AnchorMove.route38
+#print axioms Strip.AnchorMove.route28
+#print axioms Strip.AnchorMove.periods
+#print axioms Strip.BandInsert.rowEq
+#print axioms Strip.BandInsert.grow
+#print axioms Strip.BandInsert.armL
+#print axioms Strip.BandInsert.armR
+#print axioms Strip.BandInsert.classify
+#print axioms Strip.BandInsert.original
+#print axioms Strip.BandInsert.inBand
+#print axioms Strip.BandInsert.centre
+#print axioms Strip.BandInsert.marked
+#print axioms Strip.BandInsert.aboveBelow
+#print axioms Strip.BandInsert.room
+#print axioms Strip.BandInsert.missing
+#print axioms Strip.BandInsert.releaseArm
+#print axioms Strip.BandInsert.internal
+#print axioms Strip.BandInsert.minimal
+#print axioms Strip.BandInsert.external
+#print axioms Strip.BandInsert.combine
+#print axioms Strip.TurnEdit.transfer
+#print axioms Strip.TurnEdit.context
+#print axioms Strip.TurnEdit.locate
+#print axioms Strip.TurnEdit.palette
+#print axioms Strip.TurnEdit.sizes
+#print axioms Strip.TurnEdit.insert
+#print axioms Strip.TurnEdit.grow
+#print axioms Strip.Plateau.range
+#print axioms Strip.Plateau.step
+#print axioms Strip.Plateau.monotone
+#print axioms Strip.Plateau.properties
+#print axioms Strip.Plateau.maximum
+#print axioms Strip.Plateau.constant
+#print axioms Strip.Plateau.tail
+#print axioms Strip.Plateau.zero
+#print axioms Strip.Plateau.down
+#print axioms Strip.Plateau.through127
+#print axioms Strip.Plateau.local_iff
+#print axioms Strip.Plateau.global_iff
+#print axioms Strip.Plateau.original
+#print axioms Strip.Plateau.reduction
+#print axioms Strip.Plateau.periods
+#print axioms Strip.Plateau.contract
+#print axioms Strip.WordBound.lengthBound
+#print axioms Strip.LastFailure.noRun
+#print axioms Strip.LastFailure.narrow
+#print axioms Strip.LastFailure.inventory
+#print axioms Strip.LastFailure.short
+#print axioms Strip.LastFailure.iff28
+#print axioms Strip.LastFailure.iff38

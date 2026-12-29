@@ -130,7 +130,33 @@ DEPENDENCIES = {
     "Strip.Neutral": ["Strip.ShortReturn"],
     "Strip.Residues": ["Strip.Neutral", "Strip.Endpoint"],
     "Strip.GapTest": ["Strip.Residues"],
-    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower", "Strip.Cells", "Strip.Colouring", "Strip.Degree", "Strip.Grow", "Strip.Cost", "Strip.Sharp", "Strip.Focus", "Strip.Core", "Strip.TwoPalette", "Strip.Tight", "Strip.Ledger", "Strip.Connected", "Strip.Slide", "Strip.Acyclic", "Strip.Branches", "Strip.Label", "Strip.Matching", "Strip.TreeCount", "Strip.Corners", "Strip.Incidence", "Strip.Combining", "Strip.Uniqueness", "Strip.Structural", "Strip.Rays", "Strip.LoanBlock", "Strip.Results", "Strip.Chart", "Strip.Angles", "Strip.CombAccounts", "Strip.Spine", "Strip.Band", "Strip.Shift", "Strip.Allocation", "Strip.Rigidity", "Strip.Ends", "Strip.SideCount", "Strip.Total", "Strip.ReachSide", "Strip.Outward", "Strip.Single", "Strip.DryPay", "Strip.Segments", "Strip.Settlement", "Strip.Eighteen", "Strip.Offsets", "Strip.Endpoint", "Strip.Transfers", "Strip.PairEnd", "Strip.Fees", "Strip.Donors", "Strip.Tile", "Strip.WindowDefs", "Strip.Window", "Strip.LowCost", "Strip.PropTrace", "Strip.Sieve", "Strip.Interior", "Strip.Fifteen", "Strip.TailCut", "Strip.SideFence", "Strip.DenseIndex", "Strip.StateSize", "Strip.CodeBook", "Strip.Exchange", "Strip.SmallKey", "Strip.DenseCut", "Strip.Peak", "Strip.LocalPath", "Strip.PathCap", "Strip.PathComplete", "Strip.FiniteTail", "Strip.Anchors", "Strip.ShortReturn", "Strip.Neutral", "Strip.Residues", "Strip.GapTest"],
+    "Strip.BoardCheck": ["Strip.Grid"],
+    "Strip.CornerCost": ["Strip.PropTrace"],
+    "Strip.FeeWords": ["Strip.CornerCost"],
+    "Strip.RowLedger": ["Strip.Angles"],
+    "Strip.UnitRow": ["Std"],
+    "Strip.WordBound": ["Std"],
+    "Strip.CornerGrid": ["Strip.CornerCost", "Strip.RowLedger", "Strip.Chart"],
+    "Strip.CornerSharp": ["Strip.CornerGrid"],
+    "Strip.CornerSum": ["Strip.CornerGrid"],
+    "Strip.RowWindow": ["Strip.RowLedger", "Strip.UnitRow"],
+    "Strip.StandardRun": ["Strip.RowWindow"],
+    "Strip.BandBudget": ["Strip.RowWindow", "Strip.CornerSum"],
+    "Strip.ColourRun": ["Strip.StandardRun", "Strip.Label"],
+    "Strip.CornerEnd": ["Strip.CornerSum", "Strip.CornerSharp"],
+    "Strip.EndBudget": ["Strip.CornerEnd", "Strip.BandBudget"],
+    "Strip.FeeGrid": ["Strip.FeeWords", "Strip.RowWindow", "Strip.CornerGrid", "Strip.WordBound"],
+    "Strip.Turn": ["Strip.ColourRun", "Strip.PropTrace"],
+    "Strip.TurnRow": ["Strip.Turn"],
+    "Strip.BandRelease": ["Strip.ColourRun"],
+    "Strip.CleanBand": ["Strip.EndBudget", "Strip.FeeGrid", "Strip.ColourRun"],
+    "Strip.AnchorCheck": ["Strip.BoardCheck", "Strip.CleanBand", "Strip.FiniteTail"],
+    "Strip.AnchorMove": ["Strip.AnchorCheck", "Strip.Turn"],
+    "Strip.BandInsert": ["Strip.BandRelease", "Strip.TurnRow"],
+    "Strip.TurnEdit": ["Strip.CleanBand", "Strip.BandInsert", "Strip.Pump"],
+    "Strip.Plateau": ["Strip.AnchorMove", "Strip.TurnEdit", "Strip.DenseCut"],
+    "Strip.LastFailure": ["Strip.Plateau"],
+    "Strip": ["Strip.Jump", "Strip.Bridge", "Strip.Resolution", "Strip.Examples", "Strip.Short", "Strip.Medium", "Strip.Tall", "Strip.Large", "Strip.Verified", "Strip.Prune", "Strip.Lower", "Strip.Cells", "Strip.Colouring", "Strip.Degree", "Strip.Grow", "Strip.Cost", "Strip.Sharp", "Strip.Focus", "Strip.Core", "Strip.TwoPalette", "Strip.Tight", "Strip.Ledger", "Strip.Connected", "Strip.Slide", "Strip.Acyclic", "Strip.Branches", "Strip.Label", "Strip.Matching", "Strip.TreeCount", "Strip.Corners", "Strip.Incidence", "Strip.Combining", "Strip.Uniqueness", "Strip.Structural", "Strip.Rays", "Strip.LoanBlock", "Strip.Results", "Strip.Chart", "Strip.Angles", "Strip.CombAccounts", "Strip.Spine", "Strip.Band", "Strip.Shift", "Strip.Allocation", "Strip.Rigidity", "Strip.Ends", "Strip.SideCount", "Strip.Total", "Strip.ReachSide", "Strip.Outward", "Strip.Single", "Strip.DryPay", "Strip.Segments", "Strip.Settlement", "Strip.Eighteen", "Strip.Offsets", "Strip.Endpoint", "Strip.Transfers", "Strip.PairEnd", "Strip.Fees", "Strip.Donors", "Strip.Tile", "Strip.WindowDefs", "Strip.Window", "Strip.LowCost", "Strip.PropTrace", "Strip.Sieve", "Strip.Interior", "Strip.Fifteen", "Strip.TailCut", "Strip.SideFence", "Strip.DenseIndex", "Strip.StateSize", "Strip.CodeBook", "Strip.Exchange", "Strip.SmallKey", "Strip.DenseCut", "Strip.Peak", "Strip.LocalPath", "Strip.PathCap", "Strip.PathComplete", "Strip.FiniteTail", "Strip.Anchors", "Strip.ShortReturn", "Strip.Neutral", "Strip.Residues", "Strip.GapTest", "Strip.BoardCheck", "Strip.CornerCost", "Strip.FeeWords", "Strip.RowLedger", "Strip.UnitRow", "Strip.WordBound", "Strip.CornerGrid", "Strip.CornerSharp", "Strip.CornerSum", "Strip.RowWindow", "Strip.StandardRun", "Strip.BandBudget", "Strip.ColourRun", "Strip.CornerEnd", "Strip.EndBudget", "Strip.FeeGrid", "Strip.Turn", "Strip.TurnRow", "Strip.BandRelease", "Strip.CleanBand", "Strip.AnchorCheck", "Strip.AnchorMove", "Strip.BandInsert", "Strip.TurnEdit", "Strip.Plateau", "Strip.LastFailure"],
 }
 PUBLIC = """Strip.Grid.rect_exact
 Strip.Grid.maximum_exists
@@ -651,7 +677,215 @@ Strip.Residues.error_same
 Strip.Residues.periodic
 Strip.GapTest.fold
 Strip.GapTest.criterion
-Strip.GapTest.iff_periods""".split()
+Strip.GapTest.iff_periods
+Strip.DenseCut.splitAfter
+Strip.BoardCheck.every_iff
+Strip.BoardCheck.someFull_iff
+Strip.BoardCheck.possible_iff
+Strip.BoardCheck.finish_iff
+Strip.BoardCheck.edits_iff
+Strip.BoardCheck.singles_iff
+Strip.BoardCheck.palettes_iff
+Strip.BoardCheck.budget_iff
+Strip.BoardCheck.minimal_iff
+Strip.BoardCheck.boards_iff
+Strip.BoardCheck.empty_iff
+Strip.BoardCheck.controls
+Strip.CornerCost.corner
+Strip.FeeWords.reject000020000
+Strip.FeeWords.reject0000110000
+Strip.FeeWords.reject000010100
+Strip.FeeWords.reject00010010
+Strip.FeeWords.reject0001011000
+Strip.FeeWords.reject0001001100
+Strip.FeeWords.reject0010101000
+Strip.FeeWords.reject000100200
+Strip.RowLedger.seen
+Strip.RowLedger.bit
+Strip.RowLedger.present
+Strip.RowLedger.outside
+Strip.RowLedger.four
+Strip.RowLedger.fee_le
+Strip.RowLedger.supported
+Strip.RowLedger.unsupported
+Strip.RowLedger.sum_eq
+Strip.RowLedger.identity
+Strip.RowLedger.heavy18
+Strip.RowLedger.heavy15
+Strip.RowLedger.clean
+Strip.RowLedger.small
+Strip.RowLedger.unit
+Strip.RowLedger.size
+Strip.RowLedger.treeNeed
+Strip.RowLedger.angleOfEdge
+Strip.RowLedger.separate
+Strip.UnitRow.not_one18
+Strip.UnitRow.not_one15
+Strip.WordBound.ok8
+Strip.WordBound.ok17
+Strip.WordBound.run
+Strip.CornerGrid.localRules
+Strip.CornerGrid.credit
+Strip.CornerGrid.lower
+Strip.CornerSharp.tight
+Strip.CornerSum.cols
+Strip.CornerSum.pair
+Strip.CornerSum.endBound
+Strip.CornerSum.splitRows
+Strip.CornerSum.reserve
+Strip.CornerSum.cap
+Strip.CornerSum.upper
+Strip.RowWindow.atCol
+Strip.RowWindow.bits
+Strip.RowWindow.edge
+Strip.RowWindow.full
+Strip.RowWindow.need
+Strip.RowWindow.maxFull
+Strip.RowWindow.maxOuter
+Strip.RowWindow.spaced
+Strip.RowWindow.side
+Strip.RowWindow.window
+Strip.RowWindow.site
+Strip.RowWindow.charge_eq
+Strip.RowWindow.noOne18
+Strip.RowWindow.noOne15
+Strip.RowWindow.violation18
+Strip.RowWindow.violation15
+Strip.StandardRun.triple
+Strip.StandardRun.propagate
+Strip.StandardRun.five15
+Strip.StandardRun.five18
+Strip.StandardRun.six18
+Strip.StandardRun.subFive
+Strip.StandardRun.run18
+Strip.StandardRun.run15
+Strip.StandardRun.fiveOrFees18
+Strip.BandBudget.head
+Strip.BandBudget.split
+Strip.BandBudget.first
+Strip.BandBudget.count
+Strip.BandBudget.lengthBound
+Strip.BandBudget.run
+Strip.BandBudget.run8
+Strip.BandBudget.run17
+Strip.BandBudget.actual
+Strip.BandBudget.actual8
+Strip.BandBudget.actual17
+Strip.BandBudget.violation
+Strip.ColourRun.missing
+Strip.ColourRun.obtainColours
+Strip.ColourRun.band18
+Strip.ColourRun.band15
+Strip.ColourRun.placed
+Strip.ColourRun.avoid
+Strip.ColourRun.tree
+Strip.ColourRun.pin
+Strip.ColourRun.insideRow
+Strip.ColourRun.flanks
+Strip.ColourRun.four
+Strip.ColourRun.off
+Strip.ColourRun.alternating
+Strip.ColourRun.joint
+Strip.ColourRun.phase
+Strip.ColourRun.along
+Strip.ColourRun.across
+Strip.ColourRun.freeze
+Strip.ColourRun.leftFrame
+Strip.ColourRun.rightFrame
+Strip.ColourRun.sides
+Strip.ColourRun.terminal
+Strip.ColourRun.word
+Strip.ColourRun.extract18
+Strip.ColourRun.extract15
+Strip.CornerEnd.payFour
+Strip.CornerEnd.noBend
+Strip.CornerEnd.boundary
+Strip.EndBudget.add
+Strip.EndBudget.choose
+Strip.EndBudget.trim
+Strip.FeeGrid.safe
+Strip.Turn.position
+Strip.TurnRow.putL
+Strip.TurnRow.putC
+Strip.TurnRow.putR
+Strip.TurnRow.cols
+Strip.TurnRow.partialEdge
+Strip.BandRelease.release
+Strip.BandRelease.spare
+Strip.BandRelease.one
+Strip.BandRelease.minimal
+Strip.BandRelease.restore
+Strip.BandRelease.clearBand
+Strip.BandRelease.neighbours
+Strip.BandRelease.oldOutside
+Strip.CleanBand.interval
+Strip.CleanBand.extract
+Strip.CleanBand.eight
+Strip.CleanBand.seventeen
+Strip.AnchorCheck.inventory
+Strip.AnchorCheck.height
+Strip.AnchorCheck.bracket
+Strip.AnchorCheck.check_iff
+Strip.AnchorCheck.exact_iff
+Strip.AnchorCheck.tests_iff
+Strip.AnchorCheck.all38
+Strip.AnchorCheck.fewer
+Strip.AnchorMove.ready
+Strip.AnchorMove.available
+Strip.AnchorMove.transport
+Strip.AnchorMove.propagate
+Strip.AnchorMove.two_iff
+Strip.AnchorMove.finite
+Strip.AnchorMove.route38
+Strip.AnchorMove.route28
+Strip.AnchorMove.periods
+Strip.BandInsert.rowEq
+Strip.BandInsert.grow
+Strip.BandInsert.armL
+Strip.BandInsert.armR
+Strip.BandInsert.classify
+Strip.BandInsert.original
+Strip.BandInsert.inBand
+Strip.BandInsert.centre
+Strip.BandInsert.marked
+Strip.BandInsert.aboveBelow
+Strip.BandInsert.room
+Strip.BandInsert.missing
+Strip.BandInsert.releaseArm
+Strip.BandInsert.internal
+Strip.BandInsert.minimal
+Strip.BandInsert.external
+Strip.BandInsert.combine
+Strip.TurnEdit.transfer
+Strip.TurnEdit.context
+Strip.TurnEdit.locate
+Strip.TurnEdit.palette
+Strip.TurnEdit.sizes
+Strip.TurnEdit.insert
+Strip.TurnEdit.grow
+Strip.Plateau.range
+Strip.Plateau.step
+Strip.Plateau.monotone
+Strip.Plateau.properties
+Strip.Plateau.maximum
+Strip.Plateau.constant
+Strip.Plateau.tail
+Strip.Plateau.zero
+Strip.Plateau.down
+Strip.Plateau.through127
+Strip.Plateau.local_iff
+Strip.Plateau.global_iff
+Strip.Plateau.original
+Strip.Plateau.reduction
+Strip.Plateau.periods
+Strip.Plateau.contract
+Strip.WordBound.lengthBound
+Strip.LastFailure.noRun
+Strip.LastFailure.narrow
+Strip.LastFailure.inventory
+Strip.LastFailure.short
+Strip.LastFailure.iff28
+Strip.LastFailure.iff38""".split()
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 # This lexical guard is deliberately conservative. The transitive
 # dependency report emitted by Lean is the check of the proof terms.
@@ -756,7 +990,7 @@ def compile_all(compiler: str, sources: dict, report: dict) -> None:
         failed = []
 
         def build(name: str) -> tuple[bool, str]:
-            """Use separate output files, with the same time limit per process."""
+            """Use separate output files, allowing extra time for the combined axiom queries."""
             filename, data = sources[name]
             (base / filename).write_bytes(data)
             output = filename[:-5] + ".olean"
@@ -764,7 +998,7 @@ def compile_all(compiler: str, sources: dict, report: dict) -> None:
             proc = subprocess.run([exe, "-DwarningAsError=true", "-s", "65536",
                                    "-o", output, filename], cwd=base, env=env,
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                  text=True, timeout=600)
+                                  text=True, timeout=1500 if name == "Strip" else 600)
             ok = proc.returncode == 0 and (base / output).is_file() and "sorry" not in proc.stdout
             return ok, proc.stdout
 
