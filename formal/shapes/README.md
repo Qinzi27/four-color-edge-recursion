@@ -6,7 +6,7 @@
 
 The frame has a fixed colour. At most three colours are used on pins, and four are available for completion. The maximum pin count $H_3$ is taken over conflicts in which releasing any one pin permits a completion. Let $m\ge23$ be the height, $p$ the number of pins and $e=p-(12m-10)$.
 
-**Kernel result.** The 43 remaining tests split into 24 single-count tests with $e=1$ and 19 tests with $e=2$ admitting the restrictions below. No external search result is an assumption in this equivalence. **External result.** A separate exhaustive calculation rules out the two types of end needed for $e=2$. Translating that enumeration and its propositional evidence to Lean remains open. This directory does not certify the sharp period or onset unconditionally.
+**Kernel result.** The 43 remaining tests split into 24 single-count tests with $e=1$ and 19 tests with $e=2$ admitting the restrictions below. No external search result is an assumption in this equivalence. **External result.** A separate exhaustive calculation rules out the two types of end needed for $e=2$. The [separate colour proof](COLOUR.md) now excludes all 2,079 rejected prefixes in Lean. The enumeration coverage remains open. This directory does not certify the sharp period or onset unconditionally.
 
 ## 1. Index arithmetic · 按费用分组
 
@@ -16,7 +16,7 @@ The only counts at height 121 are $12\cdot121-9=1443$ and $12\cdot121-8=1444$.
 
 [EndShapeTests.pattern](Strip/EndShapeTests.lean) proves that attainment of $12m-8$ on a real board is equivalent to a real witness carrying the additional local data. Its reverse implication retains the board. A surviving local mask by itself need not be realizable. [EndShapeTests.compact and original](Strip/EndShapeTests.lean) relate the two lists to the all-height formula and the original 38 tests respectively.
 
-原 38 个高度各六档，共 228 组。已在内核统一排除其中 152 组。将增删行、最后一次反例和端部上界合用，余下任务等价于 $24+19=43$ 组。下文只讨论其中的 19 组。两个层次要区分。Lean 已证明若有真实反例，端部必出现下述例外。外部程序检查这些例外，程序的全覆盖和颜色编码仍需形式化。
+原 38 个高度各六档，共 228 组。已在内核统一排除其中 152 组。将增删行、最后一次反例和端部上界合用，余下任务等价于 $24+19=43$ 组。下文只讨论其中的 19 组。两个层次要区分。Lean 已证明若有真实反例，端部必出现下述例外。[局部配色证明](COLOUR.md)已核验 2,079 个具体前缀。仍需形式化证明几何枚举覆盖全部例外。
 
 ## 2. Fees and contacts · 计费及六列切口
 
@@ -78,9 +78,9 @@ Order the half charges $6\le a\le b$. When $a+b\le14$ either $a=6,b\le8$ or $a=b
 
 The [RUP checker](search/replay.py) replays the positive hints for every refutation. The reference CaDiCaL 2.1.2 run checked 2,079 unsatisfiable instances using 1,753,153 hints. All 574 satisfiable results passed direct model checks. Counts include shared prefixes and memoization. A timeout, invalid hint, non-unit hint or missing final contradiction fails the run. See the [recorded search](../../outputs/odd-e2-shapes-2026-12-29-r1.json) for the input plan, source digests and candidate-set digests.
 
-**Evidence boundary.** The calculation supports $H_3(m,18)\le12m-9$ for $m\ge23$. Its search coverage, conversion to clauses and rejection of the resulting instances have not been checked by the Lean kernel. The unconditional Lean bound remains $12m-8$. If the local exclusions are proved in Lean, only the 24 counts $12m-9$ will remain in this intermediate list, or 14 in the shorter list linked above. The two-colour requirements of [EndShapeTests.periods](Strip/EndShapeTests.lean) remain separate.
+**Evidence boundary.** The calculation supports $H_3(m,18)\le12m-9$ for $m\ge23$. The [kernel colour proofs](COLOUR.md) directly exclude the rejected prefixes. Completeness of the geometric search remains external. The unconditional Lean bound remains $12m-8$. If the geometric coverage is proved in Lean, only the 24 counts $12m-9$ will remain in this intermediate list, or 14 in the shorter list linked above. The two-colour requirements of [EndShapeTests.periods](Strip/EndShapeTests.lean) remain separate.
 
-中文说明。程序的两次遍历共用逐格费用规则，不能视为两份完全独立的证明。前缀配色失败可以排除完整配色，成功只保留候选。逐条回放只能说明输入的布尔公式不可满足。还须证明每个真实反例都会被枚举，并产生相应公式的满足赋值。现阶段不能从这次计算直接把 Lean 的 43 组写成已经只剩 24 组，更不能据此断言最小周期和起点已经通过内核。
+中文说明。程序的两次遍历共用逐格费用规则，不能视为两份完全独立的证明。前缀配色失败可以排除完整配色，成功只保留候选。Python 逐条回放说明输入的布尔公式不可满足。独立的 Lean 目标另从真实棋盘直接排除了表内掩码。还须证明每个真实反例都会被枚举，且两种缺色各自命中相应的禁形。现阶段不能从这次计算直接把 Lean 的 43 组写成已经只剩 24 组，更不能据此断言最小周期和起点已经通过内核。
 
 ## 6. Reproduction · 重建
 

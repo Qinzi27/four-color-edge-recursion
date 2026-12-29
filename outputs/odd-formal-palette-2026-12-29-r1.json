@@ -1,0 +1,101 @@
+{
+  "audit": {
+    "Strip.Palette18.count": [],
+    "Strip.Palette18.excludes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PaletteGrid.project": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PaletteTransfer.avoids": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PaletteTransfer.miss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PaletteTransfer.original": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PaletteTransfer.profile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PaletteTransfer.reject": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PaletteTransfer.six_checked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Strip.PaletteTransfer.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "compiler": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "kernel": "pass",
+  "local_sources": {
+    "PaletteCoordinates.lean": "960d22bbf0aa350829cec58b39a17a82921d1ec85b1f0761c6bdcb4b87d1c59c",
+    "PaletteGrid.lean": "ed3b6ade15c1cc9dd458a58fe38d5f506f5f0a0d0f4c3f725532fd045918b854",
+    "PaletteList.lean": "b464c5995e296345edb798301b42ece3ddb0d49e9335b159d61234147030bf0a",
+    "PaletteProof.lean": "cdf4a050556c74c74f17172ee7ef8c6cab2728382f93beeae25183e4bbd1626e",
+    "PaletteTransfer.lean": "a1d6d10b8c2d711d09ad5cd9eff82992a19ca0392c2aa5ef5e7d37e7f18efe06",
+    "PaletteView.lean": "2ab523168aa1edd54dbd3472f62a66aa437bd7567469c4456915b18d7f083986",
+    "check_e2.py": "39743b74f41372805a8338d91543492c73acd9342cc55dd4a5421bcdae74f4b5",
+    "check_palette.py": "459d72d15da32f8c21cf9bcb645b81a389067f7eb02ff0c1424fdb573f48c80f",
+    "enumerate.cpp": "b71fc1351dd08001530d38edb09f46d8f36c02f99b98a57eeb5ec563d69270f8",
+    "independent.py": "3a7632561a5f30b5431e10ed97ddaf3e0b4ae4e58165f21d586f2ffe84cdf903",
+    "prepare.py": "8422c61d790237ccdd3e94bfedb5efe37b3cbfc96db9fb35c5d90191a293b9c2",
+    "replay.py": "c59863f575c20ab7f3cdacff71cef4e145debd07b9aca27c00da8fcbefb0545e"
+  },
+  "report": {
+    "case_axiom_sets": [
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ],
+    "case_axioms_sha256": "332bd9e435d9971c6bd6886712aed05a247ba01f06dff2b55412a9814d358c77",
+    "case_count": 2079,
+    "cases_sha256": "27b506d576e5556da21065697470c9524b8ac8db0dd77841bdf609db9122afeb",
+    "controls": {
+      "encoding": {
+        "accepted": 1,
+        "rejected": 9
+      },
+      "rejected_in_lean": [
+        "empty_mask",
+        "missing_last_clause"
+      ]
+    },
+    "generated_modules": 45,
+    "hints": 1095490,
+    "initial": 4517009,
+    "manifest_sha256": "d723a128077a36db141be74c5430f165344fbc568546308135e50be4a8e93c42",
+    "retained": 287752,
+    "solver_counts": {
+      "SAT": 574,
+      "UNSAT": 2079,
+      "hints": 1753153
+    }
+  },
+  "scope": "Concrete colour exclusions on critical boards. Geometric coverage, the next count and the two-colour upper bounds remain open.",
+  "shared_modules": 167,
+  "shared_source_sha256": "717b3e646aa4e433ce75810b80b3c7337010166f8e838019dcce92fbac760589"
+}

@@ -64,7 +64,7 @@ For an audit of this checkout use the run at its exact commit in [build history]
 | $12m-8$ | 23, 25, 27, 29, 31, 81 |
 | $12m-9$ | Odd heights 23 through 47, and 81 |
 
-[Nineteen.profile](formal/shapes/Strip/Nineteen.lean) allows omission of $(23,267)$ when only the gap profile is required. The other nineteen three-colour exclusions and the two-colour upper bounds remain open. The external colour search described below supports the first row. The Lean proof does not import those results.
+[Nineteen.profile](formal/shapes/Strip/Nineteen.lean) allows omission of $(23,267)$ when only the gap profile is required. The other nineteen three-colour exclusions and the two-colour upper bounds remain open. The separate [colour proof](formal/shapes/COLOUR.md) checks 2,079 concrete prefix exclusions on real critical boards. The missing geometric coverage would discharge the first row.
 
 #### Earlier reductions and limits of the external search
 
@@ -80,7 +80,7 @@ The [earlier reductions](formal/ANCHOR_TESTS18.md) use insertion and contraction
 
 [PackOptimal](formal/witness/PackOptimal.lean) reduces the two-colour task to 117 pairs at 15 heights under two hypotheses in [TwoSmall](formal/witness/TwoSmall.lean). These require reclosure at full tree rows and a bound for disjoint windows in their absence. Both hypotheses and the evaluations are open. [A direct gap test](formal/TRACK18.md) proves unconditionally that on any tail beginning at or after 121 the gap residual has exactly the same even periods as the two-colour residual. This includes the six-row recurrence on heights $3$ modulo $6$.
 
-[EndShapeTests.compact](formal/shapes/Strip/EndShapeTests.lean) splits the 43 pairs into 24 counts at charge 29 and 19 at charge 26. The latter require one of [two types of end pattern](formal/shapes/README.md). An exhaustive external search rejects both. Its coverage and colour encoding remain outside the kernel. The [Lean report](outputs/odd-formal-shapes-2026-12-29-r1.json) and the [external report](outputs/odd-e2-shapes-2026-12-29-r1.json) have different scopes.
+[EndShapeTests.compact](formal/shapes/Strip/EndShapeTests.lean) splits the 43 pairs into 24 counts at charge 29 and 19 at charge 26. The latter require one of [two types of end pattern](formal/shapes/README.md). An exhaustive external search rejects both. The geometry search is external. The [new build](formal/shapes/search/check_palette.py) reconstructs the colour refutations and checks their meaning on the original grid. The [Lean report](outputs/odd-formal-shapes-2026-12-29-r1.json) and the [external report](outputs/odd-e2-shapes-2026-12-29-r1.json) have different scopes.
 
 The main CI job checks the reduction through height 127 and the separate large-$M$ route. A second job builds the contraction, corner, end-pattern and middle-interval proofs, including the gap transfer from 81, then runs the finite search separately.
 
@@ -185,6 +185,6 @@ The [archive hashes](formal/witness/PLAN.md) and all finite inputs needed for re
 
 以下保留中间归约，便于复核推导次序。[十八列证明](formal/PLATEAU18.md)从实际棋盘推出八行和十七行净段。三色超额从奇高 77 起单调不减。[删行补证](formal/CONTRACTION18.md)进一步证明它从奇高 121 起恒定。原 38 项、中间的 28 项及最后的 [24 项](formal/ANCHOR_TESTS18.md)各自都与全部奇高 $m\ge23$ 的三色公式等价。这些等价证明都已消去几何假设。[角部与接缝证明](formal/CORNER18.md)进一步给出所有正预算、所有 $m\ge23$ 的上界 $12m-8$。原清单每个高度六档中已排除四档，三色经增删行归约后仍须验证 24 个高度共 43 组。二色还有两条局部条件和 15 个高度共 117 组待证。[差值的直接判据](formal/TRACK18.md)可绕开两个完整闭式。最小正偶周期 6、最早奇起点 25 目前仍是条件结论。
 
-[端部检验](formal/shapes/README.md)将 43 组精确拆为两类。24 组指定数为 $12m-9$。另 19 组为 $12m-8$，若成立须出现两类端部例外之一。外部程序排除了这些例外，内核已经证明归约及逐格费用和配色必要条件。几何枚举的完备性和配色排除过程仍须接入 Lean。
+[端部检验](formal/shapes/README.md)将 43 组精确拆为两类。24 组指定数为 $12m-9$。另 19 组为 $12m-8$，若成立须出现两类端部例外之一。外部程序排除了这些例外，内核已经证明归约及逐格费用和配色必要条件。[局部配色证明](formal/shapes/COLOUR.md)从临界棋盘直接排除表中的 2,079 个缺色前缀。还须在 Lean 中证明几何枚举覆盖两种例外。
 
 AI assistance was used for mathematical exploration, writing, proof translation and testing. The proof terms, finite checkers and remaining hypotheses are provided for independent review.

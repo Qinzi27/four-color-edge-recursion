@@ -63,7 +63,7 @@ $$
 
 At 81 the two counts are $12\cdot81-9=963$ and $12\cdot81-8=964$. Begin with the upper count alone. If its exclusion fails at $m$ and holds at $m+2$, insertion would be contradictory. The first row of the table in section 3 forces $m<32$. The late test and the recurrence cover all odd heights at least 81. Descending by two gives [six_iff](Strip/TwentyChecks.lean). Once the upper count is excluded, apply the same reasoning with the second row of section 3 to the lower count. This leaves $m<48$. The reverse direction follows since any board at either count violates the proposed bound.
 
-原清单含 $38\cdot6=228$ 组。[统一上界](../ends/Strip/FortyThree.lean)直接排除 $38\cdot4=152$ 组。剩下 $76$ 组中，$56$ 组由其余 $20$ 组通过后推出。全部 20 组涉及 14 个不同高度，均在原清单中。这里的 $56$ 组不能提前算成无条件排除。[original](Strip/TwentyChecks.lean) 证明两份清单整体等价。[shapes](Strip/TwentyChecks.lean) 将上档六组与相应端部例外证据相连。[外部计算](README.md)支持排除上档，但仍欠内核中的枚举覆盖与颜色编码证明。
+原清单含 $38\cdot6=228$ 组。[统一上界](../ends/Strip/FortyThree.lean)直接排除 $38\cdot4=152$ 组。剩下 $76$ 组中，$56$ 组由其余 $20$ 组通过后推出。全部 20 组涉及 14 个不同高度，均在原清单中。这里的 $56$ 组不能提前算成无条件排除。[original](Strip/TwentyChecks.lean) 证明两份清单整体等价。[shapes](Strip/TwentyChecks.lean) 将上档六组与相应端部例外证据相连。[外部计算](README.md)支持排除上档。[颜色证明](COLOUR.md)已在内核排除表内各项，尚欠枚举覆盖。
 
 ## 5. Why nineteen suffice for the gap · 为什么可以省一项
 
